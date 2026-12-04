@@ -176,6 +176,19 @@ export function strictOneOfNode(node: ast.SchemaNode): ast.SchemaNode {
 }
 
 /**
+ * Whether an object only requires keys, as `{ required: ['id'] }` parses: every property is required and takes any value.
+ * As a `oneOf` member it checks which keys are present, not the shape of the value, so a strict member would reject every other key.
+ */
+export function isPresenceOnly(node: ast.SchemaNode): node is ast.ObjectSchemaNode {
+  return (
+    node.type === 'object' &&
+    isPlainInlineObject(node) &&
+    node.properties.length > 0 &&
+    node.properties.every(({ required, schema }) => required && (schema.type === 'unknown' || schema.type === 'any'))
+  )
+}
+
+/**
  * Whether the `coercion` option turns on conversion for a type.
  */
 export function shouldCoerce(coercion: CoercionOptions | undefined, type: 'dates' | 'strings' | 'numbers'): boolean {

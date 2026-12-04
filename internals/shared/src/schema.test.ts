@@ -1,6 +1,16 @@
 import { ast } from '@internals/ast'
 import { describe, expect, test } from 'vitest'
-import { defaultLiteral, formatDefault, getChecks, getObjectKind, schemaComments, shouldCoerce, withFormatRange, isComposedObject } from './schema.ts'
+import {
+  defaultLiteral,
+  formatDefault,
+  getChecks,
+  getObjectKind,
+  schemaComments,
+  shouldCoerce,
+  withFormatRange,
+  isComposedObject,
+  isPresenceOnly,
+} from './schema.ts'
 
 describe('formatDefault', () => {
   test('object value keeps its contents', () => {
@@ -217,5 +227,21 @@ describe('isComposedObject', () => {
 
   test('is false for a schema that is not an allOf', () => {
     expect(isComposedObject(object)).toBe(false)
+  })
+})
+
+describe('isPresenceOnly', () => {
+  const unknown = ast.factory.createSchema({ type: 'unknown' })
+  const property = (schema: ast.SchemaNode, required = true) => ast.factory.createProperty({ name: 'id', schema, required })
+
+  test.each([
+    ['a required key of any value', ast.factory.createSchema({ type: 'object', properties: [property(unknown)] }), true],
+    ['a required key typed any', ast.factory.createSchema({ type: 'object', properties: [property(ast.factory.createSchema({ type: 'any' }))] }), true],
+    ['a typed property', ast.factory.createSchema({ type: 'object', properties: [property(string)] }), false],
+    ['an optional key', ast.factory.createSchema({ type: 'object', properties: [property(unknown, false)] }), false],
+    ['an object with additionalProperties', ast.factory.createSchema({ type: 'object', properties: [property(unknown)], additionalProperties: false }), false],
+    ['an object without properties', ast.factory.createSchema({ type: 'object', properties: [] }), false],
+  ] as const)('%s gives %s', (_, node, expected) => {
+    expect(isPresenceOnly(node)).toBe(expected)
   })
 })

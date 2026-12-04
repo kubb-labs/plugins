@@ -19,6 +19,10 @@ const object = (properties: Record<string, ast.SchemaNode>, extra: Partial<ast.O
     ...extra,
   })
 const ref = (name: string, schema?: ast.SchemaNode) => createSchema({ type: 'ref', name, ref: `#/components/schemas/${name}`, schema })
+/**
+ * Builds the object node that `{ required: [...keys] }` parses to.
+ */
+const present = (...keys: Array<string>) => object(Object.fromEntries(keys.map((key) => [key, createSchema({ type: 'unknown' })])))
 
 const camel = (name: string) => `${name[0]!.toLowerCase()}${name.slice(1)}`
 const resolver = {
@@ -401,6 +405,82 @@ describe('printerValibot', () => {
       expect(v.is(schema, { id: 'a', extra: 1 })).toBe(true)
       expect(v.is(schema, { id: 'a', name: 'b' })).toBe(false)
       expect(v.is(schema, {})).toBe(false)
+    })
+
+    test('oneOf members that only require keys stay open, and exactly one member must find its keys', () => {
+      const node = createSchema({ type: 'union', strategy: 'one', members: [present('a'), present('b', 'c')] })
+      const schema = build(print(node))
+
+      expect(v.parse(schema, { a: 1, other: 2 })).toEqual({ a: 1 })
+      expect(v.parse(schema, { b: 1, c: 2, other: 3 })).toEqual({ b: 1, c: 2 })
+      expect(v.is(schema, { b: 1 })).toBe(false)
+      expect(v.is(schema, { a: 1, b: 2, c: 3 })).toBe(false)
+      expect(v.is(schema, {})).toBe(false)
+    })
+
+    test('oneOf members that only require keys find own keys, not inherited ones such as toString', () => {
+      const schema = build(print(createSchema({ type: 'union', strategy: 'one', members: [present('toString'), present('a')] })))
+
+      expect(v.parse(schema, { a: 1 })).toEqual({ a: 1 })
+      expect(v.parse(schema, { toString: 1 })).toEqual({ toString: 1 })
+      expect(v.is(schema, {})).toBe(false)
+    })
+
+    test('a oneOf of members that only require keys merges with a $ref sibling that coerces its property', () => {
+      const counted = object({ 'count?': createSchema({ type: 'number' }) })
+      const coerced = printerValibot({ resolver, coercion: { numbers: true } })
+      const union = createSchema({ type: 'union', strategy: 'one', members: [present('a'), present('b')] })
+      const schema = build(coerced.print(createSchema({ type: 'intersection', members: [ref('Counted', counted), union] }))!, {
+        countedSchema: build(coerced.print(counted)!),
+      })
+
+      expect(v.parse(schema, { count: '1', a: 'x' })).toEqual({ count: 1, a: 'x' })
+      expect(v.parse(schema, { count: '1', b: 'y' })).toEqual({ count: 1, b: 'y' })
+      expect(v.is(schema, { count: '1', a: 'x', b: 'y' })).toBe(false)
+    })
+
+    test('a oneOf of members that only require keys keeps its entries and checks as the base of an allOf with properties', () => {
+      const single = createSchema({ type: 'union', strategy: 'one', members: [present('a')] })
+      const many = createSchema({ type: 'union', strategy: 'one', members: [present('a'), present('b', 'c')] })
+      const extendsSingle = build(print(createSchema({ type: 'intersection', members: [ref('Single', single), object({ 'd?': string() })] })), {
+        singleSchema: build(print(single)),
+      })
+      const extendsMany = build(print(createSchema({ type: 'intersection', members: [ref('Many', many), object({ 'd?': string() })] })), {
+        manySchema: build(print(many)),
+      })
+
+      expect(v.parse(extendsSingle, { a: 1, d: 'x', other: 2 })).toEqual({ a: 1, d: 'x' })
+      expect(v.is(extendsSingle, { d: 'x' })).toBe(false)
+      expect(v.parse(extendsMany, { b: 1, c: 2, d: 'x' })).toEqual({ b: 1, c: 2, d: 'x' })
+      expect(v.is(extendsMany, { a: 1, b: 2, c: 3, d: 'x' })).toBe(false)
+    })
+
+    test('a not over "some field set, but not exactly one" accepts one field next to the other properties', async () => {
+      const fields = ['a', 'b', 'c', 'd', 'e']
+      const present = fields.map((name) => ({ required: [name] }))
+      const { node: root } = await adapterOas({ validate: false }).parse({
+        type: 'data',
+        data: JSON.stringify({
+          openapi: '3.1.0',
+          info: { title: 'r', version: '1' },
+          paths: {},
+          components: {
+            schemas: {
+              AtMostOne: {
+                type: 'object',
+                additionalProperties: false,
+                properties: Object.fromEntries(['id', ...fields].map((name) => [name, { type: 'string' }])),
+                not: { allOf: [{ anyOf: present }, { not: { oneOf: present } }] },
+              },
+            },
+          },
+        }),
+      })
+      const schema = build(print(root.schemas.find((node) => node.name === 'AtMostOne')!))
+
+      expect(v.is(schema, { id: '1' })).toBe(true)
+      expect(v.is(schema, { id: '1', a: 'x' })).toBe(true)
+      expect(v.is(schema, { id: '1', a: 'x', b: 'y' })).toBe(false)
     })
 
     test('a oneOf ref that is not a plain object stays as it is', () => {

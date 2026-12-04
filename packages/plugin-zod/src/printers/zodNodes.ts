@@ -8,8 +8,11 @@ import {
   getContainsCount,
   getObjectKind,
   isComposedObject,
+  isPresenceOnly,
   hasInputChecks,
   integerFormatPattern,
+  memberPresenceExpression,
+  presenceExpression,
   preserveRequiredProperties,
   shouldCoerce,
   strictOneOfNode,
@@ -398,10 +401,19 @@ export function buildZodNodes<TOptions extends ZodNodeOptions>(
       const isXor = node.strategy === 'one' && !isDiscriminated && this.options.oneOfType === 'xor'
       // `z.xor` already rejects a value matching several members, and the discriminator already picks one
       // member of a `z.discriminatedUnion`, so their members stay as declared.
-      const isStrict = node.strategy === 'one' && !isXor && !isDiscriminated && !unionsWithSiblings.has(node)
+      const isStrictOneOf = node.strategy === 'one' && !isXor && !isDiscriminated && !unionsWithSiblings.has(node)
+      // Members that only require keys must allow the other keys, so they stay as declared and a check on the raw input
+      // counts the members whose keys are present.
+      const presenceMembers = isStrictOneOf && nodeMembers.every(isPresenceOnly) ? nodeMembers : undefined
+      const isStrict = isStrictOneOf && !presenceMembers
+      // Several members each check their own keys too, so the union picks the member whose keys are present. A single
+      // member stays a bare object, which an `allOf` can extend.
+      const guardedMembers = presenceMembers && presenceMembers.length > 1 ? presenceMembers : undefined
       const members = (node.members ?? [])
-        .map((memberNode) => {
+        .map((memberNode, index) => {
           const output = this.transform(isStrict ? strictOneOfNode(memberNode) : memberNode)
+          const presenceMember = guardedMembers?.[index]
+          if (output && presenceMember) return dialect.pipe(dialect.refine('z.unknown()', `(value) => ${memberPresenceExpression(presenceMember)}`), output)
           return output && isStrict && dialect.strictMember ? dialect.strictMember(output, memberNode, cyclicSchemas) : output
         })
         .map((output, index) => printNullable(nodeMembers[index]!, output))
@@ -413,7 +425,12 @@ export function buildZodNodes<TOptions extends ZodNodeOptions>(
       }
       if (isXor) return `z.xor(${buildList(members)})`
 
-      return `z.union(${buildList(members)})`
+      const union = `z.union(${buildList(members)})`
+      if (!presenceMembers) return union
+      // `abort`, because an intersection still merges the value of a side whose check failed, and the raw input would
+      // clash with the value a sibling coerced.
+      const presenceCheck = `(value) => ${presenceExpression(presenceMembers)}, { message: "Value must match exactly one schema", abort: true }`
+      return dialect.pipe(dialect.refine('z.unknown()', presenceCheck), union)
     },
     intersection(node) {
       const members = node.members ?? []
