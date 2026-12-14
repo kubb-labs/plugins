@@ -1,24 +1,20 @@
 import { execFile } from 'node:child_process'
 import fs from 'node:fs/promises'
 import { createRequire } from 'node:module'
-import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
-import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, createKubb } from '@kubb/core'
-import { ast, type Config, Diagnostics, type KubbHooks, fsStorage } from 'kubb/kit'
+import { createKubb } from '@kubb/core'
+import { Diagnostics, fsStorage } from 'kubb/kit'
 import { parserTs } from '@kubb/parser-ts'
 import { pluginFaker } from '@kubb/plugin-faker'
 import { pluginTs } from '@kubb/plugin-ts'
 import { pluginZod } from '@kubb/plugin-zod'
-import { describe, expect, onTestFinished, test } from 'vitest'
+import { expect, onTestFinished, test } from 'vitest'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
-
-const version = '3.0.x'
 
 const tscPath = path.join(path.dirname(createRequire(import.meta.url).resolve('typescript/package.json')), 'bin/tsc')
 
@@ -45,200 +41,6 @@ async function typecheck(file: string): Promise<Array<string>> {
       .split('\n')
   }
 }
-
-type BuildConfig = Omit<Config, 'plugins' | 'reporters'> & { plugins: unknown }
-
-const configs: Array<{ name: string; config: BuildConfig }> = [
-  // ─── locale ─────────────────────────────────────────────────────────────
-  {
-    name: 'locale',
-    config: {
-      root: __dirname,
-      input: '../../schemas/3.0.x/petStore.yaml',
-      output: { path: './gen', barrel: false },
-      adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
-      storage: fsStorage(),
-      plugins: [
-        pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
-        pluginFaker({
-          output: { path: './faker', barrel: false, mode: 'directory' },
-          locale: 'de',
-        }),
-      ],
-    },
-  },
-
-  // ─── seed ───────────────────────────────────────────────────────────────
-  {
-    name: 'seed',
-    config: {
-      root: __dirname,
-      input: '../../schemas/3.0.x/petStore.yaml',
-      output: { path: './gen', barrel: false },
-      adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
-      storage: fsStorage(),
-      plugins: [
-        pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
-        pluginFaker({
-          output: { path: './faker', barrel: false, mode: 'directory' },
-          seed: [42],
-        }),
-      ],
-    },
-  },
-
-  // ─── macros (property values) ───────────────────────────────────────────
-  {
-    name: 'macros',
-    config: {
-      root: __dirname,
-      input: '../../schemas/3.0.x/petStore.yaml',
-      output: { path: './gen', barrel: false },
-      adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
-      storage: fsStorage(),
-      plugins: [
-        pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
-        pluginFaker({
-          output: { path: './faker', barrel: false, mode: 'directory' },
-          macros: [
-            {
-              name: 'pet-status-values',
-              schema(node) {
-                if (node.name === 'Pet' && 'properties' in node) {
-                  return {
-                    ...node,
-                    properties: node.properties.map((property) =>
-                      property.name === 'status'
-                        ? { ...property, schema: ast.factory.createSchema({ type: 'enum', primitive: 'string', enumValues: ['pending'] }) }
-                        : property,
-                    ),
-                  }
-                }
-                return node
-              },
-            },
-          ],
-        }),
-      ],
-    },
-  },
-
-  // ─── regexGenerator ─────────────────────────────────────────────────────
-  {
-    name: 'regexGeneratorRandexp',
-    config: {
-      root: __dirname,
-      input: '../../schemas/3.0.x/petStore.yaml',
-      output: { path: './gen', barrel: false },
-      adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
-      storage: fsStorage(),
-      plugins: [
-        pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
-        pluginFaker({
-          output: { path: './faker', barrel: false, mode: 'directory' },
-          regexGenerator: 'randexp',
-        }),
-      ],
-    },
-  },
-
-  // ─── exclude / include ─────────────────────────────────────────────────
-  {
-    name: 'excludeByOperationId',
-    config: {
-      root: __dirname,
-      input: '../../schemas/3.0.x/petStore.yaml',
-      output: { path: './gen', barrel: false },
-      adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
-      storage: fsStorage(),
-      plugins: [
-        pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
-        pluginFaker({
-          output: { path: './faker', barrel: false, mode: 'directory' },
-          exclude: [
-            { type: 'operationId', pattern: 'addPet' },
-            { type: 'operationId', pattern: 'deletePet' },
-          ],
-        }),
-      ],
-    },
-  },
-  {
-    name: 'includeByTag',
-    config: {
-      root: __dirname,
-      input: '../../schemas/3.0.x/petStore.yaml',
-      output: { path: './gen', barrel: false },
-      adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
-      storage: fsStorage(),
-      plugins: [
-        pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
-        pluginFaker({
-          output: { path: './faker', barrel: false, mode: 'directory' },
-          include: [{ type: 'tag', pattern: 'pet' }],
-        }),
-      ],
-    },
-  },
-
-  // ─── group ──────────────────────────────────────────────────────────────
-  {
-    name: 'groupByTag',
-    config: {
-      root: __dirname,
-      input: '../../schemas/3.0.x/petStore.yaml',
-      output: { path: './gen', barrel: false },
-      adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
-      storage: fsStorage(),
-      plugins: [
-        pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
-        pluginFaker({
-          output: { path: './faker', barrel: false, mode: 'directory' },
-          group: { type: 'tag' },
-        }),
-      ],
-    },
-  },
-]
-
-describe(`plugin-faker options ${version}`, () => {
-  test.each(configs)('config testing with config as $name', async ({ name, config }) => {
-    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-${name}-`))
-    const output = path.join(tmpDir, name)
-    const { files, diagnostics } = await createKubb(
-      {
-        ...config,
-        output: {
-          ...config.output,
-          path: output,
-        },
-      } as Config,
-      {
-        hooks: new Hookable<KubbHooks>(),
-      },
-    ).safeBuild()
-
-    expect(Diagnostics.hasError(diagnostics)).toBe(false)
-
-    // Snapshot only this plugin's output. The plugins it builds on have their own suites.
-    const ownFiles = files.filter((file) => /^\.\/faker\//.test(getRelativePath(output, file.path)))
-    expect(ownFiles.length).toBeGreaterThan(0)
-
-    for (const file of ownFiles) {
-      const fileContent = await fs.readFile(file.path, 'utf-8')
-      await expect(fileContent).toMatchFileSnapshot(path.join(__dirname, '__snapshots__', 'pluginFaker', name, getRelativePath(output, file.path)))
-    }
-
-    await fs.rm(tmpDir, { recursive: true, force: true })
-  })
-})
 
 test('preserves required properties in contextual factory calls and infers overrides from data', async () => {
   const root = await fs.mkdtemp(path.join(__dirname, '.faker-inference-'))

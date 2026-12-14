@@ -3,7 +3,6 @@ import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
 import { Hookable, createKubb } from '@kubb/core'
 import { type Config, Diagnostics, fsStorage, type KubbHooks } from 'kubb/kit'
@@ -11,8 +10,6 @@ import { pluginBarrel } from '@kubb/plugin-barrel'
 import { pluginFetch } from '@kubb/plugin-fetch'
 import { parserTs } from '@kubb/parser-ts'
 import { pluginTs } from '@kubb/plugin-ts'
-import { pluginValibot } from '@kubb/plugin-valibot'
-import { pluginZod } from '@kubb/plugin-zod'
 import { describe, expect, test } from 'vitest'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -20,129 +17,7 @@ const __dirname = path.dirname(__filename)
 
 const version = '3.0.x'
 
-type BuildConfig = Omit<Config, 'plugins' | 'storage' | 'reporters'> & { plugins: unknown }
-
-const configs: Array<{ name: string; config: BuildConfig }> = [
-  // ─── sdk class with composed root ───────────────────────────────────────
-  {
-    name: 'sdkClassWithName',
-    config: {
-      root: __dirname,
-      input: '../../schemas/3.0.x/petStore.yaml',
-      output: { path: './gen', barrel: false },
-      adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
-      plugins: [
-        pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
-        pluginFetch({ output: { path: './clients', barrel: false, mode: 'directory' }, sdk: { name: 'PetStore' } }),
-      ],
-    },
-  },
-
-  // ─── sdk single (one flat class, every operation a direct method) ────────
-  {
-    name: 'sdkSingle',
-    config: {
-      root: __dirname,
-      input: '../../schemas/3.0.x/petStore.yaml',
-      output: { path: './gen', barrel: false },
-      adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
-      plugins: [
-        pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
-        pluginFetch({ output: { path: './clients', barrel: false, mode: 'directory' }, sdk: { mode: 'flat', name: 'PetStore' } }),
-      ],
-    },
-  },
-
-  // ─── zodTypesSdk (the sdk class path, also typed from pluginZod) ────────
-  {
-    name: 'zodTypesSdk',
-    config: {
-      root: __dirname,
-      input: '../../schemas/3.0.x/petStore.yaml',
-      output: { path: './gen', barrel: false },
-      adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
-      plugins: [
-        pluginZod({ inferred: true, output: { path: './zod', barrel: false, mode: 'directory' } }),
-        pluginFetch({ output: { path: './clients', barrel: false, mode: 'directory' }, validator: 'zod', sdk: {} }),
-      ],
-    },
-  },
-
-  // ─── zodParamsSdk (the same, through the sdk class) ──
-  {
-    name: 'zodParamsSdk',
-    config: {
-      root: __dirname,
-      input: '../../schemas/3.0.x/codecParams.yaml',
-      output: { path: './gen', barrel: false },
-      adapter: adapterOas({ validate: false, dateType: 'date', enums: 'root' }),
-      parsers: [parserTs()],
-      plugins: [
-        pluginZod({ inferred: 'codec', output: { path: './zod', barrel: false, mode: 'directory' } }),
-        pluginFetch({
-          output: { path: './clients', barrel: false, mode: 'directory' },
-          validator: { request: 'zod', params: 'zod', response: 'zod' },
-          sdk: {},
-        }),
-      ],
-    },
-  },
-  {
-    name: 'valibotValidator',
-    config: {
-      root: __dirname,
-      input: '../../schemas/3.0.x/petStore.yaml',
-      output: { path: './gen', barrel: false },
-      adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
-      plugins: [
-        pluginTs({ output: { path: './types', barrel: false, mode: 'directory' }, include: [{ type: 'tag', pattern: 'store' }] }),
-        pluginValibot({ output: { path: './valibot', barrel: false, mode: 'directory' }, include: [{ type: 'tag', pattern: 'store' }] }),
-        pluginFetch({
-          output: { path: './clients', barrel: false, mode: 'directory' },
-          validator: { request: 'valibot', params: 'valibot', response: 'valibot' },
-          include: [{ type: 'tag', pattern: 'store' }],
-        }),
-      ],
-    },
-  },
-]
-
 describe(`plugin-fetch options ${version}`, () => {
-  test.each(configs)('config testing with config as $name', async ({ name, config }) => {
-    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-fetch-${name}-`))
-    const output = path.join(tmpDir, name)
-    const { files, diagnostics } = await createKubb(
-      {
-        ...config,
-        storage: fsStorage(),
-        output: {
-          ...config.output,
-          path: output,
-        },
-      } as Config,
-      {
-        hooks: new Hookable<KubbHooks>(),
-      },
-    ).safeBuild()
-
-    expect(Diagnostics.hasError(diagnostics)).toBe(false)
-
-    // Snapshot only this plugin's output. The plugins it builds on have their own suites.
-    const ownFiles = files.filter((file) => /^\.\/(clients|\.kubb)\//.test(getRelativePath(output, file.path)))
-    expect(ownFiles.length).toBeGreaterThan(0)
-
-    for (const file of ownFiles) {
-      const fileContent = await fs.readFile(file.path, 'utf-8')
-      await expect(fileContent).toMatchFileSnapshot(path.join(__dirname, '__snapshots__', 'pluginFetch', name, getRelativePath(output, file.path)))
-    }
-
-    await fs.rm(tmpDir, { recursive: true, force: true })
-  })
-
   test('Node imports the client runtime with .ts specifiers', async () => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-fetch-ts-extension-`))
     const output = path.join(tmpDir, 'gen')

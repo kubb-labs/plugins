@@ -238,5 +238,338 @@
       "description": "Text added at the end of every generated file",
       "type": "text"
     }
-  ]
+  ],
+  "blueprint": {
+    "cases": [
+      {
+        "name": "infinite",
+        "input": "../../schemas/3.0.x/petStore.yaml",
+        "adapter": {
+          "name": "adapter-oas",
+          "options": {
+            "validate": false,
+            "enums": "root"
+          }
+        },
+        "output": {
+          "barrel": false
+        },
+        "plugins": [
+          {
+            "name": "plugin-ts",
+            "options": {
+              "output": {
+                "path": "./types",
+                "barrel": false,
+                "mode": "directory"
+              }
+            }
+          },
+          {
+            "name": "plugin-axios",
+            "options": {
+              "output": {
+                "path": "./clients",
+                "barrel": false,
+                "mode": "directory"
+              }
+            }
+          },
+          {
+            "name": "plugin-vue-query",
+            "options": {
+              "hooks": true,
+              "output": {
+                "path": "./hooks",
+                "barrel": false,
+                "mode": "directory"
+              },
+              "infinite": {
+                "queryParam": "page",
+                "initialPageParam": 0
+              }
+            }
+          }
+        ],
+        "expected": "fixtures/expected/infinite"
+      },
+      {
+        "name": "mutationDisabled",
+        "input": "../../schemas/3.0.x/petStore.yaml",
+        "adapter": {
+          "name": "adapter-oas",
+          "options": {
+            "validate": false,
+            "enums": "root"
+          }
+        },
+        "output": {
+          "barrel": false
+        },
+        "plugins": [
+          {
+            "name": "plugin-ts",
+            "options": {
+              "output": {
+                "path": "./types",
+                "barrel": false,
+                "mode": "directory"
+              }
+            }
+          },
+          {
+            "name": "plugin-axios",
+            "options": {
+              "output": {
+                "path": "./clients",
+                "barrel": false,
+                "mode": "directory"
+              }
+            }
+          },
+          {
+            "name": "plugin-vue-query",
+            "options": {
+              "hooks": true,
+              "output": {
+                "path": "./hooks",
+                "barrel": false,
+                "mode": "directory"
+              },
+              "mutation": false
+            }
+          }
+        ],
+        "expected": "fixtures/expected/mutationDisabled"
+      },
+      {
+        "name": "excludeByOperationId",
+        "input": "../../schemas/3.0.x/petStore.yaml",
+        "adapter": {
+          "name": "adapter-oas",
+          "options": {
+            "validate": false,
+            "enums": "root"
+          }
+        },
+        "output": {
+          "barrel": false
+        },
+        "plugins": [
+          {
+            "name": "plugin-ts",
+            "options": {
+              "output": {
+                "path": "./types",
+                "barrel": false,
+                "mode": "directory"
+              }
+            }
+          },
+          {
+            "name": "plugin-axios",
+            "options": {
+              "output": {
+                "path": "./clients",
+                "barrel": false,
+                "mode": "directory"
+              }
+            }
+          },
+          {
+            "name": "plugin-vue-query",
+            "options": {
+              "hooks": true,
+              "output": {
+                "path": "./hooks",
+                "barrel": false,
+                "mode": "directory"
+              },
+              "exclude": [
+                {
+                  "type": "operationId",
+                  "pattern": "addPet"
+                },
+                {
+                  "type": "operationId",
+                  "pattern": "deletePet"
+                }
+              ]
+            }
+          }
+        ],
+        "expected": "fixtures/expected/excludeByOperationId"
+      },
+      {
+        "name": "includeByTag",
+        "input": "../../schemas/3.0.x/petStore.yaml",
+        "adapter": {
+          "name": "adapter-oas",
+          "options": {
+            "validate": false,
+            "enums": "root"
+          }
+        },
+        "output": {
+          "barrel": false
+        },
+        "plugins": [
+          {
+            "name": "plugin-ts",
+            "options": {
+              "output": {
+                "path": "./types",
+                "barrel": false,
+                "mode": "directory"
+              }
+            }
+          },
+          {
+            "name": "plugin-axios",
+            "options": {
+              "output": {
+                "path": "./clients",
+                "barrel": false,
+                "mode": "directory"
+              }
+            }
+          },
+          {
+            "name": "plugin-vue-query",
+            "options": {
+              "hooks": true,
+              "output": {
+                "path": "./hooks",
+                "barrel": false,
+                "mode": "directory"
+              },
+              "include": [
+                {
+                  "type": "tag",
+                  "pattern": "pet"
+                }
+              ]
+            }
+          }
+        ],
+        "expected": "fixtures/expected/includeByTag"
+      },
+      {
+        "name": "clientKy",
+        "input": "../../schemas/3.0.x/petStore.yaml",
+        "adapter": {
+          "name": "adapter-oas",
+          "options": {
+            "validate": false,
+            "enums": "root"
+          }
+        },
+        "output": {
+          "barrel": false
+        },
+        "plugins": [
+          {
+            "name": "plugin-ts",
+            "options": {
+              "output": {
+                "path": "./types",
+                "barrel": false,
+                "mode": "directory"
+              }
+            }
+          },
+          {
+            "name": "plugin-axios",
+            "options": {
+              "output": {
+                "path": "./clients",
+                "barrel": false,
+                "mode": "directory"
+              }
+            }
+          },
+          {
+            "name": "plugin-ky",
+            "options": {
+              "output": {
+                "path": "./clients-ky",
+                "barrel": false,
+                "mode": "directory"
+              }
+            }
+          },
+          {
+            "name": "plugin-vue-query",
+            "options": {
+              "hooks": true,
+              "output": {
+                "path": "./hooks",
+                "barrel": false,
+                "mode": "directory"
+              },
+              "client": "ky",
+              "include": [
+                {
+                  "type": "tag",
+                  "pattern": "pet"
+                }
+              ]
+            }
+          }
+        ],
+        "expected": "fixtures/expected/clientKy"
+      },
+      {
+        "name": "groupByTag",
+        "input": "../../schemas/3.0.x/petStore.yaml",
+        "adapter": {
+          "name": "adapter-oas",
+          "options": {
+            "validate": false,
+            "enums": "root"
+          }
+        },
+        "output": {
+          "barrel": false
+        },
+        "plugins": [
+          {
+            "name": "plugin-ts",
+            "options": {
+              "output": {
+                "path": "./types",
+                "barrel": false,
+                "mode": "directory"
+              }
+            }
+          },
+          {
+            "name": "plugin-axios",
+            "options": {
+              "output": {
+                "path": "./clients",
+                "barrel": false,
+                "mode": "directory"
+              }
+            }
+          },
+          {
+            "name": "plugin-vue-query",
+            "options": {
+              "hooks": true,
+              "output": {
+                "path": "./hooks",
+                "barrel": false,
+                "mode": "directory"
+              },
+              "group": {
+                "type": "tag"
+              }
+            }
+          }
+        ],
+        "expected": "fixtures/expected/groupByTag"
+      }
+    ]
+  }
 }

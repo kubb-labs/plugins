@@ -1,3 +1,0 @@
-./valibot/getInventorySchema.ts
-./valibot/orderSchema.ts
-./valibot/placeOrderSchema.ts

@@ -17,7 +17,11 @@
       "github": "stijnvanhulle"
     }
   ],
-  "provides": [{ "name": "types" }],
+  "provides": [
+    {
+      "name": "types"
+    }
+  ],
   "compatibility": {
     "kubb": ">=5.27.1",
     "node": ">=22.22"
@@ -312,5 +316,413 @@
       "description": "Text added at the end of every generated file",
       "type": "text"
     }
-  ]
+  ],
+  "blueprint": {
+    "cases": [
+      {
+        "name": "caseSensitivity",
+        "input": "../../schemas/3.0.x/caseSensitivity.yaml",
+        "adapter": {
+          "name": "adapter-oas",
+          "options": {
+            "validate": false,
+            "enums": "root"
+          }
+        },
+        "output": {
+          "barrel": false
+        },
+        "plugins": [
+          {
+            "name": "plugin-ts",
+            "options": {
+              "output": {
+                "path": "./types",
+                "barrel": false,
+                "mode": "directory"
+              }
+            }
+          }
+        ],
+        "expected": "fixtures/expected/caseSensitivity"
+      },
+      {
+        "name": "duplicateEnum",
+        "input": "../../schemas/3.0.x/duplicateEnum.yaml",
+        "adapter": {
+          "name": "adapter-oas",
+          "options": {
+            "validate": false,
+            "enums": "root"
+          }
+        },
+        "output": {
+          "barrel": false
+        },
+        "plugins": [
+          {
+            "name": "plugin-ts",
+            "options": {
+              "output": {
+                "path": "./types",
+                "barrel": false,
+                "mode": "directory"
+              }
+            }
+          }
+        ],
+        "expected": "fixtures/expected/duplicateEnum"
+      },
+      {
+        "name": "issue2696",
+        "input": "../../schemas/external-refs/phantom/main.yaml",
+        "adapter": {
+          "name": "adapter-oas",
+          "options": {
+            "validate": false,
+            "enums": "root"
+          }
+        },
+        "output": {
+          "barrel": false
+        },
+        "plugins": [
+          {
+            "name": "plugin-ts",
+            "options": {
+              "output": {
+                "path": "./types",
+                "barrel": false,
+                "mode": "directory"
+              }
+            }
+          }
+        ],
+        "expected": "fixtures/expected/issue2696"
+      },
+      {
+        "name": "asConstEnum",
+        "input": "../../schemas/3.0.x/asConstEnum.yaml",
+        "adapter": {
+          "name": "adapter-oas",
+          "options": {
+            "validate": false,
+            "enums": "root"
+          }
+        },
+        "output": {
+          "barrel": false
+        },
+        "plugins": [
+          {
+            "name": "plugin-ts",
+            "options": {
+              "output": {
+                "path": "./types",
+                "barrel": false,
+                "mode": "directory"
+              },
+              "enum": {
+                "type": "asConst"
+              }
+            }
+          }
+        ],
+        "expected": "fixtures/expected/asConstEnum"
+      },
+      {
+        "name": "operationsWithCustomClient",
+        "input": "../../schemas/3.0.x/operationNameCollisions.yaml",
+        "adapter": {
+          "name": "adapter-oas",
+          "options": {
+            "validate": false
+          }
+        },
+        "output": {
+          "barrel": false
+        },
+        "plugins": [
+          {
+            "name": "plugin-ts"
+          },
+          {
+            "name": "plugin-zod"
+          },
+          {
+            "name": "plugin-faker"
+          },
+          {
+            "name": "plugin-client",
+            "options": {
+              "importPath": "@example/client"
+            }
+          },
+          {
+            "name": "plugin-react-query",
+            "options": {
+              "output": {
+                "path": "react"
+              },
+              "hooks": true
+            }
+          },
+          {
+            "name": "plugin-vue-query",
+            "options": {
+              "output": {
+                "path": "vue"
+              },
+              "hooks": true
+            }
+          },
+          {
+            "name": "plugin-swr",
+            "options": {
+              "output": {
+                "path": "swr"
+              }
+            }
+          },
+          {
+            "name": "plugin-msw",
+            "options": {
+              "output": {
+                "path": "msw"
+              },
+              "handlers": true
+            }
+          },
+          {
+            "name": "plugin-cypress",
+            "options": {
+              "output": {
+                "path": "cypress"
+              }
+            }
+          },
+          {
+            "name": "plugin-mcp",
+            "options": {
+              "output": {
+                "path": "mcp"
+              }
+            }
+          }
+        ],
+        "expected": "fixtures/expected/operationsWithCustomClient"
+      },
+      {
+        "name": "operationAndSchemaFiles",
+        "input": "../../schemas/3.0.x/fileNameCollisions.yaml",
+        "adapter": {
+          "name": "adapter-oas",
+          "options": {
+            "validate": false
+          }
+        },
+        "output": {
+          "barrel": false
+        },
+        "plugins": [
+          {
+            "name": "plugin-ts"
+          },
+          {
+            "name": "plugin-zod"
+          },
+          {
+            "name": "plugin-faker"
+          },
+          {
+            "name": "plugin-fetch",
+            "options": {
+              "validator": "zod"
+            }
+          },
+          {
+            "name": "plugin-react-query",
+            "options": {
+              "output": {
+                "path": "react"
+              },
+              "hooks": true
+            }
+          },
+          {
+            "name": "plugin-vue-query",
+            "options": {
+              "output": {
+                "path": "vue"
+              },
+              "hooks": true
+            }
+          },
+          {
+            "name": "plugin-swr",
+            "options": {
+              "output": {
+                "path": "swr"
+              }
+            }
+          },
+          {
+            "name": "plugin-msw",
+            "options": {
+              "output": {
+                "path": "msw"
+              },
+              "handlers": true
+            }
+          },
+          {
+            "name": "plugin-cypress",
+            "options": {
+              "output": {
+                "path": "cypress"
+              }
+            }
+          },
+          {
+            "name": "plugin-mcp",
+            "options": {
+              "output": {
+                "path": "mcp"
+              }
+            }
+          }
+        ],
+        "expected": "fixtures/expected/operationAndSchemaFiles"
+      },
+      {
+        "name": "noTagsDotOperationId",
+        "input": "../../schemas/3.0.x/noTagsDotOperationId.yaml",
+        "adapter": {
+          "name": "adapter-oas",
+          "options": {
+            "validate": false,
+            "enums": "root"
+          }
+        },
+        "output": {
+          "barrel": false
+        },
+        "plugins": [
+          {
+            "name": "plugin-ts",
+            "options": {
+              "output": {
+                "path": "./types",
+                "mode": "directory",
+                "barrel": false
+              },
+              "group": {
+                "type": "tag"
+              }
+            }
+          }
+        ],
+        "expected": "fixtures/expected/noTagsDotOperationId"
+      },
+      {
+        "name": "discriminatorSharedEnum",
+        "input": "../../schemas/3.0.x/discriminatorSharedEnum.yaml",
+        "adapter": {
+          "name": "adapter-oas",
+          "options": {
+            "validate": false
+          }
+        },
+        "output": {
+          "barrel": false
+        },
+        "plugins": [
+          {
+            "name": "plugin-ts",
+            "options": {
+              "output": {
+                "path": "./types",
+                "mode": "directory",
+                "barrel": false
+              },
+              "enum": {
+                "type": "enum"
+              }
+            }
+          }
+        ],
+        "expected": "fixtures/expected/discriminatorSharedEnum"
+      },
+      {
+        "name": "excludeByOperationId",
+        "input": "../../schemas/3.0.x/petStore.yaml",
+        "adapter": {
+          "name": "adapter-oas",
+          "options": {
+            "validate": false,
+            "enums": "root"
+          }
+        },
+        "output": {
+          "barrel": false
+        },
+        "plugins": [
+          {
+            "name": "plugin-ts",
+            "options": {
+              "output": {
+                "path": "./types",
+                "mode": "directory",
+                "barrel": false
+              },
+              "exclude": [
+                {
+                  "type": "operationId",
+                  "pattern": "addPet"
+                },
+                {
+                  "type": "operationId",
+                  "pattern": "deletePet"
+                }
+              ]
+            }
+          }
+        ],
+        "expected": "fixtures/expected/excludeByOperationId"
+      },
+      {
+        "name": "includeByTag",
+        "input": "../../schemas/3.0.x/petStore.yaml",
+        "adapter": {
+          "name": "adapter-oas",
+          "options": {
+            "validate": false,
+            "enums": "root"
+          }
+        },
+        "output": {
+          "barrel": false
+        },
+        "plugins": [
+          {
+            "name": "plugin-ts",
+            "options": {
+              "output": {
+                "path": "./types",
+                "mode": "directory",
+                "barrel": false
+              },
+              "include": [
+                {
+                  "type": "tag",
+                  "pattern": "pet"
+                }
+              ]
+            }
+          }
+        ],
+        "expected": "fixtures/expected/includeByTag"
+      }
+    ]
+  }
 }

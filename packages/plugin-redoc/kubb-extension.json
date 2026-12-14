@@ -30,5 +30,34 @@
       "type": "text",
       "default": "docs.html"
     }
-  ]
+  ],
+  "blueprint": {
+    "cases": [
+      {
+        "name": "petStore",
+        "input": "../../schemas/3.0.x/petStore.yaml",
+        "adapter": {
+          "name": "adapter-oas",
+          "options": {
+            "validate": false,
+            "enums": "root"
+          }
+        },
+        "output": {
+          "barrel": false
+        },
+        "plugins": [
+          {
+            "name": "plugin-redoc",
+            "options": {
+              "output": {
+                "path": "./docs.html"
+              }
+            }
+          }
+        ],
+        "expected": "fixtures/expected/petStore"
+      }
+    ]
+  }
 }

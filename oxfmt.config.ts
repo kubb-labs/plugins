@@ -12,6 +12,7 @@ export default defineConfig({
   endOfLine: 'lf',
   ignorePatterns: [
     '**/__snapshots__/**',
+    '**/fixtures/expected/**',
     '**/schemas/**',
     '**/dist/**',
     '**/artifacts/**',

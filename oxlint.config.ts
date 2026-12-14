@@ -5,6 +5,7 @@ export default defineConfig({
   ignorePatterns: [
     '**/node_modules/**',
     '**/__snapshots__/**',
+    '**/fixtures/expected/**',
     '**/schemas/**',
     '**/coverage/**',
     '**/assets/**',

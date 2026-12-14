@@ -224,5 +224,105 @@
       "description": "Text added at the end of every generated file",
       "type": "text"
     }
-  ]
+  ],
+  "blueprint": {
+    "cases": [
+      {
+        "name": "inferredIncludeByTag",
+        "input": "../../schemas/3.0.x/petStore.yaml",
+        "adapter": {
+          "name": "adapter-oas",
+          "options": {
+            "validate": false
+          }
+        },
+        "plugins": [
+          {
+            "name": "plugin-valibot",
+            "options": {
+              "inferred": true,
+              "include": [
+                {
+                  "type": "tag",
+                  "pattern": "store"
+                }
+              ]
+            }
+          }
+        ],
+        "expected": "fixtures/expected/inferredIncludeByTag"
+      },
+      {
+        "name": "dateCoercionTypeGuards",
+        "input": "../../schemas/3.0.x/petStore.yaml",
+        "adapter": {
+          "name": "adapter-oas",
+          "options": {
+            "validate": false,
+            "dateType": "date"
+          }
+        },
+        "output": {
+          "barrel": false
+        },
+        "plugins": [
+          {
+            "name": "plugin-valibot",
+            "options": {
+              "output": {
+                "path": "./valibot",
+                "barrel": false,
+                "mode": "directory"
+              },
+              "coercion": true,
+              "typeGuards": true,
+              "inferred": true,
+              "include": [
+                {
+                  "type": "tag",
+                  "pattern": "store"
+                }
+              ]
+            }
+          }
+        ],
+        "expected": "fixtures/expected/dateCoercionTypeGuards"
+      },
+      {
+        "name": "groupByTag",
+        "input": "../../schemas/3.0.x/petStore.yaml",
+        "adapter": {
+          "name": "adapter-oas",
+          "options": {
+            "validate": false
+          }
+        },
+        "output": {
+          "barrel": false
+        },
+        "plugins": [
+          {
+            "name": "plugin-valibot",
+            "options": {
+              "output": {
+                "path": "./valibot",
+                "barrel": false,
+                "mode": "directory"
+              },
+              "group": {
+                "type": "tag"
+              },
+              "include": [
+                {
+                  "type": "tag",
+                  "pattern": "pet"
+                }
+              ]
+            }
+          }
+        ],
+        "expected": "fixtures/expected/groupByTag"
+      }
+    ]
+  }
 }
