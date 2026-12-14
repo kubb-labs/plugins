@@ -12,7 +12,6 @@
       "Bash(pnpm --filter * exec tsc *)",
       "Bash(pnpm test --run *)",
       "Bash(pnpm test *)",
-      "Bash(pnpm test:bench *)",
       "Bash(pnpm lint *)",
       "Bash(pnpm lint:fix *)",
       "Bash(pnpm format *)",
