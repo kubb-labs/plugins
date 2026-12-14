@@ -28,7 +28,6 @@ async function generate(clientPlugin: unknown, input: string) {
       output: { path: output, barrel: { type: 'named' } },
       adapter: adapterOas({ validate: false }),
       parsers: [parserTs()],
-      reporters: [],
       storage: fsStorage(),
       plugins: [pluginBarrel(), pluginTs({ output: { path: './types', barrel: { type: 'named' } } }), clientPlugin],
     } as Config,

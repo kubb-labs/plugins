@@ -14,18 +14,18 @@ allowBuilds:
 catalog:
   # Ranges, not pins: these end up in the published dependencies and peerDependencies of every
   # plugin, and a pin there conflicts with any newer Kubb release the user installs.
-  '@kubb/adapter-oas': ^5.41.5
-  '@kubb/ast': ^5.41.5
-  '@kubb/build': ^5.41.5
-  '@kubb/core': ^5.41.5
-  '@kubb/kit': ^5.41.5
-  '@kubb/plugin-barrel': ^5.41.5
-  '@kubb/renderer-jsx': ^5.41.5
-  '@kubb/parser-ts': ^5.41.5
+  '@kubb/adapter-oas': ^5.41.6
+  '@kubb/ast': ^5.41.6
+  '@kubb/build': ^5.41.6
+  '@kubb/core': ^5.41.6
+  '@kubb/kit': ^5.41.6
+  '@kubb/plugin-barrel': ^5.41.6
+  '@kubb/renderer-jsx': ^5.41.6
+  '@kubb/parser-ts': ^5.41.6
   '@types/node': 22.20.7
   '@types/react': ^19.3.3
   '@vitest/coverage-v8': ^5.1.2
-  kubb: ^5.41.5
+  kubb: ^5.41.6
   oxfmt: ^0.81.0
   oxlint: ^1.96.0
   prettier: ^3.10.2

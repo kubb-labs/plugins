@@ -46,7 +46,7 @@ async function typecheck(file: string): Promise<Array<string>> {
   }
 }
 
-type BuildConfig = Omit<Config, 'plugins' | 'reporters'> & { plugins: unknown }
+type BuildConfig = Omit<Config, 'plugins'> & { plugins: unknown }
 
 const configs: Array<{ name: string; config: BuildConfig }> = [
   // ─── locale ─────────────────────────────────────────────────────────────

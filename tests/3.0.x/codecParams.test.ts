@@ -66,7 +66,6 @@ async function loadClient(
       output: { path: output, barrel: false },
       adapter: adapterOas({ validate: false, ...adapter }),
       parsers: [parserTs()],
-      reporters: [],
       storage: fsStorage(),
       plugins,
     } as Config,
