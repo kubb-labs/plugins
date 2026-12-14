@@ -1,0 +1,339 @@
+[
+  {
+    "name": "discriminatorAllOf",
+    "input": "../../schemas/3.0.x/discriminatorAllOf.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false,
+        "enums": "root"
+      }
+    },
+    "output": {
+      "barrel": false
+    },
+    "plugins": [
+      {
+        "name": "plugin-ts",
+        "options": {
+          "output": {
+            "path": "./types",
+            "barrel": false,
+            "mode": "directory"
+          }
+        }
+      },
+      {
+        "name": "plugin-zod",
+        "options": {
+          "output": {
+            "path": "./zod",
+            "barrel": false,
+            "mode": "directory"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "discriminatorAnyOf",
+    "input": "../../schemas/3.0.x/discriminatorAnyOf.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false,
+        "enums": "root"
+      }
+    },
+    "output": {
+      "clean": true,
+      "barrel": false
+    },
+    "plugins": [
+      {
+        "name": "plugin-ts",
+        "options": {
+          "output": {
+            "path": "types",
+            "mode": "directory"
+          }
+        }
+      },
+      {
+        "name": "plugin-zod",
+        "options": {
+          "output": {
+            "path": "./zod",
+            "barrel": false,
+            "mode": "directory"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "discriminatorOneOf",
+    "input": "../../schemas/3.0.x/discriminatorOneOf.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false,
+        "enums": "root"
+      }
+    },
+    "output": {
+      "barrel": false
+    },
+    "plugins": [
+      {
+        "name": "plugin-ts",
+        "options": {
+          "output": {
+            "path": "./types",
+            "barrel": false,
+            "mode": "directory"
+          }
+        }
+      },
+      {
+        "name": "plugin-zod",
+        "options": {
+          "output": {
+            "path": "./zod",
+            "barrel": false,
+            "mode": "directory"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "discriminatorImplicit",
+    "input": "../../schemas/3.0.x/discriminatorImplicit.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false,
+        "enums": "root"
+      }
+    },
+    "output": {
+      "barrel": false
+    },
+    "plugins": [
+      {
+        "name": "plugin-zod",
+        "options": {
+          "output": {
+            "path": "./zod",
+            "barrel": false,
+            "mode": "directory"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "discriminatorOneOfMini",
+    "input": "../../schemas/3.0.x/discriminatorOneOf.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false,
+        "enums": "root"
+      }
+    },
+    "output": {
+      "barrel": false
+    },
+    "plugins": [
+      {
+        "name": "plugin-zod",
+        "options": {
+          "mini": true,
+          "output": {
+            "path": "./zod",
+            "barrel": false,
+            "mode": "directory"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "discriminatorOneOfExternalRef",
+    "input": "../../schemas/3.0.x/discriminatorOneOfExternalRef.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false,
+        "enums": "root"
+      }
+    },
+    "output": {
+      "barrel": false
+    },
+    "plugins": [
+      {
+        "name": "plugin-zod",
+        "options": {
+          "output": {
+            "path": "./zod",
+            "barrel": false,
+            "mode": "directory"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "issue2619",
+    "input": "../../schemas/external-refs/returns/main.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false,
+        "enums": "root"
+      }
+    },
+    "output": {
+      "barrel": false
+    },
+    "plugins": [
+      {
+        "name": "plugin-zod",
+        "options": {
+          "output": {
+            "path": "./zod",
+            "barrel": false,
+            "mode": "directory"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "excludeByOperationId",
+    "input": "../../schemas/3.0.x/petStore.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false,
+        "enums": "root"
+      }
+    },
+    "output": {
+      "barrel": false
+    },
+    "plugins": [
+      {
+        "name": "plugin-zod",
+        "options": {
+          "output": {
+            "path": "./zod",
+            "barrel": false,
+            "mode": "directory"
+          },
+          "exclude": [
+            {
+              "type": "operationId",
+              "pattern": "addPet"
+            },
+            {
+              "type": "operationId",
+              "pattern": "deletePet"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "includeByTag",
+    "input": "../../schemas/3.0.x/petStore.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false,
+        "enums": "root"
+      }
+    },
+    "output": {
+      "barrel": false
+    },
+    "plugins": [
+      {
+        "name": "plugin-zod",
+        "options": {
+          "output": {
+            "path": "./zod",
+            "barrel": false,
+            "mode": "directory"
+          },
+          "include": [
+            {
+              "type": "tag",
+              "pattern": "pet"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "groupByTag",
+    "input": "../../schemas/3.0.x/petStore.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false,
+        "enums": "root"
+      }
+    },
+    "output": {
+      "barrel": false
+    },
+    "plugins": [
+      {
+        "name": "plugin-zod",
+        "options": {
+          "output": {
+            "path": "./zod",
+            "barrel": false,
+            "mode": "directory"
+          },
+          "group": {
+            "type": "tag"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "coercion",
+    "input": "../../schemas/3.0.x/petStore.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false,
+        "enums": "root"
+      }
+    },
+    "output": {
+      "barrel": false
+    },
+    "plugins": [
+      {
+        "name": "plugin-zod",
+        "options": {
+          "output": {
+            "path": "./zod",
+            "barrel": false,
+            "mode": "directory"
+          },
+          "coercion": true
+        }
+      }
+    ]
+  }
+]

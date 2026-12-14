@@ -8,7 +8,7 @@
   },
   // Published packages: other repositories import their exports and class members.
   "publicPackages": ["@kubb/*"],
-  // Generated output: the example projects, the snapshot fixtures and the blueprint cases.
+  // Generated output: the example projects, the snapshot fixtures and the option cases.
   "ignorePatterns": ["**/__snapshots__/**", "**/fixtures/expected/**", "examples/**"],
   // The Kubb CLI loads these by path.
   "entry": ["tests/e2e/kubb*.config.js"],

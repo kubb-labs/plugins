@@ -1,0 +1,42 @@
+[
+  {
+    "name": "sdkSingle",
+    "input": "../../schemas/3.0.x/petStore.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false,
+        "enums": "root"
+      }
+    },
+    "output": {
+      "barrel": false
+    },
+    "plugins": [
+      {
+        "name": "plugin-ts",
+        "options": {
+          "output": {
+            "path": "./types",
+            "barrel": false,
+            "mode": "directory"
+          }
+        }
+      },
+      {
+        "name": "plugin-ky",
+        "options": {
+          "output": {
+            "path": "./clients",
+            "barrel": false,
+            "mode": "directory"
+          },
+          "sdk": {
+            "mode": "flat",
+            "name": "PetStore"
+          }
+        }
+      }
+    ]
+  }
+]

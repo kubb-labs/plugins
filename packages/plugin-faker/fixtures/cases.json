@@ -1,0 +1,240 @@
+[
+  {
+    "name": "locale",
+    "input": "../../schemas/3.0.x/petStore.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false,
+        "enums": "root"
+      }
+    },
+    "output": {
+      "barrel": false
+    },
+    "plugins": [
+      {
+        "name": "plugin-ts",
+        "options": {
+          "output": {
+            "path": "./types",
+            "barrel": false,
+            "mode": "directory"
+          }
+        }
+      },
+      {
+        "name": "plugin-faker",
+        "options": {
+          "output": {
+            "path": "./faker",
+            "barrel": false,
+            "mode": "directory"
+          },
+          "locale": "de"
+        }
+      }
+    ]
+  },
+  {
+    "name": "seed",
+    "input": "../../schemas/3.0.x/petStore.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false,
+        "enums": "root"
+      }
+    },
+    "output": {
+      "barrel": false
+    },
+    "plugins": [
+      {
+        "name": "plugin-ts",
+        "options": {
+          "output": {
+            "path": "./types",
+            "barrel": false,
+            "mode": "directory"
+          }
+        }
+      },
+      {
+        "name": "plugin-faker",
+        "options": {
+          "output": {
+            "path": "./faker",
+            "barrel": false,
+            "mode": "directory"
+          },
+          "seed": [42]
+        }
+      }
+    ]
+  },
+  {
+    "name": "regexGeneratorRandexp",
+    "input": "../../schemas/3.0.x/petStore.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false,
+        "enums": "root"
+      }
+    },
+    "output": {
+      "barrel": false
+    },
+    "plugins": [
+      {
+        "name": "plugin-ts",
+        "options": {
+          "output": {
+            "path": "./types",
+            "barrel": false,
+            "mode": "directory"
+          }
+        }
+      },
+      {
+        "name": "plugin-faker",
+        "options": {
+          "output": {
+            "path": "./faker",
+            "barrel": false,
+            "mode": "directory"
+          },
+          "regexGenerator": "randexp"
+        }
+      }
+    ]
+  },
+  {
+    "name": "excludeByOperationId",
+    "input": "../../schemas/3.0.x/petStore.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false,
+        "enums": "root"
+      }
+    },
+    "output": {
+      "barrel": false
+    },
+    "plugins": [
+      {
+        "name": "plugin-ts",
+        "options": {
+          "output": {
+            "path": "./types",
+            "barrel": false,
+            "mode": "directory"
+          }
+        }
+      },
+      {
+        "name": "plugin-faker",
+        "options": {
+          "output": {
+            "path": "./faker",
+            "barrel": false,
+            "mode": "directory"
+          },
+          "exclude": [
+            {
+              "type": "operationId",
+              "pattern": "addPet"
+            },
+            {
+              "type": "operationId",
+              "pattern": "deletePet"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "includeByTag",
+    "input": "../../schemas/3.0.x/petStore.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false,
+        "enums": "root"
+      }
+    },
+    "output": {
+      "barrel": false
+    },
+    "plugins": [
+      {
+        "name": "plugin-ts",
+        "options": {
+          "output": {
+            "path": "./types",
+            "barrel": false,
+            "mode": "directory"
+          }
+        }
+      },
+      {
+        "name": "plugin-faker",
+        "options": {
+          "output": {
+            "path": "./faker",
+            "barrel": false,
+            "mode": "directory"
+          },
+          "include": [
+            {
+              "type": "tag",
+              "pattern": "pet"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "groupByTag",
+    "input": "../../schemas/3.0.x/petStore.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false,
+        "enums": "root"
+      }
+    },
+    "output": {
+      "barrel": false
+    },
+    "plugins": [
+      {
+        "name": "plugin-ts",
+        "options": {
+          "output": {
+            "path": "./types",
+            "barrel": false,
+            "mode": "directory"
+          }
+        }
+      },
+      {
+        "name": "plugin-faker",
+        "options": {
+          "output": {
+            "path": "./faker",
+            "barrel": false,
+            "mode": "directory"
+          },
+          "group": {
+            "type": "tag"
+          }
+        }
+      }
+    ]
+  }
+]

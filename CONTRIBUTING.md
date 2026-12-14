@@ -111,33 +111,28 @@ pnpm vitest run --config ./configs/vitest.config.ts -u packages/plugin-ts   # up
 
 ### Option cases
 
-Each plugin's option tests live in its `kubb-extension.json`, under `blueprint.cases`. A case is one whole build: an
-`input`, the `adapter`, the config's `output` options, the `plugins`, and an `expected` folder in
-`packages/<plugin>/fixtures/expected/<name>/`. `tests/3.0.x/blueprints.test.ts` builds every case and compares the files
-in the top-level folders `expected` holds, so a changed, missing or extra file fails:
+Each plugin's option tests live in `packages/<plugin>/fixtures/cases.json`. A case is one whole build: an `input`,
+the `adapter`, the config's `output` options, and the `plugins`. Its expected files are in
+`packages/<plugin>/fixtures/expected/<name>/`. `tests/3.0.x/cases.test.ts` builds every case and compares the files in
+the top-level folders that folder holds, so a changed, missing or extra file fails:
 
-```json [packages/plugin-swr/kubb-extension.json]
-{
-  "blueprint": {
-    "cases": [
-      {
-        "name": "queryDisabled",
-        "input": "../../schemas/3.0.x/petStore.yaml",
-        "adapter": { "name": "adapter-oas", "options": { "validate": false, "enums": "root" } },
-        "output": { "barrel": false },
-        "plugins": [{ "name": "plugin-ts" }, { "name": "plugin-axios" }, { "name": "plugin-swr", "options": { "query": false } }],
-        "expected": "fixtures/expected/queryDisabled"
-      }
-    ]
+```json [packages/plugin-swr/fixtures/cases.json]
+[
+  {
+    "name": "queryDisabled",
+    "input": "../../schemas/3.0.x/petStore.yaml",
+    "adapter": { "name": "adapter-oas", "options": { "validate": false, "enums": "root" } },
+    "output": { "barrel": false },
+    "plugins": [{ "name": "plugin-ts" }, { "name": "plugin-axios" }, { "name": "plugin-swr", "options": { "query": false } }]
   }
-}
+]
 ```
 
 To add a case, add its entry and run the runner with `-u`: a new case writes every generated file, so delete the
 folders other plugins own. A case whose options hold a function goes in `tests/3.0.x/functionOptions.test.ts`.
 
 ```bash
-pnpm vitest run --config ./configs/vitest.config.ts -u tests/3.0.x/blueprints.test.ts -t "plugin-swr blueprint"
+pnpm vitest run --config ./configs/vitest.config.ts -u tests/3.0.x/cases.test.ts -t "plugin-swr cases"
 ```
 
 ### Test registry

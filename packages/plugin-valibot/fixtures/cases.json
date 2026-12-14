@@ -1,0 +1,95 @@
+[
+  {
+    "name": "inferredIncludeByTag",
+    "input": "../../schemas/3.0.x/petStore.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false
+      }
+    },
+    "plugins": [
+      {
+        "name": "plugin-valibot",
+        "options": {
+          "inferred": true,
+          "include": [
+            {
+              "type": "tag",
+              "pattern": "store"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "dateCoercionTypeGuards",
+    "input": "../../schemas/3.0.x/petStore.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false,
+        "dateType": "date"
+      }
+    },
+    "output": {
+      "barrel": false
+    },
+    "plugins": [
+      {
+        "name": "plugin-valibot",
+        "options": {
+          "output": {
+            "path": "./valibot",
+            "barrel": false,
+            "mode": "directory"
+          },
+          "coercion": true,
+          "typeGuards": true,
+          "inferred": true,
+          "include": [
+            {
+              "type": "tag",
+              "pattern": "store"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "groupByTag",
+    "input": "../../schemas/3.0.x/petStore.yaml",
+    "adapter": {
+      "name": "adapter-oas",
+      "options": {
+        "validate": false
+      }
+    },
+    "output": {
+      "barrel": false
+    },
+    "plugins": [
+      {
+        "name": "plugin-valibot",
+        "options": {
+          "output": {
+            "path": "./valibot",
+            "barrel": false,
+            "mode": "directory"
+          },
+          "group": {
+            "type": "tag"
+          },
+          "include": [
+            {
+              "type": "tag",
+              "pattern": "pet"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -12,7 +12,7 @@ import { buildCase, type CaseConfig, expectFolder } from './buildCase.ts'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
-// Cases whose options hold functions, which `blueprint.cases` in kubb-extension.json cannot store as JSON.
+// Cases whose options hold functions, which a plugin's `fixtures/cases.json` cannot store as JSON.
 const cases: Array<{ name: string; config: CaseConfig }> = [
   {
     // The macro strips `description` from every schema node, so the type files hold no `@description` tag.
