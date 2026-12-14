@@ -1,5 +1,5 @@
 // Core members are listed by name: the plugin `.d.ts` bundler drops `export * from '@kubb/ast'` inside a namespace.
-export { factory, file, json, macro, node, ref } from '@kubb/ast'
+export { factory, file, macro, node, ref } from '@kubb/ast'
 export type {
   ArraySchemaNode,
   ArrowFunctionNode,
