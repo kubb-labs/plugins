@@ -15,7 +15,7 @@ const __dirname = path.dirname(__filename)
 
 const version = '3.0.x'
 
-type BuildConfig = Omit<Config, 'plugins' | 'reporters'> & { plugins: unknown }
+type BuildConfig = Omit<Config, 'plugins'> & { plugins: unknown }
 
 const base = {
   root: __dirname,

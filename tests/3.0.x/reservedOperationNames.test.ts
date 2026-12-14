@@ -32,7 +32,6 @@ describe('reserved operation names', () => {
           output: { path: output, barrel: false },
           adapter: adapterOas({ validate: false }),
           parsers: [parserTs()],
-          reporters: [],
           storage: fsStorage(),
           plugins: [
             pluginTs({ output: { path: './types', barrel: false } }),

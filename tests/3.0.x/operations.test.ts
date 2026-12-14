@@ -26,7 +26,6 @@ describe("pluginTs({ operations: 'inline' }) with its consumers", () => {
         output: { path: output, barrel: false },
         adapter: adapterOas({ validate: false }),
         parsers: [parserTs()],
-        reporters: [],
         storage: fsStorage(),
         plugins: [
           pluginTs({ output: { path: './types', barrel: false }, operations: 'inline' }),

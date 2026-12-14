@@ -25,7 +25,6 @@ async function generate(name: string, validator: NonNullable<Parameters<typeof p
       output: { path: output, barrel: false },
       adapter: adapterOas({ validate: false, dateType: 'date' }),
       parsers: [parserTs()],
-      reporters: [],
       storage: fsStorage(),
       plugins: [
         pluginZod({ inferred: 'codec', output: { path: './zod', barrel: false } }),

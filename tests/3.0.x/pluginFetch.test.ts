@@ -20,7 +20,7 @@ const __dirname = path.dirname(__filename)
 
 const version = '3.0.x'
 
-type BuildConfig = Omit<Config, 'plugins' | 'storage' | 'reporters'> & { plugins: unknown }
+type BuildConfig = Omit<Config, 'plugins' | 'storage'> & { plugins: unknown }
 
 const configs: Array<{ name: string; config: BuildConfig }> = [
   // ─── sdk class with composed root ───────────────────────────────────────
@@ -153,7 +153,6 @@ describe(`plugin-fetch options ${version}`, () => {
         output: { path: output, barrel: false },
         adapter: adapterOas({ validate: false, enums: 'root' }),
         parsers: [parserTs({ extension: { '.ts': '.ts' } })],
-        reporters: [],
         storage: fsStorage(),
         plugins: [pluginTs({ output: { path: './types', barrel: false } }), pluginFetch({ output: { path: './clients', barrel: false } })],
       } as Config,
@@ -197,7 +196,6 @@ describe(`plugin-fetch options ${version}`, () => {
         output: { path: output, barrel: false },
         adapter: adapterOas({ validate: false, enums: 'root' }),
         parsers: [parserTs()],
-        reporters: [],
         storage: fsStorage(),
         plugins: [
           pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
@@ -237,7 +235,6 @@ describe(`plugin-fetch options ${version}`, () => {
         output: { path: output, barrel: { type: 'named' } },
         adapter: adapterOas({ validate: false, enums: 'root' }),
         parsers: [parserTs()],
-        reporters: [],
         storage: fsStorage(),
         plugins: [
           pluginBarrel(),
