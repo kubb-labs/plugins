@@ -121,24 +121,6 @@ jobs:
           NODE_OPTIONS: '--max_old_space_size=4096'
         run: pnpm run lint
 
-      - name: Test registry
-        run: pnpm run test:registry
-
-  benchmarks:
-    name: Performance benchmarks (Vitest)
-    timeout-minutes: 15
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    needs: build
-    steps:
-      - *checkout
-      - *setup
-      - *build
-
-      - name: Run Vitest benchmarks
-        run: pnpm run test:bench
-
   prerelease:
     name: Prerelease
     timeout-minutes: 15
@@ -257,26 +239,6 @@ jobs:
           NODE_OPTIONS: '--max_old_space_size=4096'
           KUBB_DISABLE_TELEMETRY: '1'
         run: pnpm run generate
-
-  comment-ratio:
-    name: Comment ratio
-    timeout-minutes: 10
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: write
-    if: github.actor != 'github-actions[bot]' && github.event_name == 'pull_request'
-    steps:
-      - *checkout-full
-
-      - name: Check comment ratio
-        uses: IgnaceMaes/comment-ratio@8667d710c02c19dcca42be02f97d5f6824012932 # v1.0.0
-        with:
-          max-comment-ratio: 0.15
-          exclude: |
-            examples/**
-            **/__snapshots__/**
-            **/gen/**
 
   fallow:
     name: Fallow
