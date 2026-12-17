@@ -91,7 +91,7 @@
     "@kubb/plugin-client": "workspace:^"
   },
   "devDependencies": {
-    "ky": "^2.2.0",
+    "ky": "^2.3.0",
     "typescript": "catalog:"
   },
   "peerDependencies": {

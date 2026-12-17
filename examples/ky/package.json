@@ -21,7 +21,7 @@
     "@kubb/plugin-ky": "workspace:*",
     "@kubb/plugin-ts": "workspace:*",
     "kubb": "catalog:",
-    "ky": "^2.2.0"
+    "ky": "^2.3.0"
   },
   "devDependencies": {
     "typescript": "catalog:"
