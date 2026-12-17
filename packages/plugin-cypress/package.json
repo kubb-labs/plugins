@@ -82,7 +82,7 @@
     "@internals/ast": "workspace:*",
     "@internals/shared": "workspace:*",
     "@internals/utils": "workspace:*",
-    "cypress": "^16.5.0"
+    "cypress": "^16.5.1"
   },
   "peerDependencies": {
     "cypress": "^15.0.0 || ^16.0.0"
