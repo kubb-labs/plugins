@@ -1,5 +1,13 @@
 # @kubb/plugin-axios
 
+## 6.10.1
+
+### Patch Changes
+
+- [#1748](https://github.com/kubb-labs/plugins/pull/1748) [`811ba86`](https://github.com/kubb-labs/plugins/commit/811ba86a09917df44e50b8feb63312e165108bd9) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.42.0.
+- Updated dependencies [[`811ba86`](https://github.com/kubb-labs/plugins/commit/811ba86a09917df44e50b8feb63312e165108bd9)]:
+  - @kubb/plugin-client@6.9.1
+
 ## 6.10.0
 
 ### Minor Changes
