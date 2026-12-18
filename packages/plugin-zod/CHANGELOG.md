@@ -1,5 +1,11 @@
 # @kubb/plugin-zod
 
+## 5.14.3
+
+### Patch Changes
+
+- [#1748](https://github.com/kubb-labs/plugins/pull/1748) [`811ba86`](https://github.com/kubb-labs/plugins/commit/811ba86a09917df44e50b8feb63312e165108bd9) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.42.0.
+
 ## 5.14.2
 
 ### Patch Changes
