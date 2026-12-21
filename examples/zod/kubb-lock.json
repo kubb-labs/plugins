@@ -2,15 +2,15 @@
   "lockfileVersion": 1,
   "inputs": {
     "zod": {
-      "hash": "8964c246262a5595642b484cdd92fa7adeae4c545d14313935476744c27f96ee",
+      "hash": "86abcee0ed8289bc0d6e663f1261eafde5ddeeffe21978ae731c1523746ca376",
       "sources": ["petStore.yaml"]
     },
     "zod-mini": {
-      "hash": "62637ae1eea7f02d0be740b1aca213baa5ae401db017a0958fd59113acfa9dbc",
+      "hash": "595b315446a4f8cd801c32a63cb014e7ba548e406537e4209cd7b9d1122cb3c6",
       "sources": ["petStore.yaml"]
     },
     "zod-union": {
-      "hash": "dd4da79a31529128f67332936371b0e0a4a73d5df538c604cc6e650281313d18",
+      "hash": "c6c7109f4cf40ec1ee472afaae599bb61420a32eb513057922f54c73e666c89b",
       "sources": ["unionWithReadOnly.yaml"]
     }
   },
