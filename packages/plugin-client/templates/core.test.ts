@@ -1992,6 +1992,10 @@ describe('toRequestInit', () => {
   test('leaves credentials out when the call sets none', () => {
     expect(toRequestInit({ url: '/pet', method: 'GET', headers: {} })).not.toHaveProperty('credentials')
   })
+
+  test('leaves signal out when the call sets none', () => {
+    expect(toRequestInit({ url: '/pet', method: 'GET', headers: {} })).not.toHaveProperty('signal')
+  })
 })
 
 describe('getUrl', () => {

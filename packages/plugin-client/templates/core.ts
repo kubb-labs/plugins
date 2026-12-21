@@ -146,8 +146,9 @@ export function toRequestInit(request: ResolvedRequest): RequestInit {
     method: request.method,
     headers: request.headers,
     body: request.body ?? null,
-    signal: request.signal ?? null,
   }
+  // React Native types `RequestInit.signal` without `null`, so the key stays out when there is no signal.
+  if (request.signal) init.signal = request.signal
   if (request.credentials) init.credentials = request.credentials
   return init
 }
