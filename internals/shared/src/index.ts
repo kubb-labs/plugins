@@ -2,6 +2,7 @@ export { conditionExpression, getContainsCount, memberPresenceExpression, NOT_OB
 export type { ConditionExpressionOptions, ContainsCount, TypeGuards } from './checks.ts'
 export { createSchemaResolver } from './schemaResolver.ts'
 export { createInferredTypeResolver } from './inferredTypeResolver.ts'
+export type { InferredSchemaResolver } from './inferredTypeResolver.ts'
 export { collectDirectionalRefNames, containsDirectionalNode, variesByDirection } from './direction.ts'
 export {
   buildClientOptionType,

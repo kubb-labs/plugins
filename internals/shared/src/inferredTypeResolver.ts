@@ -1,7 +1,7 @@
 import type { ast } from '@internals/ast'
 import type { Resolver } from '@kubb/kit'
 
-type InferredSchemaResolver = Resolver & {
+export type InferredSchemaResolver = Resolver & {
   schema: { type(name: string): string }
   param: Record<'name' | 'path' | 'query' | 'headers' | 'cookies', (node: ast.OperationNode, param: ast.ParameterNode) => string>
   response: Record<'body' | 'response' | 'responses' | 'options', (node: ast.OperationNode) => string> &
