@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "inputs": {
     "petStore": {
-      "hash": "d840328b68c0b3ecf8b905a7cf8595931e3f1ce95fc2b9405fb8a56abd703340",
+      "hash": "4ce64860936a250439cce91fa2867168cfd93f3222e7a3628a097c89d97a7283",
       "sources": ["petStore.yaml"]
     }
   },
@@ -20,8 +20,8 @@
       "output": "7a6b5d8468d69d311d205ea791efdde20c52f9753bc4c74a3acc8c6b6cfee0b0"
     },
     "src/gen/.kubb/core.ts": {
-      "source": "e33c9661cda9c73cde7747fcce78c7181dd248db7211dfb9129b6b0152e99017",
-      "output": "f700b6b957243613ff1a7fcc5ec7e51856610e828b5b069bab4a89d3199eef21"
+      "source": "001a847e9dad159a8a5315a070d266fd36bf81c1ef0c6c224e2511749c21bbfb",
+      "output": "a2867e33509d7cebf8bbdada542ea2957191236b4691d32d978ac86821a95f08"
     },
     "src/gen/.kubb/mediaTypes.ts": {
       "source": "ed4fdd9e186fd29aec0cc3593907b3078ee272ab2e2359fa541353df5b200fb8",
