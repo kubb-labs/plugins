@@ -82,6 +82,7 @@
     "@internals/ast": "workspace:*",
     "@internals/shared": "workspace:*",
     "@internals/utils": "workspace:*",
+    "@kubb/plugin-ts": "workspace:^",
     "valibot": "^1.6.0"
   },
   "peerDependencies": {

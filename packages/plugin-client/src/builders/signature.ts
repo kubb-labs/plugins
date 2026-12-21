@@ -44,8 +44,8 @@ export type BuildGroupedOptionsSignatureOptions = {
  * record. There are no positional arguments.
  *
  * The generated file imports `<Name>Options` and `<Name>Responses` and uses them directly, so no
- * per-operation input type has to be emitted. Both names come from `types`, which is `plugin-ts` or
- * `plugin-zod`'s inferred types (see `resolveOperationTypes`).
+ * per-operation input type has to be emitted. Both names come from `types`, which is `plugin-ts`, or
+ * `plugin-zod`'s or `plugin-valibot`'s inferred types (see `resolveOperationTypes`).
  */
 export function buildGroupedOptionsSignature({
   node,

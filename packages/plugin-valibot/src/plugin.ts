@@ -1,4 +1,6 @@
-import { addMacro, addTemplate, defineExtension, Resolver, setPrinter, setResolver } from '@kubb/kit'
+import { createInferredTypeResolver } from '@internals/shared'
+import { addMacro, addTemplate, defineExtension, getResolver, provide, Resolver, setPrinter, setResolver } from '@kubb/kit'
+import type { ResolverTs } from '@kubb/plugin-ts'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { createPrinterValibot } from './printers/createPrinterValibot.ts'
@@ -55,6 +57,10 @@ export const pluginValibot = defineExtension<PluginValibot>({
     } = options
 
     setResolver(userResolver ? Resolver.merge(resolverValibot, ...[userResolver].flat()) : resolverValibot)
+    // Inferred types are the fallback source of operation types when plugin-ts is not in the pipeline.
+    if (inferred) {
+      provide('types', () => createInferredTypeResolver<ResolverTs>(getResolver(pluginValibotName)), { priority: -1 })
+    }
     addMacro(...(userMacros ?? []))
     setPrinter(createPrinterValibot)
     addTemplate(valibotSchema)

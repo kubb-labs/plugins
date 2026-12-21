@@ -1,9 +1,10 @@
+import { createInferredTypeResolver } from '@internals/shared'
 import { addMacro, addTemplate, defineExtension, getResolver, provide, Resolver, setPrinter, setResolver } from '@kubb/kit'
+import type { ResolverTs } from '@kubb/plugin-ts'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { createPrinterZod } from './printers/createPrinterZod.ts'
 import { resolverZod } from './resolvers/resolverZod.ts'
-import { toZodTypeResolver } from './resolvers/toZodTypeResolver.ts'
 import { zodOperation } from './templates/zodOperation.tsx'
 import { zodSchema } from './templates/zodSchema.tsx'
 import type { PluginZod } from './types.ts'
@@ -70,7 +71,7 @@ export const pluginZod = defineExtension<PluginZod>({
     const resolvedInferred = inferred === 'direction' ? 'codec' : inferred
     // Codec types carry the domain value, so they win over plugin-ts. Plain inferred types are the fallback without plugin-ts.
     if (resolvedInferred) {
-      provide('types', () => toZodTypeResolver(getResolver(pluginZodName)), { priority: resolvedInferred === 'codec' ? 1 : -1 })
+      provide('types', () => createInferredTypeResolver<ResolverTs>(getResolver(pluginZodName)), { priority: resolvedInferred === 'codec' ? 1 : -1 })
     }
     addMacro(...(userMacros ?? []))
     setPrinter(createPrinterZod)

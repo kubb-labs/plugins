@@ -1,16 +1,26 @@
 import type { ast } from '@internals/ast'
-import type { ResolverTs } from '@kubb/plugin-ts'
-import type { ResolverZod } from '../types.ts'
+import type { Resolver } from '@kubb/kit'
 
-/** A `plugin-ts` shaped resolver over the types `pluginZod({ inferred })` exports next to each schema. */
-export function toZodTypeResolver(resolver: ResolverZod): ResolverTs {
+export type InferredSchemaResolver = Resolver & {
+  schema: { type(name: string): string }
+  param: Record<'name' | 'path' | 'query' | 'headers' | 'cookies', (node: ast.OperationNode, param: ast.ParameterNode) => string>
+  response: Record<'body' | 'response' | 'responses' | 'options', (node: ast.OperationNode) => string> &
+    Record<'status' | 'headers', (node: ast.OperationNode, statusCode: ast.StatusCode) => string>
+}
+
+/**
+ * A `plugin-ts` shaped resolver over the types a validator plugin exports next to each schema with `inferred`, so
+ * `@kubb/plugin-zod` and `@kubb/plugin-valibot` can provide `types` to clients when `@kubb/plugin-ts` is missing.
+ * `TResolver` is the `ResolverTs` type, passed by the caller so this package does not depend on `@kubb/plugin-ts`.
+ */
+export function createInferredTypeResolver<TResolver>(resolver: InferredSchemaResolver): TResolver {
   const type = (name: string) => resolver.schema.type(name)
 
   return {
     ...resolver,
-    // A spread drops class methods, and `file` reads private fields. `memo` gets its own key space, apart from the zod names.
+    // A spread drops class methods, and `file` reads private fields. `memo` gets its own key space, apart from the schema names.
     file: resolver.file.bind(resolver),
-    memo: (key: string, compute: () => unknown) => resolver.memo(`plugin-zod:types:${key}`, compute),
+    memo: (key: string, compute: () => unknown) => resolver.memo(`shared:inferredTypes:${key}`, compute),
     param: {
       name: (node: ast.OperationNode, p: ast.ParameterNode) => type(resolver.param.name(node, p)),
       path: (node: ast.OperationNode, p: ast.ParameterNode) => type(resolver.param.path(node, p)),
@@ -30,14 +40,14 @@ export function toZodTypeResolver(resolver: ResolverZod): ResolverTs {
       keyName: (node: { name?: string | null }) => type(resolver.name(node.name ?? '')),
     },
     // `Resolver` is a class with private fields, which an object literal cannot satisfy.
-  } as unknown as ResolverTs
+  } as unknown as TResolver
 }
 
 declare global {
   namespace Kubb {
     interface MemoRegistry {
-      /** Every key the zod-backed `ResolverTs` memoizes. */
-      'plugin-zod:types': unknown
+      /** Every key the inferred-types resolver memoizes. */
+      'shared:inferredTypes': unknown
     }
   }
 }

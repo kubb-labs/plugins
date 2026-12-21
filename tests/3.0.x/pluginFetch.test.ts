@@ -90,6 +90,25 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       ],
     },
   },
+  // ─── valibotTypes (typed from pluginValibot, without plugin-ts) ─────────
+  {
+    name: 'valibotTypes',
+    config: {
+      root: __dirname,
+      input: '../../schemas/3.0.x/petStore.yaml',
+      output: { path: './gen', barrel: false },
+      adapter: adapterOas({ validate: false, enums: 'root' }),
+      parsers: [parserTs()],
+      plugins: [
+        pluginValibot({ inferred: true, output: { path: './valibot', barrel: false, mode: 'directory' }, include: [{ type: 'tag', pattern: 'store' }] }),
+        pluginFetch({
+          output: { path: './clients', barrel: false, mode: 'directory' },
+          validator: 'valibot',
+          include: [{ type: 'tag', pattern: 'store' }],
+        }),
+      ],
+    },
+  },
   {
     name: 'valibotValidator',
     config: {
