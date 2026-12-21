@@ -39,7 +39,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Tools
-        uses: kubb-labs/config/.github/setup@b8c038fe821ddf423bb6752dc0b35a3044091aad # main
+        uses: kubb-labs/config/.github/setup@581bb7927752df62f5fd1d392414116b790c63e9 # main
         with:
           cache: 'false'
           force-install: 'true'
@@ -57,7 +57,7 @@ jobs:
 
       - name: Release
         id: release
-        uses: kubb-labs/config/.github/actions/release@b8c038fe821ddf423bb6752dc0b35a3044091aad # main
+        uses: kubb-labs/config/.github/actions/release@581bb7927752df62f5fd1d392414116b790c63e9 # main
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -104,7 +104,7 @@ jobs:
           persist-credentials: true
 
       - name: Setup Tools
-        uses: kubb-labs/config/.github/setup@b8c038fe821ddf423bb6752dc0b35a3044091aad # main
+        uses: kubb-labs/config/.github/setup@581bb7927752df62f5fd1d392414116b790c63e9 # main
         with:
           cache: 'false'
 
@@ -112,7 +112,7 @@ jobs:
       # defaults to per-package.
       - name: Promote
         id: promote
-        uses: kubb-labs/config/.github/actions/promote@b8c038fe821ddf423bb6752dc0b35a3044091aad # main
+        uses: kubb-labs/config/.github/actions/promote@581bb7927752df62f5fd1d392414116b790c63e9 # main
         with:
           staged-packages: ${{ needs.release.outputs.staged_packages }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
