@@ -1,5 +1,13 @@
 # @kubb/plugin-ts
 
+## 6.0.15
+
+### Patch Changes
+
+- [#1748](https://github.com/kubb-labs/plugins/pull/1748) [`811ba86`](https://github.com/kubb-labs/plugins/commit/811ba86a09917df44e50b8feb63312e165108bd9) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.42.0.
+
+- [#1745](https://github.com/kubb-labs/plugins/pull/1745) [`dd63c9b`](https://github.com/kubb-labs/plugins/commit/dd63c9b8df1643076d2cd446e63fd24226fca0ed) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Update `yuku` to 0.30.2.
+
 ## 6.0.14
 
 ### Patch Changes
