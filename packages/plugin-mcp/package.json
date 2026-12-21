@@ -86,7 +86,7 @@
     "@internals/shared": "workspace:*",
     "@internals/utils": "workspace:*",
     "@kubb/plugin-client": "workspace:*",
-    "@modelcontextprotocol/server": "^2.5.0",
+    "@modelcontextprotocol/server": "^2.6.0",
     "zod": "^4.6.7"
   },
   "peerDependencies": {
