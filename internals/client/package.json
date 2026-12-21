@@ -53,6 +53,7 @@
     "@kubb/plugin-ts": "workspace:*"
   },
   "devDependencies": {
+    "@kubb/plugin-valibot": "workspace:*",
     "@kubb/plugin-zod": "workspace:*",
     "@types/node": "catalog:"
   },

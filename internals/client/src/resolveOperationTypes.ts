@@ -1,10 +1,12 @@
 import type { ast } from '@internals/ast'
 import { Diagnostics, operationKey, type TemplateContext, text, useKubb } from '@kubb/kit'
 import { pluginTsName, type ResolverTs } from '@kubb/plugin-ts'
+import type { PluginValibot } from '@kubb/plugin-valibot'
 import type { PluginZod } from '@kubb/plugin-zod'
 
-// A type-only import: the query plugins bundle this file but do not depend on @kubb/plugin-zod.
+// Type-only imports: the query plugins bundle this file but do not depend on @kubb/plugin-zod or @kubb/plugin-valibot.
 const pluginZodName = 'plugin-zod' satisfies PluginZod['name']
+const pluginValibotName = 'plugin-valibot' satisfies PluginValibot['name']
 
 /**
  * The per-operation type names a generated client references: the grouped input, the per-status
@@ -108,31 +110,32 @@ export type OperationTypeSource = OperationTypeNames & {
  * Picks the plugin generated clients, query hooks, and MCP handlers take their operation types from.
  *
  * `pluginZod({ inferred: 'codec' })` wins, so a codec param takes its domain value. Otherwise `plugin-ts`
- * wins when it is in the pipeline, and without it any `pluginZod({ inferred })`. Throws
+ * wins when it is in the pipeline, and without it any `pluginZod({ inferred })` or `pluginValibot({ inferred: true })`. Throws
  * `KUBB_MISSING_DEPENDENCY` for the current plugin when neither is available. Reads the current generator context.
  *
  * @example
  * ```ts
  * const types = resolveOperationTypes()
- * types.response.options(node) // 'GetPetByIdOptions', or 'GetPetByIdOptionsSchemaType' from zod
+ * types.response.options(node) // 'GetPetByIdOptions', or 'GetPetByIdOptionsSchemaType' from zod or valibot
  * ```
  */
 export function resolveOperationTypes(): OperationTypeSource {
   const ctx = useKubb<TemplateContext>()
   const pluginName = ctx.plugin.name
   return ctx.memo(`operationTypes:${pluginName}`, () => {
-    if (!ctx.getPlugin(pluginTsName) && !ctx.getPlugin(pluginZodName)?.options?.inferred) {
+    const hasInferredTypes = !!ctx.getPlugin(pluginZodName)?.options?.inferred || !!ctx.getPlugin(pluginValibotName)?.options?.inferred
+    if (!ctx.getPlugin(pluginTsName) && !hasInferredTypes) {
       throw new Diagnostics.Error({
         code: Diagnostics.code.missingDependency,
         severity: 'error',
         message: `Plugin "${pluginName}" has no source for operation types.`,
-        help: `Add \`pluginTs()\` before "${pluginName}", or add \`pluginZod({ inferred: true })\`.`,
+        help: `Add \`pluginTs()\` before "${pluginName}", or add \`pluginZod({ inferred: true })\` or \`pluginValibot({ inferred: true })\`.`,
         location: { kind: 'config' },
         plugin: pluginName,
       })
     }
 
-    // plugin-ts and `pluginZod({ inferred })` provide `types`, and kit picks the provider by priority.
+    // plugin-ts, `pluginZod({ inferred })` and `pluginValibot({ inferred: true })` provide `types`, and kit picks the provider by priority.
     const resolver = ctx.getResolver('types')
     // Resolved through the types resolver, so the local name never clashes with a schema or another operation type.
     const headersMap = (node: ast.OperationNode) =>

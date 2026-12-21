@@ -858,6 +858,9 @@ importers:
         specifier: workspace:*
         version: link:../../packages/plugin-ts
     devDependencies:
+      '@kubb/plugin-valibot':
+        specifier: workspace:*
+        version: link:../../packages/plugin-valibot
       '@kubb/plugin-zod':
         specifier: workspace:*
         version: link:../../packages/plugin-zod
@@ -1264,6 +1267,9 @@ importers:
       '@internals/utils':
         specifier: workspace:*
         version: link:../../internals/utils
+      '@kubb/plugin-ts':
+        specifier: workspace:^
+        version: link:../plugin-ts
       valibot:
         specifier: ^1.6.0
         version: 1.6.0(typescript@7.0.2)
