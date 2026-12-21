@@ -1,5 +1,15 @@
 # @kubb/plugin-client
 
+## 6.9.1
+
+### Patch Changes
+
+- [#1748](https://github.com/kubb-labs/plugins/pull/1748) [`811ba86`](https://github.com/kubb-labs/plugins/commit/811ba86a09917df44e50b8feb63312e165108bd9) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.42.0.
+
+- [#1751](https://github.com/kubb-labs/plugins/pull/1751) [`8f56787`](https://github.com/kubb-labs/plugins/commit/8f5678725819253f78c1ffd28441cfcdeb619ada) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Leave `signal` out of `toRequestInit` when the request has none, instead of setting it to `null`. React Native types `RequestInit.signal` without `null`, so the generated client failed type checking there.
+- Updated dependencies [[`811ba86`](https://github.com/kubb-labs/plugins/commit/811ba86a09917df44e50b8feb63312e165108bd9), [`dd63c9b`](https://github.com/kubb-labs/plugins/commit/dd63c9b8df1643076d2cd446e63fd24226fca0ed)]:
+  - @kubb/plugin-ts@6.0.15
+
 ## 6.9.0
 
 ### Minor Changes
