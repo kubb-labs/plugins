@@ -22,7 +22,7 @@ catalog:
   '@kubb/plugin-barrel': ^5.42.0
   '@kubb/renderer-jsx': ^5.42.0
   '@kubb/parser-ts': ^5.42.0
-  '@types/node': 22.20.8
+  '@types/node': 26.6.12
   '@types/react': ^19.3.4
   '@vitest/coverage-v8': ^5.1.2
   kubb: ^5.42.0

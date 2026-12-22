@@ -198,8 +198,8 @@ catalogs:
       specifier: ^5.42.0
       version: 5.42.0
     '@types/node':
-      specifier: 22.20.8
-      version: 22.20.8
+      specifier: 26.6.12
+      version: 26.6.12
     '@types/react':
       specifier: ^19.3.4
       version: 19.3.4
@@ -258,7 +258,7 @@ importers:
         version: 5.42.0(@kubb/ast@5.42.0)
       '@types/node':
         specifier: 'catalog:'
-        version: 22.20.8
+        version: 26.6.12
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.2(vitest@5.1.2)
@@ -267,7 +267,7 @@ importers:
         version: 3.59.1
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       oxfmt:
         specifier: 'catalog:'
         version: 0.83.0(svelte@5.62.0)
@@ -294,7 +294,7 @@ importers:
         version: 7.1.2
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@22.20.8)(@vitest/coverage-v8@5.1.2)(msw@3.0.12(@types/node@22.20.8)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(msw@3.0.12(@types/node@26.6.12)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
 
   examples/advanced:
     dependencies:
@@ -348,7 +348,7 @@ importers:
         version: 16.6.0
       msw:
         specifier: ^3.0.12
-        version: 3.0.12(@types/node@22.20.8)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 3.0.12(@types/node@26.6.12)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -376,7 +376,7 @@ importers:
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -397,7 +397,7 @@ importers:
         version: 1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -416,7 +416,7 @@ importers:
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -435,7 +435,7 @@ importers:
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -466,7 +466,7 @@ importers:
         version: 1.11.23
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -488,7 +488,7 @@ importers:
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       '@kubb/build':
         specifier: 'catalog:'
@@ -510,7 +510,7 @@ importers:
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       ky:
         specifier: ^2.3.0
         version: 2.3.0
@@ -547,7 +547,7 @@ importers:
         version: 1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -575,13 +575,13 @@ importers:
         version: link:../../packages/plugin-ts
       '@msw/serve':
         specifier: ^0.11.0
-        version: 0.11.0(msw@3.0.12(@types/node@22.20.8)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)))
+        version: 0.11.0(msw@3.0.12(@types/node@26.6.12)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       msw:
         specifier: ^3.0.12
-        version: 3.0.12(@types/node@22.20.8)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 3.0.12(@types/node@26.6.12)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -609,7 +609,7 @@ importers:
         version: 5.108.9(@types/react@19.3.4)(react@19.3.1)
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -634,7 +634,7 @@ importers:
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -671,7 +671,7 @@ importers:
         version: 1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -698,7 +698,7 @@ importers:
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -726,7 +726,7 @@ importers:
         version: 1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -742,7 +742,7 @@ importers:
         version: link:../../packages/plugin-valibot
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -769,7 +769,7 @@ importers:
         version: 5.108.9(vue@3.5.48(typescript@7.1.2))
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       vue:
         specifier: ^3.5.48
         version: 3.5.48(typescript@7.1.2)
@@ -794,7 +794,7 @@ importers:
         version: 1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -821,14 +821,14 @@ importers:
         version: link:../../packages/plugin-zod
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       zod:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
-        version: 22.20.8
+        version: 26.6.12
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -844,7 +844,7 @@ importers:
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
-        version: 22.20.8
+        version: 26.6.12
 
   internals/client:
     dependencies:
@@ -866,7 +866,7 @@ importers:
         version: link:../../packages/plugin-zod
       '@types/node':
         specifier: 'catalog:'
-        version: 22.20.8
+        version: 26.6.12
 
   internals/shared:
     dependencies:
@@ -882,7 +882,7 @@ importers:
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
-        version: 22.20.8
+        version: 26.6.12
 
   internals/tanstack-query:
     dependencies:
@@ -910,7 +910,7 @@ importers:
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
-        version: 22.20.8
+        version: 26.6.12
 
   internals/utils:
     dependencies:
@@ -920,7 +920,7 @@ importers:
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
-        version: 22.20.8
+        version: 26.6.12
 
   packages/plugin-axios:
     dependencies:
@@ -1129,7 +1129,7 @@ importers:
         version: link:../../internals/utils
       msw:
         specifier: ^3.0.12
-        version: 3.0.12(@types/node@22.20.8)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 3.0.12(@types/node@26.6.12)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
 
   packages/plugin-react-query:
     dependencies:
@@ -1400,7 +1400,7 @@ importers:
         version: link:../../packages/plugin-zod
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -1416,7 +1416,7 @@ importers:
         version: 0.5.0
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@22.20.8)(@vitest/coverage-v8@5.1.2)(msw@3.0.12(@types/node@22.20.8)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(msw@3.0.12(@types/node@26.6.12)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
 
   tests/e2e:
     dependencies:
@@ -1476,10 +1476,10 @@ importers:
         version: 16.6.0
       kubb:
         specifier: 'catalog:'
-        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       msw:
         specifier: ^3.0.12
-        version: 3.0.12(@types/node@22.20.8)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+        version: 3.0.12(@types/node@26.6.12)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       oxfmt:
         specifier: 'catalog:'
         version: 0.83.0(svelte@5.62.0)
@@ -2617,8 +2617,8 @@ packages:
   '@types/ms@2.1.0':
     resolution: {integrity: sha512-GsCCIZDE/p3i96vtEqx+7dBUGXrc7zeSK3wwPHIaRThS+9OhWIXRqzs4d6k1SVU8g91DrNRWxWUGhp5KXQb2VA==}
 
-  '@types/node@22.20.8':
-    resolution: {integrity: sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==}
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
   '@types/react@19.3.4':
     resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
@@ -4180,8 +4180,8 @@ packages:
   unconfig@7.5.0:
     resolution: {integrity: sha512-oi8Qy2JV4D3UQ0PsopR28CzdQ3S/5A1zwsUwp/rosSbfhJ5z7b90bIyTwi/F7hCLD4SGcZVjDzd4XoUQcEanvA==}
 
-  undici-types@6.21.0:
-    resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
+  undici-types@8.9.0:
+    resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
   universalify@2.0.1:
     resolution: {integrity: sha512-gptHNQghINnc/vTGIk0SOFGFNXw7JVrlRUtConJRlvaw6DuX0wO5Jeko9sWrMBhh+PsYAZ7oXAiOnf/UKogyiw==}
@@ -4701,31 +4701,31 @@ snapshots:
 
   '@inquirer/ansi@2.1.1': {}
 
-  '@inquirer/confirm@6.4.1(@types/node@22.20.8)':
+  '@inquirer/confirm@6.4.1(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 12.1.1(@types/node@22.20.8)
-      '@inquirer/type': 4.3.1(@types/node@22.20.8)
+      '@inquirer/core': 12.1.1(@types/node@26.6.12)
+      '@inquirer/type': 4.3.1(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/core@12.1.1(@types/node@22.20.8)':
+  '@inquirer/core@12.1.1(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 2.1.1
       '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.1(@types/node@22.20.8)
+      '@inquirer/type': 4.3.1(@types/node@26.6.12)
       cli-width: 4.1.0
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.2
       mute-stream: 3.0.0
       signal-exit: 4.1.0
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
   '@inquirer/figures@2.1.1': {}
 
-  '@inquirer/type@4.3.1(@types/node@22.20.8)':
+  '@inquirer/type@4.3.1(@types/node@26.6.12)':
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -4875,9 +4875,9 @@ snapshots:
       '@opentelemetry/api': 1.9.1
       zod: 4.6.7
 
-  '@msw/serve@0.11.0(msw@3.0.12(@types/node@22.20.8)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)))':
+  '@msw/serve@0.11.0(msw@3.0.12(@types/node@26.6.12)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))':
     dependencies:
-      msw: 3.0.12(@types/node@22.20.8)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+      msw: 3.0.12(@types/node@26.6.12)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
@@ -5326,9 +5326,9 @@ snapshots:
 
   '@types/ms@2.1.0': {}
 
-  '@types/node@22.20.8':
+  '@types/node@26.6.12':
     dependencies:
-      undici-types: 6.21.0
+      undici-types: 8.9.0
 
   '@types/react@19.3.4':
     dependencies:
@@ -5336,7 +5336,7 @@ snapshots:
 
   '@types/set-cookie-parser@2.4.10':
     dependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
   '@types/sinonjs__fake-timers@8.1.1': {}
 
@@ -5421,7 +5421,7 @@ snapshots:
       obug: 3.0.0
       std-env: 4.3.0
       tinyrainbow: 3.2.0
-      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@22.20.8)(@vitest/coverage-v8@5.1.2)(msw@3.0.12(@types/node@22.20.8)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(msw@3.0.12(@types/node@26.6.12)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
 
   '@vitest/istanbul-lib-coverage@2.1.1': {}
 
@@ -5429,15 +5429,15 @@ snapshots:
     dependencies:
       '@vitest/istanbul-lib-coverage': 2.1.1
 
-  '@vitest/mocker@5.1.2(msw@3.0.12(@types/node@22.20.8)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))':
+  '@vitest/mocker@5.1.2(msw@3.0.12(@types/node@26.6.12)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      msw: 3.0.12(@types/node@22.20.8)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
-      vite: 8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)
+      msw: 3.0.12(@types/node@26.6.12)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+      vite: 8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
 
   '@vitest/spy@5.1.2': {}
 
@@ -6092,7 +6092,7 @@ snapshots:
       json-schema: 0.4.0
       verror: 1.10.0
 
-  kubb@5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)):
+  kubb@5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@kubb/adapter-oas': 5.42.0(@scalar/openapi-types@0.9.10)
       '@kubb/ast': 5.42.0
@@ -6104,7 +6104,7 @@ snapshots:
       '@kubb/plugin-barrel': 5.42.0
       '@kubb/renderer-jsx': 5.42.0(@kubb/ast@5.42.0)
       '@kubb/studio': 5.42.0
-      unplugin-kubb: 5.42.0(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+      unplugin-kubb: 5.42.0(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@kubb/build'
@@ -6122,7 +6122,7 @@ snapshots:
       - vite
       - webpack
 
-  kubb@5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)):
+  kubb@5.42.0(@kubb/build@5.42.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@kubb/adapter-oas': 5.42.0(@scalar/openapi-types@0.9.10)
       '@kubb/ast': 5.42.0
@@ -6134,7 +6134,7 @@ snapshots:
       '@kubb/plugin-barrel': 5.42.0
       '@kubb/renderer-jsx': 5.42.0(@kubb/ast@5.42.0)
       '@kubb/studio': 5.42.0
-      unplugin-kubb: 5.42.0(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+      unplugin-kubb: 5.42.0(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@kubb/build'
@@ -6270,9 +6270,9 @@ snapshots:
 
   ms@2.1.3: {}
 
-  msw@3.0.12(@types/node@22.20.8)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)):
+  msw@3.0.12(@types/node@26.6.12)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
-      '@inquirer/confirm': 6.4.1(@types/node@22.20.8)
+      '@inquirer/confirm': 6.4.1(@types/node@26.6.12)
       '@msw/url': 0.1.3
       '@mswjs/interceptors': 0.45.15(supports-color@8.1.1)
       cookie: 2.0.2
@@ -6286,7 +6286,7 @@ snapshots:
       yargs: 18.2.0
     optionalDependencies:
       typescript: 7.1.2
-      vite: 8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)
+      vite: 8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@types/node'
       - supports-color
@@ -6858,11 +6858,11 @@ snapshots:
       quansync: 1.0.0
       unconfig-core: 7.5.0
 
-  undici-types@6.21.0: {}
+  undici-types@8.9.0: {}
 
   universalify@2.0.1: {}
 
-  unplugin-kubb@5.42.0(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)):
+  unplugin-kubb@5.42.0(@scalar/openapi-types@0.9.10)(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@kubb/adapter-oas': 5.42.0(@scalar/openapi-types@0.9.10)
       '@kubb/ast': 5.42.0
@@ -6871,11 +6871,11 @@ snapshots:
       '@kubb/parser-ts': 5.42.0(@kubb/ast@5.42.0)(@kubb/core@5.42.0)
       '@kubb/plugin-barrel': 5.42.0
       jiti: 2.7.0
-      unplugin: 3.8.0(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+      unplugin: 3.8.0(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       yuku: 0.30.2
     optionalDependencies:
       rolldown: 1.5.0
-      vite: 8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)
+      vite: 8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@rsbuild/core'
       - '@rspack/core'
@@ -6884,7 +6884,7 @@ snapshots:
       - bun-types-no-globals
       - unloader
 
-  unplugin-kubb@5.42.0(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)):
+  unplugin-kubb@5.42.0(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@kubb/adapter-oas': 5.42.0(@scalar/openapi-types@0.9.10)
       '@kubb/ast': 5.42.0
@@ -6893,11 +6893,11 @@ snapshots:
       '@kubb/parser-ts': 5.42.0(@kubb/ast@5.42.0)(@kubb/core@5.42.0)
       '@kubb/plugin-barrel': 5.42.0
       jiti: 2.7.0
-      unplugin: 3.8.0(rolldown@1.5.1)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+      unplugin: 3.8.0(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       yuku: 0.30.2
     optionalDependencies:
       rolldown: 1.5.1
-      vite: 8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)
+      vite: 8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@rsbuild/core'
       - '@rspack/core'
@@ -6906,7 +6906,7 @@ snapshots:
       - bun-types-no-globals
       - unloader
 
-  unplugin@3.8.0(rolldown@1.5.0)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)):
+  unplugin@3.8.0(rolldown@1.5.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@rolldown/pluginutils': 1.1.2
@@ -6914,9 +6914,9 @@ snapshots:
       webpack-virtual-modules: 0.6.2
     optionalDependencies:
       rolldown: 1.5.0
-      vite: 8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)
+      vite: 8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
 
-  unplugin@3.8.0(rolldown@1.5.1)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)):
+  unplugin@3.8.0(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@rolldown/pluginutils': 1.1.2
@@ -6924,7 +6924,7 @@ snapshots:
       webpack-virtual-modules: 0.6.2
     optionalDependencies:
       rolldown: 1.5.1
-      vite: 8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)
+      vite: 8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
 
   until-async@3.0.3: {}
 
@@ -6946,7 +6946,7 @@ snapshots:
       core-util-is: 1.0.2
       extsprintf: 1.3.0
 
-  vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1):
+  vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -6954,16 +6954,16 @@ snapshots:
       rolldown: 1.3.4
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
       fsevents: 2.3.3
       jiti: 2.7.0
       napi-windows-process-start-time: 0.1.0
       yaml: 2.9.1
 
-  vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@22.20.8)(@vitest/coverage-v8@5.1.2)(msw@3.0.12(@types/node@22.20.8)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)):
+  vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(msw@3.0.12(@types/node@26.6.12)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(msw@3.0.12(@types/node@22.20.8)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1))
+      '@vitest/mocker': 5.1.2(msw@3.0.12(@types/node@26.6.12)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -6974,11 +6974,11 @@ snapshots:
       tinybench: 6.2.5
       tinyexec: 1.5.1
       tinyglobby: 0.2.17
-      vite: 8.4.0(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)
+      vite: 8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@opentelemetry/api': 1.9.1
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
       '@vitest/coverage-v8': 5.1.2(vitest@5.1.2)
     transitivePeerDependencies:
       - msw
