@@ -44,7 +44,7 @@
     "oxlint": "catalog:",
     "pkg-pr-new": "^0.0.96",
     "prettier": "catalog:",
-    "taze": "^21.3.0",
+    "taze": "^21.4.0",
     "tsdown": "catalog:",
     "turbo": "2.11.17",
     "typescript": "catalog:",
