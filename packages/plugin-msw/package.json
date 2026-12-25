@@ -86,7 +86,7 @@
     "@internals/ast": "workspace:*",
     "@internals/shared": "workspace:*",
     "@internals/utils": "workspace:*",
-    "msw": "^3.0.12"
+    "msw": "^3.0.13"
   },
   "peerDependencies": {
     "msw": "^3.0.0"

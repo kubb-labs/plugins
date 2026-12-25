@@ -38,7 +38,7 @@
     "axios": "^1.22.0",
     "cypress": "^16.6.0",
     "kubb": "catalog:",
-    "msw": "^3.0.12",
+    "msw": "^3.0.13",
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
     "react": "^19.3.1",
