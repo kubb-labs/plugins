@@ -1,5 +1,13 @@
 # @kubb/plugin-swr
 
+## 5.12.15
+
+### Patch Changes
+
+- [#1762](https://github.com/kubb-labs/plugins/pull/1762) [`aa6ee80`](https://github.com/kubb-labs/plugins/commit/aa6ee80992215d5a76020eeb1a9525d1aa559370) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.43.0.
+- Updated dependencies [[`aa6ee80`](https://github.com/kubb-labs/plugins/commit/aa6ee80992215d5a76020eeb1a9525d1aa559370)]:
+  - @kubb/plugin-ts@6.0.16
+
 ## 5.12.14
 
 ### Patch Changes
