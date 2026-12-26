@@ -7,6 +7,7 @@ export type {
   AuthRequirement,
   AuthScheme,
   BreakNode,
+  CallbackNode,
   CodeNode,
   ConstNode,
   ContentNode,
@@ -70,6 +71,7 @@ export type {
   UserFileNode,
   Visitor,
   VisitorContext,
+  WebhookNode,
 } from '@kubb/ast'
 
 export * as auth from './auth.ts'

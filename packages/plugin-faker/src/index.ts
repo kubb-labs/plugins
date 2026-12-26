@@ -1,5 +1,5 @@
 export { Faker } from './components/Faker.tsx'
-export { fakerOperation, fakerSchema } from './templates/faker.tsx'
+export { fakerOperation, fakerSchema, fakerWebhook } from './templates/faker.tsx'
 export { default, pluginFaker, pluginFakerName } from './plugin.ts'
 export type { PrinterFakerFactory, PrinterFakerNodes, PrinterFakerOptions } from './printers/printerFaker.ts'
 export { printerFaker } from './printers/printerFaker.ts'

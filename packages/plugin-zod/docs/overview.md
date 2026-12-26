@@ -2,6 +2,8 @@
 
 The Zod plugin generates a Zod v4 schema for every schema in your OpenAPI spec, plus the parameter, request, and response schemas of each operation. Client plugins such as `@kubb/plugin-fetch` validate with these schemas when you set their `validator` option to `'zod'`.
 
+Each OpenAPI webhook and each operation callback gets the same schemas, such as `postNewPetBodySchema`, to validate the requests your API sends you.
+
 ## Setup
 
 - No other plugins are needed.

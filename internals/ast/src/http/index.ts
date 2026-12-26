@@ -1,7 +1,8 @@
-import { ast, type HttpOperationNode, type InputServer, type ParameterNode } from '@kubb/ast'
+import { ast, type HttpOperationNode, type InputServer, type ParameterNode, type WebhookNode } from '@kubb/ast'
 import { memo } from '@kubb/kit'
 
 export const isOperation = ast.http.isOperation
+export const isCallback = ast.http.isCallback
 export * as requestBody from './requestBody.ts'
 export * as responses from './responses.ts'
 export * as status from './status.ts'
@@ -76,5 +77,19 @@ export function getRequestGroups(node: Pick<HttpOperationNode, 'parameters' | 'r
       contentTypes: content.map((entry) => entry.contentType),
       hasContentTypeChoice: content.filter((entry) => entry.schema).length > 1,
     }
+  })
+}
+
+// Every plugin's template gets the same operation for a webhook, so names resolved for it match across plugins.
+const operationsByWebhook = new WeakMap<WebhookNode, HttpOperationNode>()
+
+/**
+ * A webhook or callback as an operation without a path, for the builders and resolvers that take an operation.
+ * It keeps the `operationId` and `pointer`, so every plugin resolves the same names for it.
+ */
+export function toOperation(node: WebhookNode): HttpOperationNode {
+  return memo(operationsByWebhook, node, () => {
+    const { kind: _kind, name: _name, callback: _callback, ...operation } = node
+    return ast.factory.createOperation({ ...operation, path: '' })
   })
 }

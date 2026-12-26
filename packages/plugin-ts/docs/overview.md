@@ -20,6 +20,10 @@ No other plugins or packages are needed.
 > [!TIP]
 > `int64` and `uint64` print as `bigint` by default. Kubb does not convert the values at runtime, so your JSON parser must turn those values into `bigint`. For most JSON APIs, set [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on `adapterOas` to print them as `number`.
 
+## Webhooks and callbacks
+
+Each OpenAPI webhook and each operation callback gets a types file, named after its `operationId` like an operation: a `newPet` webhook sent with `POST` writes `PostNewPet.ts` with `PostNewPetBody`, `PostNewPetHeaders`, and `PostNewPetStatus200`. Without an `operationId`, a webhook is named `<method>_<name>` and a callback `<operationId>_<name>_<method>`. These files are written whatever [`operations`](https://kubb.dev/extensions/kubb-labs/plugin-ts/options#operations) says, since no client prints their types inline.
+
 ## Example
 
 For a `Pet` schema with a `status` enum, this config writes `src/gen/types/Pet.ts`:

@@ -88,3 +88,13 @@ export const zodOperation = defineTemplate<PluginZod>({
     )
   },
 })
+
+/**
+ * Writes one file per webhook and callback with the schemas of the request the API sends, named like an operation's.
+ */
+export const zodWebhook = defineTemplate<PluginZod>({
+  kind: ast.node.kinds.webhook,
+  render(node, ctx) {
+    return zodOperation.render.call(ctx, ast.http.toOperation(node), ctx)
+  },
+})

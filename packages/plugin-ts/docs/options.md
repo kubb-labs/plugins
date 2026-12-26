@@ -231,6 +231,8 @@ Writes only the schema types. Consumers such as clients and MSW handlers print o
 
 ::
 
+Webhooks and callbacks always get a types file. See [Webhooks and callbacks](https://kubb.dev/extensions/kubb-labs/plugin-ts#webhooks-and-callbacks).
+
 ### printer
 
 Replaces the handler for a schema type such as `'integer'` or `'date'`. Each handler returns the TypeScript type as a string. `this.transform(node)` prints a nested node, and `this.options` holds the printer options. See the [printer guide](https://kubb.dev/docs/5.x/how-to/customize#printers).

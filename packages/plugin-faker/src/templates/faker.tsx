@@ -301,3 +301,13 @@ export const fakerOperation = defineTemplate<PluginFaker>({
     )
   },
 })
+
+/**
+ * Writes one file per webhook and callback with the factories of the request the API sends, named like an operation's.
+ */
+export const fakerWebhook = defineTemplate<PluginFaker>({
+  kind: ast.node.kinds.webhook,
+  render(node, ctx) {
+    return fakerOperation.render.call(ctx, ast.http.toOperation(node), ctx)
+  },
+})

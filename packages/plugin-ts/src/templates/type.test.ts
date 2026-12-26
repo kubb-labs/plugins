@@ -7,7 +7,7 @@ import { createMockedAdapter, createMockedPlugin, createMockedPluginDriver, matc
 import { createPrinterTs } from '../printers/printerTs.ts'
 import { resolverTs } from '../resolvers/resolverTs.ts'
 import type { PluginTs } from '../types.ts'
-import { typeSchema, typeOperation } from './type.tsx'
+import { typeSchema, typeOperation, typeWebhook } from './type.tsx'
 
 const defaultOptions: PluginTs['resolvedOptions'] = {
   enum: { type: 'asConst', constCasing: 'camelCase', typeSuffix: 'Key', keyCasing: 'none' },
@@ -1409,5 +1409,57 @@ describe('typeGenerator — without a printer', () => {
       renderTemplate(template, node, { config: testConfig, adapter: createMockedAdapter(), driver, plugin, options: defaultOptions, resolver: resolverTs }),
     ).rejects.toThrow('Plugin "plugin-ts" has no printer')
     expect(driver.fileManager.files).toHaveLength(0)
+  })
+})
+
+describe('typeGenerator — Webhook', () => {
+  const event = ast.factory.createSchema({ type: 'ref', name: 'PetEvent', ref: '#/components/schemas/PetEvent' })
+  const body = { required: true, content: [ast.factory.createContent({ contentType: 'application/json', schema: event })] }
+  const responses = [ast.factory.createResponse({ statusCode: '204', schema: ast.factory.createSchema({ type: 'void' }), description: 'Received' })]
+  const webhooks = [
+    {
+      name: 'webhook with a payload and a signature header',
+      node: ast.factory.createWebhook({
+        operationId: 'post_newPet',
+        name: 'newPet',
+        method: 'POST',
+        pointer: '#/webhooks/newPet/post',
+        parameters: [ast.factory.createParameter({ name: 'X-Signature', in: 'header', schema: ast.factory.createSchema({ type: 'string' }), required: true })],
+        requestBody: body,
+        responses,
+      }),
+    },
+    {
+      name: 'callback of an operation',
+      node: ast.factory.createWebhook({
+        operationId: 'createPayment_settled_post',
+        name: 'settled',
+        method: 'POST',
+        pointer: '#/paths/~1payments/post/callbacks/settled/{$request.body#~1callbackUrl}/post',
+        callback: { expression: '{$request.body#/callbackUrl}', operationId: 'createPayment' },
+        requestBody: body,
+        responses,
+      }),
+    },
+  ] as const satisfies Array<{ name: string; node: ast.WebhookNode }>
+
+  test.each(webhooks)('$name', async (props) => {
+    // Clients print operation types inline, but nothing prints a webhook's, so its file is written either way.
+    const options: PluginTs['resolvedOptions'] = { ...defaultOptions, operations: 'inline' }
+    const plugin = createMockedPlugin<PluginTs>({ name: 'plugin-ts', options, resolver: resolverTs })
+    const driver = createMockedPluginDriver({ name: props.name })
+
+    await renderTemplate(typeWebhook, props.node, {
+      config: testConfig,
+      adapter: createMockedAdapter(),
+      driver,
+      plugin,
+      options,
+      resolver: resolverTs,
+      printer: createPrinterTs,
+    })
+
+    expect(driver.fileManager.files.some((file) => file.inline)).toBe(false)
+    await matchFiles(driver.fileManager.files, props.name)
   })
 })

@@ -230,12 +230,13 @@ function createMockedPluginContext<TOptions extends PluginType>(opts: RenderTemp
  */
 export async function renderTemplate<TOptions extends PluginType>(
   template: Template<TOptions>,
-  node: ast.SchemaNode | ast.OperationNode | Array<ast.OperationNode>,
+  node: ast.SchemaNode | ast.OperationNode | ast.WebhookNode | Array<ast.OperationNode>,
   opts: RenderTemplateOptions<TOptions>,
 ): Promise<void> {
   const ctx = withPrinter({ ...createMockedPluginContext(opts), options: opts.options }, opts)
   const macros = opts.plugin.macros ?? []
-  const apply = <TNode extends ast.SchemaNode | ast.OperationNode>(item: TNode): TNode => (macros.length ? ast.macro.apply(item, macros) : item)
+  const apply = <TNode extends ast.SchemaNode | ast.OperationNode | ast.WebhookNode>(item: TNode): TNode =>
+    macros.length ? ast.macro.apply(item, macros) : item
   const transformed = Array.isArray(node) ? ast.factory.createOperations({ operations: node.map(apply) }) : apply(node)
   const render = template.render as (node: unknown, ctx: TemplateContext<TOptions>) => unknown
   const result = await withContext(ctx, () => render.call(ctx, transformed, ctx))
