@@ -10,6 +10,22 @@ Kubb copies the runtime into `.kubb/`, so the generated code imports no Kubb pac
 - With `validator`, add `@kubb/plugin-zod` (`zod` v4) or `@kubb/plugin-valibot` (`valibot` 1.2 or later), or generation fails.
 - Install `axios` 1.20 or a later 1.x release in your app.
 
+## Webhooks and callbacks
+
+Each OpenAPI webhook and each operation callback gets a `parse<Name>` function. It reads a request your server received into the typed body and headers:
+
+```ts
+// In your webhook route, with any framework that gives you a web `Request`.
+const { body, headers, rawBody } = await parsePostNewPet(request)
+```
+
+- `body` is parsed from JSON, form-urlencoded, or text. Any other media type, such as a file upload, gets no `body`.
+- `headers` holds the headers the spec declares.
+- `rawBody` is the request text, which a signature check needs.
+- With `validator` set, the function validates the body and headers and throws a `ValidationError` when they do not match.
+
+The function is named after the `operationId`. Without one, a webhook is named `<method>_<name>` and a callback `<operationId>_<name>_<method>`. Change the name with the resolver's `webhookName`.
+
 ## Options worth knowing
 
 | Option                | Set it to                                                                               |

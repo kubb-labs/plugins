@@ -58,6 +58,13 @@ export type ResolverClient = Resolver & {
    * (`new PetStore(config).pet`).
    */
   propertyName(this: ResolverClient, name: string): string
+  /**
+   * Resolves the name of the function that reads a webhook or callback from a received request.
+   *
+   * @example
+   * `resolver.webhookName('post_newPet') // -> 'parsePostNewPet'`
+   */
+  webhookName(this: ResolverClient, name: string): string
 }
 
 /**

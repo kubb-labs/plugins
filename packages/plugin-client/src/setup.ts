@@ -6,6 +6,7 @@ import { pluginTsName } from '@kubb/plugin-ts'
 import { pluginValibotName, pluginZodName, resolveValidatorLibrary } from './builders/validatorLibrary.ts'
 import { createClientTemplates } from './templates/client.tsx'
 import { createSdkTemplate } from './templates/sdk.tsx'
+import { createWebhookTemplate } from './templates/webhook.tsx'
 import { defaultMacros } from './macros.ts'
 import { resolverClient } from './resolvers/resolverClient.ts'
 import type { ClientOptions, ClientResolvedOptions, ContractClientFactory, ResolverClient } from './types.ts'
@@ -67,6 +68,7 @@ export function setupClient({ resolved, macros = [], client }: SetupClientOption
     : createClientTemplates<ContractClientFactory>({ templates })) {
     addTemplate(template)
   }
+  addTemplate(createWebhookTemplate<ContractClientFactory>())
 
   // With `importPath` the runtime comes from the module it points at, so only the template writes `spec.ts`.
   if (resolved.importPath !== undefined) return

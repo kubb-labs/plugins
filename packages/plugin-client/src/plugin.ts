@@ -2,6 +2,7 @@ import { addMacro, addTemplate, defineExtension, setResolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { createClientTemplates } from './templates/client.tsx'
+import { createWebhookTemplate } from './templates/webhook.tsx'
 import { defaultMacros } from './macros.ts'
 import { clientDependencies, resolveClientOptions } from './setup.ts'
 import type { PluginClient } from './types.ts'
@@ -34,6 +35,7 @@ export const pluginClient = defineExtension<PluginClient>({
     for (const template of createClientTemplates<PluginClient>()) {
       addTemplate(template)
     }
+    addTemplate(createWebhookTemplate<PluginClient>({ custom: true }))
 
     return { ...resolved, importPath: options.importPath }
   },

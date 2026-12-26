@@ -11,6 +11,7 @@ import type { PluginContractClient, ResolverClient } from '../types.ts'
  * ```ts
  * resolverClient.name('show pet by id')  // 'showPetById'
  * resolverClient.groupName('pet')        // 'PetClient'
+ * resolverClient.webhookName('new pet')  // 'parseNewPet'
  * ```
  */
 export const resolverClient: ResolverClient = createResolver<PluginContractClient>({
@@ -24,5 +25,8 @@ export const resolverClient: ResolverClient = createResolver<PluginContractClien
   },
   propertyName(name) {
     return ensureValidVarName(casing.camel(name))
+  },
+  webhookName(name) {
+    return ensureValidVarName(casing.camel(`parse ${name}`))
   },
 })
