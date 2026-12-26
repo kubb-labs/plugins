@@ -2,7 +2,7 @@
 
 The Faker plugin generates one factory per schema. Each factory returns Faker.js mock data, overridden by any partial data you pass. Use them in tests, Storybook, and local development without a backend.
 
-Each OpenAPI webhook and each operation callback gets factories too, such as `createPostNewPetBody`, to test the code that handles those requests.
+Each OpenAPI webhook and operation callback gets factories too, such as `createPostNewPetBody`.
 
 ## Setup
 

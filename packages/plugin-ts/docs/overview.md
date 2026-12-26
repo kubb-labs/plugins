@@ -22,7 +22,7 @@ No other plugins or packages are needed.
 
 ## Webhooks and callbacks
 
-Each OpenAPI webhook and each operation callback gets a types file, named after its `operationId` like an operation: a `newPet` webhook sent with `POST` writes `PostNewPet.ts` with `PostNewPetBody`, `PostNewPetHeaders`, and `PostNewPetStatus200`. Without an `operationId`, a webhook is named `<method>_<name>` and a callback `<operationId>_<name>_<method>`. These files are written whatever [`operations`](https://kubb.dev/extensions/kubb-labs/plugin-ts/options#operations) says, since no client prints their types inline.
+Each OpenAPI webhook and operation callback gets a types file named after its `operationId`. A `newPet` webhook sent with `POST` writes `PostNewPet.ts` with `PostNewPetBody`, `PostNewPetHeaders`, and `PostNewPetStatus200`. Without an `operationId`, a webhook is named `<method>_<name>` and a callback `<operationId>_<name>_<method>`. The [`operations`](https://kubb.dev/extensions/kubb-labs/plugin-ts/options#operations) option does not affect these files.
 
 ## Example
 
