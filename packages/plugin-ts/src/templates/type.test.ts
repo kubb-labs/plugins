@@ -7,7 +7,7 @@ import { createMockedAdapter, createMockedPlugin, createMockedPluginDriver, matc
 import { createPrinterTs } from '../printers/printerTs.ts'
 import { resolverTs } from '../resolvers/resolverTs.ts'
 import type { PluginTs } from '../types.ts'
-import { typeSchema, typeOperation, typeWebhook } from './type.tsx'
+import { typeSchema, typeOperation } from './type.tsx'
 
 const defaultOptions: PluginTs['resolvedOptions'] = {
   enum: { type: 'asConst', constCasing: 'camelCase', typeSuffix: 'Key', keyCasing: 'none' },
@@ -1419,7 +1419,8 @@ describe('typeGenerator — Webhook', () => {
   const webhooks = [
     {
       name: 'webhook with a payload and a signature header',
-      node: ast.factory.createWebhook({
+      node: ast.factory.createOperation({
+        direction: 'receive',
         operationId: 'post_newPet',
         name: 'newPet',
         method: 'POST',
@@ -1431,7 +1432,8 @@ describe('typeGenerator — Webhook', () => {
     },
     {
       name: 'callback of an operation',
-      node: ast.factory.createWebhook({
+      node: ast.factory.createOperation({
+        direction: 'receive',
         operationId: 'createPayment_settled_post',
         name: 'settled',
         method: 'POST',
@@ -1444,9 +1446,15 @@ describe('typeGenerator — Webhook', () => {
     },
     {
       name: 'message without an HTTP method',
-      node: ast.factory.createWebhook({ operationId: 'onUserSignedUp', name: 'userSignedUp', address: 'user/signedup', requestBody: body }),
+      node: ast.factory.createOperation({
+        direction: 'receive',
+        operationId: 'onUserSignedUp',
+        name: 'userSignedUp',
+        address: 'user/signedup',
+        requestBody: body,
+      }),
     },
-  ] as const satisfies Array<{ name: string; node: ast.WebhookNode }>
+  ] as const satisfies Array<{ name: string; node: ast.ReceivedOperationNode }>
 
   test.each(webhooks)('$name', async (props) => {
     // Clients print operation types inline, but nothing prints a webhook's, so its file is written either way.
@@ -1454,7 +1462,7 @@ describe('typeGenerator — Webhook', () => {
     const plugin = createMockedPlugin<PluginTs>({ name: 'plugin-ts', options, resolver: resolverTs })
     const driver = createMockedPluginDriver({ name: props.name })
 
-    await renderTemplate(typeWebhook, props.node, {
+    await renderTemplate(typeOperation, props.node, {
       config: testConfig,
       adapter: createMockedAdapter(),
       driver,

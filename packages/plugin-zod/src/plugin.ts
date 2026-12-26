@@ -5,7 +5,7 @@ import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { createPrinterZod } from './printers/createPrinterZod.ts'
 import { resolverZod } from './resolvers/resolverZod.ts'
-import { zodOperation, zodWebhook } from './templates/zodOperation.tsx'
+import { zodOperation } from './templates/zodOperation.tsx'
 import { zodSchema } from './templates/zodSchema.tsx'
 import type { PluginZod } from './types.ts'
 import { resolveMetaOptions } from './utils.ts'
@@ -77,7 +77,6 @@ export const pluginZod = defineExtension<PluginZod>({
     setPrinter(createPrinterZod)
     addTemplate(zodSchema)
     addTemplate(zodOperation)
-    addTemplate(zodWebhook)
 
     return {
       output,

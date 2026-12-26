@@ -71,7 +71,7 @@ export type {
   UserFileNode,
   Visitor,
   VisitorContext,
-  WebhookNode,
+  ReceivedOperationNode,
 } from '@kubb/ast'
 
 export * as auth from './auth.ts'

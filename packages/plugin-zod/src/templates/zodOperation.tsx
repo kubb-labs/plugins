@@ -11,11 +11,13 @@ import type { Direction } from '@internals/shared/types'
 
 /**
  * Writes one file per operation with the schemas of its parameters, request body and responses.
+ * A webhook or callback gets the same file, for the request the API sends.
  */
 export const zodOperation = defineTemplate<PluginZod>({
   kind: ast.node.kinds.operation,
+  direction: ['send', 'receive'],
   render(node, ctx) {
-    if (!ast.http.isOperation(node)) return null
+    if (!ast.http.isOperation(node) && !ast.http.isReceived(node)) return null
     const { output, compile, mini, inferred, importPath, group, meta: metaOptions } = ctx.options
     const printer = requirePrinter(ctx)
 
@@ -86,15 +88,5 @@ export const zodOperation = defineTemplate<PluginZod>({
         {entries.map(renderSchemaEntry)}
       </File>
     )
-  },
-})
-
-/**
- * Writes one file per webhook and callback with the schemas of the request the API sends, named like an operation's.
- */
-export const zodWebhook = defineTemplate<PluginZod>({
-  kind: ast.node.kinds.webhook,
-  render(node, ctx) {
-    return zodOperation.render.call(ctx, ast.http.toOperation(node), ctx)
   },
 })

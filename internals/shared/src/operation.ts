@@ -649,7 +649,7 @@ export type OperationSchemaResolver = OperationTypeNameResolver &
   }
 
 export type BuildOperationSchemaEntriesOptions = {
-  node: ast.HttpOperationNode
+  node: ast.OperationNode
   resolver: OperationSchemaResolver
   inferred: boolean
 }

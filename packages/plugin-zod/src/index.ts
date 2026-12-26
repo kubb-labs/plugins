@@ -1,4 +1,4 @@
-export { zodOperation, zodWebhook } from './templates/zodOperation.tsx'
+export { zodOperation } from './templates/zodOperation.tsx'
 export { zodSchema } from './templates/zodSchema.tsx'
 
 export { default, pluginZod, pluginZodName } from './plugin.ts'

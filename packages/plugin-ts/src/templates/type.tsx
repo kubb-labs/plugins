@@ -260,22 +260,17 @@ function renderOperationTypes(node: ast.OperationNode, ctx: TemplateContext<Plug
   )
 }
 
+/**
+ * Writes the types of each operation, and of each webhook and callback: the request the API sends, with its body,
+ * headers and responses, named like an operation's.
+ */
 export const typeOperation = defineTemplate<PluginTs>({
   kind: ast.node.kinds.operation,
+  direction: ['send', 'receive'],
   render(node, ctx) {
     const { output, operations } = ctx.options
+    // No client prints a webhook's or callback's types inline, so they are exported whatever `operations` says.
     // A single output file also holds the schemas, so marking it inline would drop them. Operation types stay exported there.
-    return renderOperationTypes(node, ctx, { inline: operations === 'inline' && output.mode !== 'file' })
-  },
-})
-
-/**
- * Writes one file per webhook and callback with the types of the request the API sends: its body, headers and
- * responses, named like an operation's. No client prints these inline, so they are exported whatever `operations` says.
- */
-export const typeWebhook = defineTemplate<PluginTs>({
-  kind: ast.node.kinds.webhook,
-  render(node, ctx) {
-    return renderOperationTypes(ast.http.toOperation(node), ctx, { inline: false })
+    return renderOperationTypes(node, ctx, { inline: !ast.http.isReceived(node) && operations === 'inline' && output.mode !== 'file' })
   },
 })

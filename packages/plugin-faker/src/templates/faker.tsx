@@ -89,8 +89,13 @@ export const fakerSchema = defineTemplate<PluginFaker>({
   },
 })
 
+/**
+ * Writes one file per operation with the factories of its parameters, request body and responses.
+ * A webhook or callback gets the same file, for the request the API sends.
+ */
 export const fakerOperation = defineTemplate<PluginFaker>({
   kind: ast.node.kinds.operation,
+  direction: ['send', 'receive'],
   render(node, ctx) {
     const { output, group, dateParser, regexGenerator, seed, locale, typeMode } = ctx.options
     ctx.requirePlugin(pluginTsName)
@@ -299,15 +304,5 @@ export const fakerOperation = defineTemplate<PluginFaker>({
         })}
       </File>
     )
-  },
-})
-
-/**
- * Writes one file per webhook and callback with the factories of the request the API sends, named like an operation's.
- */
-export const fakerWebhook = defineTemplate<PluginFaker>({
-  kind: ast.node.kinds.webhook,
-  render(node, ctx) {
-    return fakerOperation.render.call(ctx, ast.http.toOperation(node), ctx)
   },
 })

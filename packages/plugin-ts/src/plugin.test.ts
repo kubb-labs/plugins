@@ -16,6 +16,6 @@ describe('pluginTs setup', () => {
     const { run, ctx } = setup({})
 
     expect(run()).toMatchObject({ output: { path: 'types' }, enum: { type: 'asConst' }, syntaxType: 'type', arrayType: 'array', optionalType: 'questionToken' })
-    expect(registeredTemplates(ctx)).toHaveLength(3)
+    expect(registeredTemplates(ctx)).toHaveLength(2)
   })
 })
