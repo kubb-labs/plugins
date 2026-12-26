@@ -38,22 +38,17 @@ async function build(name: string, plugins: unknown) {
   return files.map((file) => ({ path: file.path, name: getRelativePath(output, file.path) })).filter((file) => /NewPet|Settled/i.test(file.name))
 }
 
-test('writes types, schemas, mocks and parse functions for webhooks and callbacks', async () => {
-  const files = await build('all', [pluginTs(), pluginZod(), pluginFaker(), pluginFetch({ validator: 'zod' })])
+test('writes types, schemas and mocks for webhooks and callbacks', async () => {
+  const files = await build('all', [pluginTs(), pluginZod(), pluginFaker()])
 
-  expect(files).toHaveLength(8)
+  expect(files).toHaveLength(6)
   for (const file of files) {
     await expect(await fs.readFile(file.path, 'utf-8')).toMatchFileSnapshot(path.join(import.meta.dirname, '__snapshots__', 'webhooks', file.name))
   }
 })
 
-test('hooks and handlers skip webhooks and callbacks', async () => {
-  const files = await build('hooks', [pluginTs(), pluginFetch(), pluginReactQuery(), pluginSwr(), pluginVueQuery(), pluginMsw()])
+test('clients, hooks and handlers skip webhooks and callbacks', async () => {
+  const files = await build('clients', [pluginTs(), pluginFetch(), pluginReactQuery(), pluginSwr(), pluginVueQuery(), pluginMsw()])
 
-  expect(files.map((file) => file.name).sort()).toStrictEqual([
-    './clients/createPaymentSettledPost.ts',
-    './clients/postNewPet.ts',
-    './types/CreatePaymentSettledPost.ts',
-    './types/PostNewPet.ts',
-  ])
+  expect(files.map((file) => file.name).sort()).toStrictEqual(['./types/CreatePaymentSettledPost.ts', './types/PostNewPet.ts'])
 })

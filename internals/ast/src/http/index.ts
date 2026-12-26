@@ -2,8 +2,6 @@ import { ast, type HttpOperationNode, type InputServer, type ParameterNode } fro
 import { memo } from '@kubb/kit'
 
 export const isOperation = ast.http.isOperation
-export const isCallback = ast.http.isCallback
-export const isReceived = ast.http.isReceived
 export * as requestBody from './requestBody.ts'
 export * as responses from './responses.ts'
 export * as status from './status.ts'

@@ -17,7 +17,7 @@ export const zodOperation = defineTemplate<PluginZod>({
   kind: ast.node.kinds.operation,
   direction: ['send', 'receive'],
   render(node, ctx) {
-    if (!ast.http.isOperation(node) && !ast.http.isReceived(node)) return null
+    if (!ast.http.isOperation(node) && !ast.operation.isReceived(node)) return null
     const { output, compile, mini, inferred, importPath, group, meta: metaOptions } = ctx.options
     const printer = requirePrinter(ctx)
 

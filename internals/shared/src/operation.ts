@@ -662,7 +662,7 @@ export type BuildOperationSchemaEntriesOptions = {
  * wire, so it is decoded like a response. An entry without a schema is one the caller skips.
  */
 export function buildOperationSchemaEntries({ node, resolver, inferred }: BuildOperationSchemaEntriesOptions): Array<OperationSchemaEntry> {
-  const encode = (entry: OperationSchemaEntry): OperationSchemaEntry => (ast.http.isReceived(node) ? entry : { ...entry, direction: 'encode' })
+  const encode = (entry: OperationSchemaEntry): OperationSchemaEntry => (ast.operation.isReceived(node) ? entry : { ...entry, direction: 'encode' })
   const responseUnion = (responses: Array<ast.ResponseNode>, name: string, fallbackUnknown: boolean): OperationSchemaEntry => ({
     schema: buildResponseUnionSchema({ node, responses, name, resolver, fallbackUnknown }),
     name,

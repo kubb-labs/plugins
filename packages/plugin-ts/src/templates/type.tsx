@@ -271,6 +271,6 @@ export const typeOperation = defineTemplate<PluginTs>({
     const { output, operations } = ctx.options
     // No client prints a webhook's or callback's types inline, so they are exported whatever `operations` says.
     // A single output file also holds the schemas, so marking it inline would drop them. Operation types stay exported there.
-    return renderOperationTypes(node, ctx, { inline: !ast.http.isReceived(node) && operations === 'inline' && output.mode !== 'file' })
+    return renderOperationTypes(node, ctx, { inline: !ast.operation.isReceived(node) && operations === 'inline' && output.mode !== 'file' })
   },
 })

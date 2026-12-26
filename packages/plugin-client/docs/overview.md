@@ -13,22 +13,6 @@ The Client plugin turns each OpenAPI operation into a typed function that calls 
 - Add `@kubb/plugin-ts` for the operation types, or `@kubb/plugin-zod` with `inferred: true`.
 - With `validator`, add the schema plugin it names: `@kubb/plugin-zod` with `zod` v4, or `@kubb/plugin-valibot` with `valibot` 1.2 or later. Generation fails without the plugin.
 
-## Webhooks and callbacks
-
-Each OpenAPI webhook and each operation callback gets a `parse<Name>` function. It reads a request your server received into the typed body and headers:
-
-```ts
-// In your webhook route, with any framework that gives you a web `Request`.
-const { body, headers, rawBody } = await parsePostNewPet(request)
-```
-
-- `body` is parsed from JSON, form-urlencoded, or text. Any other media type, such as a file upload, gets no `body`.
-- `headers` holds the headers the spec declares.
-- `rawBody` is the request text, which a signature check needs.
-- With `validator` set, the function validates the body and headers and throws a `ValidationError` when they do not match. Your `importPath` module must then export `validateStandardSchema`.
-
-The function is named after the `operationId`. Without one, a webhook is named `<method>_<name>` and a callback `<operationId>_<name>_<method>`. Change the name with the resolver's `webhookName`.
-
 ## Options worth knowing
 
 | Option                | What it does                                                                                            |
