@@ -37,7 +37,8 @@ const tsPlugin = createMockedPlugin<PluginTs>({
   resolver: resolverTs,
 })
 
-const body = (contentType: string) => ({
+const body = (contentType: string, required = true) => ({
+  required,
   content: [ast.factory.createContent({ contentType, schema: ast.factory.createSchema({ type: 'object', properties: [] }) })],
 })
 
@@ -65,6 +66,15 @@ test.each([
 
   expect(source).toContain('export async function parsePostNewPet(request: Request)')
   expect(source).toContain(expected)
+})
+
+test('reads an optional body only when the request has one', async () => {
+  const source = await render(
+    ast.factory.createOperation({ direction: 'receive', operationId: 'post_ping', method: 'POST', requestBody: body('application/json', false) }),
+  )
+
+  expect(source).toContain('body?: ')
+  expect(source).toContain('const body = rawBody ? (JSON.parse(rawBody) as')
 })
 
 test('leaves out the body of a media type that is not text', async () => {

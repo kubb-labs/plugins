@@ -23,8 +23,8 @@ function bodyExpression(contentType: string | undefined): string | null {
 type Part = { type: RefName; schema: RefName | null }
 
 type WebhookParts = {
-  /** The parsed body, or `null` for no body or one that is not text. */
-  body: (Part & { read: string }) | null
+  /** The parsed body, or `null` for no body or one that is not text. `optional` when the spec does not require it. */
+  body: (Part & { read: string; optional: boolean }) | null
   /** The declared headers, or `null` when the spec declares none. */
   headers: (Part & { literal: string }) | null
 }
@@ -48,16 +48,20 @@ function resolveWebhookParts<TFactory extends ContractClientFactory>(node: ast.O
   const entries = params.map((param) => `${text.quote(param.name)}: request.headers.get(${text.quote(param.name)}) ?? undefined`)
 
   return {
-    body: read ? { read, type: types.response.body(node), schema: schemas?.response.body(node) ?? null } : null,
+    body: read ? { read, optional: !node.requestBody?.required, type: types.response.body(node), schema: schemas?.response.body(node) ?? null } : null,
     headers: header
       ? { literal: `{ ${entries.join(', ')} }`, type: types.param.headers(node, header), schema: schemas?.param.headers(node, header) ?? null }
       : null,
   }
 }
 
-/** One `const` line of a parse function: the value, validated when it has a schema, cast to its type. */
-function assignment(name: string, value: string, { type, schema }: Part): string {
-  return `const ${name} = ${schema ? `await validateStandardSchema(${schema}, ${value})` : value} as ${type}`
+/**
+ * One `const` line of a parse function: the value, validated when it has a schema, cast to its type.
+ * An `optional` value is read only when the request has text, so an empty request gives `undefined`.
+ */
+function assignment(name: string, value: string, { type, schema }: Part, optional = false): string {
+  const read = `${schema ? `await validateStandardSchema(${schema}, ${value})` : value} as ${type}`
+  return `const ${name} = ${optional ? `rawBody ? (${read}) : undefined` : read}`
 }
 
 /**
@@ -76,13 +80,16 @@ export function createWebhookTemplate<TFactory extends ContractClientFactory>({ 
       const file = ctx.file(node)
       const name = ctx.resolver.resolveName({ key: operationKey(node), name: ctx.resolver.webhookName(node.operationId) })
       const { body, headers } = resolveWebhookParts(node, ctx)
-      const parts = [body && { name: 'body', ...body }, headers && { name: 'headers', ...headers }].filter((part) => part !== null)
+      const parts = [
+        body && { name: 'body', key: body.optional ? 'body?' : 'body', ...body },
+        headers && { name: 'headers', key: 'headers', ...headers },
+      ].filter((part) => part !== null)
       const schemaNames = parts.flatMap((part) => (part.schema ? [part.schema] : []))
       const modules = resolveRuntimeModules({ root: ctx.root, file: file.path, importPath: ctx.options.importPath, custom })
 
       const lines = [
         'const rawBody = await request.text()',
-        body && assignment('body', body.read, body),
+        body && assignment('body', body.read, body, body.optional),
         headers && assignment('headers', headers.literal, headers),
         `return { ${[...parts.map((part) => part.name), 'rawBody'].join(', ')} }`,
       ].filter(Boolean)
@@ -103,7 +110,7 @@ export function createWebhookTemplate<TFactory extends ContractClientFactory>({ 
             export
             async
             params="request: Request"
-            returnType={`{ ${[...parts.map((part) => `${part.name}: ${part.type}`), 'rawBody: string'].join('; ')} }`}
+            returnType={`{ ${[...parts.map((part) => `${part.key}: ${part.type}`), 'rawBody: string'].join('; ')} }`}
             JSDoc={{
               comments: [
                 `Reads the \`${node.name ?? node.operationId}\` ${node.callback ? 'callback' : 'webhook'} from a request your server received.`,

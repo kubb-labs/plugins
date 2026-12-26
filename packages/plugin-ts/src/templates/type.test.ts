@@ -619,6 +619,7 @@ describe('typeGenerator — Operation', () => {
       printer: createPrinterTs,
     })
 
+    expect(driver.fileManager.files).toHaveLength(1)
     await matchFiles(driver.fileManager.files, props.name)
   })
 })

@@ -658,10 +658,11 @@ export type BuildOperationSchemaEntriesOptions = {
  * The schemas a validator plugin writes into the file of an operation, in file order: every parameter, every response
  * and its headers, the success and error unions, the request body, and the parameter groups. `inferred` adds the
  * options object and the per-status record, for callers that take their types from the plugin.
- * A request-direction entry has `direction: 'encode'`. An entry without a schema is one the caller skips.
+ * A request-direction entry has `direction: 'encode'`, unless the operation is received: its request arrives from the
+ * wire, so it is decoded like a response. An entry without a schema is one the caller skips.
  */
 export function buildOperationSchemaEntries({ node, resolver, inferred }: BuildOperationSchemaEntriesOptions): Array<OperationSchemaEntry> {
-  const encode = (entry: OperationSchemaEntry): OperationSchemaEntry => ({ ...entry, direction: 'encode' })
+  const encode = (entry: OperationSchemaEntry): OperationSchemaEntry => (ast.http.isReceived(node) ? entry : { ...entry, direction: 'encode' })
   const responseUnion = (responses: Array<ast.ResponseNode>, name: string, fallbackUnknown: boolean): OperationSchemaEntry => ({
     schema: buildResponseUnionSchema({ node, responses, name, resolver, fallbackUnknown }),
     name,

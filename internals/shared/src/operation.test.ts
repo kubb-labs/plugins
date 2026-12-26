@@ -4,6 +4,7 @@ import type { PluginType, Resolver } from '@kubb/kit'
 import { describe, expect, test } from 'vitest'
 import {
   buildContentTypeEntries,
+  buildOperationSchemaEntries,
   buildOperationComments,
   buildParamRefsSchema,
   buildResponseUnionSchema,
@@ -685,3 +686,14 @@ function nodeWithResponseContents(entries: Array<{ contentType: string; schemaTy
     ],
   })
 }
+
+test('decodes the request of a received operation, since it arrives from the wire', () => {
+  const requestBody = { content: [ast.factory.createContent({ contentType: 'application/json', schema: ast.factory.createSchema({ type: 'string' }) })] }
+  const sent = ast.factory.createOperation({ operationId: 'pay', method: 'POST', path: '/pay', requestBody })
+  const received = ast.factory.createOperation({ direction: 'receive', operationId: 'onPaid', method: 'POST', requestBody })
+  const directions = (node: ast.OperationNode) =>
+    buildOperationSchemaEntries({ node, resolver: resolver as never, inferred: false }).map((entry) => entry.direction)
+
+  expect(directions(sent)).toContain('encode')
+  expect(directions(received)).not.toContain('encode')
+})
