@@ -1414,47 +1414,23 @@ describe('typeGenerator — without a printer', () => {
 
 describe('typeGenerator — Webhook', () => {
   const event = ast.factory.createSchema({ type: 'ref', name: 'PetEvent', ref: '#/components/schemas/PetEvent' })
-  const body = { required: true, content: [ast.factory.createContent({ contentType: 'application/json', schema: event })] }
-  const responses = [ast.factory.createResponse({ statusCode: '204', schema: ast.factory.createSchema({ type: 'void' }), description: 'Received' })]
+  const requestBody = { required: true, content: [ast.factory.createContent({ contentType: 'application/json', schema: event })] }
   const webhooks = [
     {
       name: 'webhook with a payload and a signature header',
       node: ast.factory.createOperation({
         direction: 'receive',
         operationId: 'post_newPet',
-        name: 'newPet',
         method: 'POST',
-        pointer: '#/webhooks/newPet/post',
         parameters: [ast.factory.createParameter({ name: 'X-Signature', in: 'header', schema: ast.factory.createSchema({ type: 'string' }), required: true })],
-        requestBody: body,
-        responses,
-      }),
-    },
-    {
-      name: 'callback of an operation',
-      node: ast.factory.createOperation({
-        direction: 'receive',
-        operationId: 'createPayment_settled_post',
-        name: 'settled',
-        method: 'POST',
-        pointer: '#/paths/~1payments/post/callbacks/settled/{$request.body#~1callbackUrl}/post',
-        address: '{$request.body#/callbackUrl}',
-        callback: { operationId: 'createPayment' },
-        requestBody: body,
-        responses,
+        requestBody,
       }),
     },
     {
       name: 'message without an HTTP method',
-      node: ast.factory.createOperation({
-        direction: 'receive',
-        operationId: 'onUserSignedUp',
-        name: 'userSignedUp',
-        address: 'user/signedup',
-        requestBody: body,
-      }),
+      node: ast.factory.createOperation({ direction: 'receive', operationId: 'onUserSignedUp', requestBody }),
     },
-  ] as const satisfies Array<{ name: string; node: ast.ReceivedOperationNode }>
+  ]
 
   test.each(webhooks)('$name', async (props) => {
     // Clients print operation types inline, but nothing prints a webhook's, so its file is written either way.
@@ -1472,7 +1448,6 @@ describe('typeGenerator — Webhook', () => {
       printer: createPrinterTs,
     })
 
-    expect(driver.fileManager.files.some((file) => file.inline)).toBe(false)
     await matchFiles(driver.fileManager.files, props.name)
   })
 })

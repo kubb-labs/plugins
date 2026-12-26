@@ -10,8 +10,6 @@ export type PostNewPetHeaders = {
   'X-Signature': string
 }
 
-export type PostNewPetStatus204 = void
-
 export type PostNewPetBody = PetEvent
 
 export type PostNewPetOptions = {
@@ -21,11 +19,9 @@ export type PostNewPetOptions = {
   headers: PostNewPetHeaders
 }
 
-export type PostNewPetResponses = {
-  '204': PostNewPetStatus204
-}
+export type PostNewPetResponses = object
 
 /**
  * @description Union of all possible responses
  */
-export type PostNewPetResponse = PostNewPetStatus204
+export type PostNewPetResponse = unknown

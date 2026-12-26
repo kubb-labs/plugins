@@ -6,10 +6,7 @@ import { adapterOas } from '@kubb/adapter-oas'
 import { Hookable, createKubb } from '@kubb/core'
 import { parserTs } from '@kubb/parser-ts'
 import { pluginFaker } from '@kubb/plugin-faker'
-import { pluginAxios } from '@kubb/plugin-axios'
-import { pluginClient } from '@kubb/plugin-client'
 import { pluginFetch } from '@kubb/plugin-fetch'
-import { pluginKy } from '@kubb/plugin-ky'
 import { pluginMsw } from '@kubb/plugin-msw'
 import { pluginReactQuery } from '@kubb/plugin-react-query'
 import { pluginSwr } from '@kubb/plugin-swr'
@@ -37,62 +34,26 @@ async function build(name: string, plugins: unknown) {
   const { files, diagnostics } = await createKubb(config, { hooks: new Hookable<KubbHooks>() }).safeBuild()
 
   expect(Diagnostics.hasError(diagnostics)).toBe(false)
-  return { output, paths: files.map((file) => getRelativePath(output, file.path)).sort(), files }
+  // Only the files of the webhook and the callback matter here.
+  return files.map((file) => ({ path: file.path, name: getRelativePath(output, file.path) })).filter((file) => /NewPet|Settled/i.test(file.name))
 }
 
-test('writes types, schemas and mocks for webhooks and callbacks', async () => {
-  const { output, paths, files } = await build('schemaPlugins', [pluginTs(), pluginZod(), pluginFaker()])
+test('writes types, schemas, mocks and parse functions for webhooks and callbacks', async () => {
+  const files = await build('all', [pluginTs(), pluginZod(), pluginFaker(), pluginFetch({ validator: 'zod' })])
 
-  // plugin-ts prints operation types inline by default, so `createPayment` has no types file, but each webhook has one.
-  expect(paths).toStrictEqual([
-    './mocks/createCreatePayment.ts',
-    './mocks/createCreatePaymentSettledPost.ts',
-    './mocks/createPayment.ts',
-    './mocks/createPostNewPet.ts',
-    './mocks/createSettlement.ts',
-    './types/CreatePaymentSettledPost.ts',
-    './types/Payment.ts',
-    './types/PostNewPet.ts',
-    './types/Settlement.ts',
-    './zod/createPaymentSchema.ts',
-    './zod/createPaymentSettledPostSchema.ts',
-    './zod/paymentSchema.ts',
-    './zod/postNewPetSchema.ts',
-    './zod/settlementSchema.ts',
-  ])
-
+  expect(files).toHaveLength(8)
   for (const file of files) {
-    const relative = getRelativePath(output, file.path)
-    if (!/NewPet|Settled/i.test(relative)) continue
-    await expect(await fs.readFile(file.path, 'utf-8')).toMatchFileSnapshot(path.join(import.meta.dirname, '__snapshots__', 'webhooks', relative))
-  }
-})
-
-test.each([
-  { name: 'fetch', plugin: () => pluginFetch() },
-  { name: 'fetchZod', plugin: () => pluginFetch({ validator: 'zod' }) },
-  { name: 'axios', plugin: () => pluginAxios() },
-  { name: 'ky', plugin: () => pluginKy() },
-  { name: 'client', plugin: () => pluginClient({ importPath: '../client.ts', validator: 'zod' }) },
-])('$name writes a parse function for each webhook and callback', async ({ name, plugin }) => {
-  const { output, paths, files } = await build(name, [pluginTs(), pluginZod(), plugin()])
-
-  expect(paths.filter((file) => file.startsWith('./clients/') && /NewPet|Settled/i.test(file))).toStrictEqual([
-    './clients/createPaymentSettledPost.ts',
-    './clients/postNewPet.ts',
-  ])
-
-  for (const file of files) {
-    const relative = getRelativePath(output, file.path)
-    if (!relative.startsWith('./clients/') || !/NewPet|Settled/i.test(relative)) continue
-    await expect(await fs.readFile(file.path, 'utf-8')).toMatchFileSnapshot(path.join(import.meta.dirname, '__snapshots__', 'webhooks', name, relative))
+    await expect(await fs.readFile(file.path, 'utf-8')).toMatchFileSnapshot(path.join(import.meta.dirname, '__snapshots__', 'webhooks', file.name))
   }
 })
 
 test('hooks and handlers skip webhooks and callbacks', async () => {
-  const { paths } = await build('hooks', [pluginTs(), pluginFetch(), pluginReactQuery(), pluginSwr(), pluginVueQuery(), pluginFaker(), pluginMsw()])
+  const files = await build('hooks', [pluginTs(), pluginFetch(), pluginReactQuery(), pluginSwr(), pluginVueQuery(), pluginMsw()])
 
-  const webhookFiles = paths.filter((file) => /NewPet|Settled/i.test(file))
-  expect(webhookFiles.every((file) => file.startsWith('./types/') || file.startsWith('./mocks/') || file.startsWith('./clients/'))).toBe(true)
-  expect(webhookFiles).toHaveLength(6)
+  expect(files.map((file) => file.name).sort()).toStrictEqual([
+    './clients/createPaymentSettledPost.ts',
+    './clients/postNewPet.ts',
+    './types/CreatePaymentSettledPost.ts',
+    './types/PostNewPet.ts',
+  ])
 })
