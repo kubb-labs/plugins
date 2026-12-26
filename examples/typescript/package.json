@@ -21,7 +21,7 @@
   "dependencies": {
     "@kubb/adapter-oas": "catalog:",
     "@kubb/plugin-ts": "workspace:*",
-    "axios": "^1.22.0",
+    "axios": "^1.23.0",
     "kubb": "catalog:"
   },
   "devDependencies": {
