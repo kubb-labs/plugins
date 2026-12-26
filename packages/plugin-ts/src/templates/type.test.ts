@@ -1436,10 +1436,15 @@ describe('typeGenerator — Webhook', () => {
         name: 'settled',
         method: 'POST',
         pointer: '#/paths/~1payments/post/callbacks/settled/{$request.body#~1callbackUrl}/post',
-        callback: { expression: '{$request.body#/callbackUrl}', operationId: 'createPayment' },
+        address: '{$request.body#/callbackUrl}',
+        callback: { operationId: 'createPayment' },
         requestBody: body,
         responses,
       }),
+    },
+    {
+      name: 'message without an HTTP method',
+      node: ast.factory.createWebhook({ operationId: 'onUserSignedUp', name: 'userSignedUp', address: 'user/signedup', requestBody: body }),
     },
   ] as const satisfies Array<{ name: string; node: ast.WebhookNode }>
 
