@@ -26,7 +26,7 @@ catalog:
   '@types/react': ^19.3.4
   '@vitest/coverage-v8': ^5.1.2
   kubb: ^5.43.0
-  oxfmt: ^0.83.0
+  oxfmt: ^0.84.0
   oxlint: ^1.99.0
   prettier: ^3.10.3
   tsdown: ^0.23.11
