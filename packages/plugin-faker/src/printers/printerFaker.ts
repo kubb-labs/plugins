@@ -1,7 +1,7 @@
 import { ast } from '@internals/ast'
 import { buildObject, objectKey, toRegExpString } from '@internals/utils'
 import { getCircularNames } from '@internals/shared'
-import { createPrinter, Diagnostics, type PrinterFactory, text } from '@kubb/kit'
+import { definePrinter, Diagnostics, type PrinterFactory, text } from '@kubb/kit'
 import type { PluginFaker, ResolverFaker } from '../types.ts'
 import { canOverrideSchema, dateParserName, isObjectSchema } from '../utils.ts'
 
@@ -263,7 +263,7 @@ function itemTypeName(typeName: string, nestedInUnion?: boolean): string {
  * Creates a Faker printer that generates mock data generation code from schema nodes.
  * Handles circular references gracefully by emitting memoizing getters for cyclic properties.
  */
-export const printerFaker: (options: PrinterFakerOptions) => ast.Printer<PrinterFakerFactory> = createPrinter<PrinterFakerFactory>((options) => {
+export const printerFaker: (options: PrinterFakerOptions) => ast.Printer<PrinterFakerFactory> = definePrinter<PrinterFakerFactory>((options) => {
   return {
     name: 'faker',
     options,

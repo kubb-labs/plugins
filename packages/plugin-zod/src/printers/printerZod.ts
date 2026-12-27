@@ -1,6 +1,6 @@
 import { ast } from '@internals/ast'
 import { lazyGetter, objectKey } from '@internals/utils'
-import { createPrinter } from '@kubb/kit'
+import { definePrinter } from '@kubb/kit'
 import type { PluginZod, ResolverZod } from '../types.ts'
 import {
   collectDirectionalRefNames as collectDirectionalRefs,
@@ -349,7 +349,7 @@ const scalarNodes: PrinterZodNodes = {
 }
 
 /**
- * Zod v4 printer built with `createPrinter`.
+ * Zod v4 printer built with `definePrinter`.
  *
  * Converts a `SchemaNode` AST into a Zod v4 code string using the chainable API
  * (`.optional()`, `.nullable()`, `.omit()`, etc.). For improved tree-shaking, see {@link printerZodMini}.
@@ -360,7 +360,7 @@ const scalarNodes: PrinterZodNodes = {
  * const code = printer.print(stringNode) // "z.string()"
  * ```
  */
-export const printerZod = createPrinter<PrinterZodFactory>((options) => {
+export const printerZod = definePrinter<PrinterZodFactory>((options) => {
   const nodes: PrinterZodNodes = withInputChecks({ ...buildZodNodes(standardDialect, options.cyclicSchemas), ...scalarNodes })
 
   return {

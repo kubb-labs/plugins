@@ -33,7 +33,7 @@ export const pluginRedocName = 'plugin-redoc' satisfies PluginRedoc['name']
  */
 export const pluginRedoc = defineExtension<PluginRedoc>({
   kind: 'plugin',
-  meta: { name: pluginRedocName, version, compatibility },
+  meta: { name: pluginRedocName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   async setup(options) {
     const config = useConfig()
     const { output = { path: 'docs.html' } } = options

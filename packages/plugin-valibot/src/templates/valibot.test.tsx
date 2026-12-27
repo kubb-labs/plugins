@@ -4,7 +4,7 @@ import { describe, expect, test } from 'vitest'
 import { createMockedAdapter, createMockedPlugin, createMockedPluginDriver, matchFiles, renderTemplate, testConfig } from '#mocks'
 import { resolverValibot } from '../resolvers/resolverValibot.ts'
 import type { PluginValibot } from '../types.ts'
-import { createPrinterValibot } from '../printers/createPrinterValibot.ts'
+import { createPrinterValibot } from '../printers/printer.ts'
 import { valibotOperation, valibotSchema } from './valibot.tsx'
 
 const { createContent, createSchema, createProperty, createOperation, createParameter, createResponse } = ast.factory

@@ -13,7 +13,7 @@ import { createMockedAdapter, createMockedPlugin, createMockedPluginDriver, matc
 import type { PrinterZodNodes } from '../printers/printerZod.ts'
 import { resolverZod } from '../resolvers/resolverZod.ts'
 import type { PluginZod } from '../types.ts'
-import { createPrinterZod } from '../printers/createPrinterZod.ts'
+import { createPrinterZod } from '../printers/printer.ts'
 import { zodOperation } from './zodOperation.tsx'
 import { zodSchema } from './zodSchema.tsx'
 import { resolveMetaOptions } from '../utils.ts'

@@ -1,7 +1,7 @@
 import { ast } from '@internals/ast'
 import { createRequire } from 'node:module'
 import { getEnumNames } from '@internals/shared'
-import { createPrinter, Diagnostics, type PrinterFactory } from '@kubb/kit'
+import { definePrinter, Diagnostics, type PrinterFactory } from '@kubb/kit'
 import * as factory from '../factory.ts'
 import type { PluginTs, ResolvedEnumOptions, ResolverTs } from '../types.ts'
 import { buildPropertyJSDocComments, enumTypeName, findDiscriminantEnum, isInlineConstEnum } from '../utils.ts'
@@ -255,7 +255,7 @@ export function getDeclarationParts(
 }
 
 /**
- * TypeScript type printer built with `createPrinter`.
+ * TypeScript type printer built with `definePrinter`.
  *
  * Converts a `SchemaNode` AST node into TypeScript source:
  * - **`printer.print(node)`** — when `options.name` is set, returns a full
@@ -277,7 +277,7 @@ export function getDeclarationParts(
  * const declaration = printer.print(schemaNode) // 'export type MyType = …'
  * ```
  */
-export const printerTs = createPrinter<PrinterTsFactory>((options) => {
+export const printerTs = definePrinter<PrinterTsFactory>((options) => {
   const addsUndefined = options.optionalType === 'undefined' || options.optionalType === 'questionTokenAndUndefined'
 
   return {

@@ -3,7 +3,7 @@ import { addMacro, addTemplate, defineExtension, getResolver, provide, Resolver,
 import type { ResolverTs } from '@kubb/plugin-ts'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
-import { createPrinterValibot } from './printers/createPrinterValibot.ts'
+import { createPrinterValibot } from './printers/printer.ts'
 import { valibotOperation, valibotSchema } from './templates/valibot.tsx'
 import { resolverValibot } from './resolvers/resolverValibot.ts'
 import type { PluginValibot } from './types.ts'
@@ -37,7 +37,7 @@ export const pluginValibotName = 'plugin-valibot' satisfies PluginValibot['name'
  */
 export const pluginValibot = defineExtension<PluginValibot>({
   kind: 'plugin',
-  meta: { name: pluginValibotName, version, compatibility },
+  meta: { name: pluginValibotName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   setup(options) {
     const {
       output = { path: 'valibot', barrel: { type: 'named' } },

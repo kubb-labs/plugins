@@ -1,4 +1,4 @@
-import { createQueryTemplate } from './createQuery.tsx'
+import { createQueryTemplate } from './queryTemplate.tsx'
 
 /**
  * Built-in template for `useSuspenseInfiniteQuery` hooks, enabled when `suspense`, `infinite` and `hooks`

@@ -38,7 +38,7 @@ export const pluginTsName = 'plugin-ts' satisfies PluginTs['name']
  */
 export const pluginTs = defineExtension<PluginTs>({
   kind: 'plugin',
-  meta: { name: pluginTsName, version, compatibility },
+  meta: { name: pluginTsName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   setup(options) {
     const {
       output = { path: 'types', barrel: { type: 'named' } },

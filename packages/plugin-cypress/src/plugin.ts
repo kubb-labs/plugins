@@ -37,7 +37,7 @@ export const pluginCypressName = 'plugin-cypress' satisfies PluginCypress['name'
  */
 export const pluginCypress = defineExtension<PluginCypress>({
   kind: 'plugin',
-  meta: { name: pluginCypressName, version, compatibility },
+  meta: { name: pluginCypressName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: { [pluginTsName]: {} },
   setup(options) {
     const {

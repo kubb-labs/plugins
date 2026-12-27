@@ -45,7 +45,7 @@ export const pluginMcpName = 'plugin-mcp' satisfies PluginMcp['name']
  */
 export const pluginMcp = defineExtension<PluginMcp>({
   kind: 'plugin',
-  meta: { name: pluginMcpName, version, compatibility },
+  meta: { name: pluginMcpName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: { [pluginTsName]: { optional: true }, [pluginZodName]: {} },
   setup(options) {
     const {

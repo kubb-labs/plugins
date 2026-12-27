@@ -40,7 +40,7 @@ export const pluginVueQueryName = 'plugin-vue-query' satisfies PluginVueQuery['n
  */
 export const pluginVueQuery = defineExtension<PluginVueQuery>({
   kind: 'plugin',
-  meta: { name: pluginVueQueryName, version, compatibility },
+  meta: { name: pluginVueQueryName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: { [pluginTsName]: { optional: true } },
   setup(options) {
     const {
