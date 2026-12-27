@@ -328,6 +328,7 @@ export type PluginTsResolvedOptions = ResolvedPluginOptions<PluginTsResolvedOpti
   syntaxType: NonNullable<PluginTsOptions['syntaxType']>
   operations: NonNullable<PluginTsOptions['operations']>
   printer: PluginTsOptions['printer']
+  macros?: PluginTsOptions['macros']
 }
 
 export type PluginTs = PluginType<'plugin-ts', PluginTsOptions, PluginTsResolvedOptions, ResolverTs, ast.Printer<PrinterTsFactory>>

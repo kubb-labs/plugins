@@ -9,8 +9,16 @@ import { buildParams, buildResponseComments, collectDiscriminantEnumRefs, enumTy
 /**
  * Adds the enums that discriminants print as enum members (`PetType.cat`) to the refs `resolver.imports` reads.
  */
-function withDiscriminantEnumRefs(node: ast.SchemaNode, enumOptions: ResolvedEnumOptions): ast.SchemaNode {
-  const refs = collectDiscriminantEnumRefs({ node, enumOptions, enumSchemaNames: getEnumNames() })
+function withDiscriminantEnumRefs({
+  node,
+  enumOptions,
+  enumSchemaNames,
+}: {
+  node: ast.SchemaNode
+  enumOptions: ResolvedEnumOptions
+  enumSchemaNames: ReadonlySet<string>
+}): ast.SchemaNode {
+  const refs = collectDiscriminantEnumRefs({ node, enumOptions, enumSchemaNames })
 
   return refs.length ? ast.factory.createSchema({ type: 'intersection', members: [node, ...refs] }) : node
 }
@@ -34,10 +42,16 @@ export const typeSchema = defineTemplate<PluginTs>({
     }
     // Enum schema names, so the ref handler and the imports
     // name callback can use the suffixed type name (e.g. `StatusKey`) for those refs.
-    const enumSchemaNames = getEnumNames()
+    const enumSchemaNames = getEnumNames(ctx.options.macros)
     const importName = (schemaName: string) => enumTypeName({ resolver, name: schemaName, enumOptions, isEnum: enumSchemaNames.has(schemaName) })
 
-    const imports = resolver.imports({ node: withDiscriminantEnumRefs(node, enumOptions), root, output, group: group ?? undefined, name: importName })
+    const imports = resolver.imports({
+      node: withDiscriminantEnumRefs({ node, enumOptions, enumSchemaNames }),
+      root,
+      output,
+      group: group ?? undefined,
+      name: importName,
+    })
 
     const enumNode = ast.schema.narrow(node, ast.schema.types.enum)
     // An inline `const` (single-value enum the adapter did not register) renders as a literal type,
@@ -77,7 +91,7 @@ export const typeOperation = defineTemplate<PluginTs>({
 
     // Enum schema names, so the ref handler and the imports
     // name callback can use the suffixed type name (e.g. `StatusKey`) for those refs.
-    const enumSchemaNames = getEnumNames()
+    const enumSchemaNames = getEnumNames(ctx.options.macros)
     const importName = (schemaName: string) => enumTypeName({ resolver, name: schemaName, enumOptions, isEnum: enumSchemaNames.has(schemaName) })
     const inlinePrinter = inline ? printer : null
 
@@ -95,7 +109,13 @@ export const typeOperation = defineTemplate<PluginTs>({
       if (!schema) return null
       if (!inline && enumOptions.type !== 'inlineLiteral') schema = resolveInlineEnumNames({ node: schema, owner: node.operationId, resolver, enumOptions })
 
-      const imports = resolver.imports({ node: withDiscriminantEnumRefs(schema, enumOptions), root, output, group: group ?? undefined, name: importName })
+      const imports = resolver.imports({
+        node: withDiscriminantEnumRefs({ node: schema, enumOptions, enumSchemaNames }),
+        root,
+        output,
+        group: group ?? undefined,
+        name: importName,
+      })
 
       const schemaPrinter = printer.with({ name, description: schema.description, comments, keysToOmit })
 
