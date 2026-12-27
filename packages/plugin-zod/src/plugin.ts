@@ -3,7 +3,7 @@ import { addMacro, addTemplate, defineExtension, getResolver, provide, Resolver,
 import type { ResolverTs } from '@kubb/plugin-ts'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
-import { createPrinterZod } from './printers/createPrinterZod.ts'
+import { createPrinterZod } from './printers/printer.ts'
 import { resolverZod } from './resolvers/resolverZod.ts'
 import { zodOperation } from './templates/zodOperation.tsx'
 import { zodSchema } from './templates/zodSchema.tsx'

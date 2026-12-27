@@ -1,4 +1,4 @@
-import { createQueryTemplate } from './createQuery.tsx'
+import { createQueryTemplate } from './queryTemplate.tsx'
 
 /**
  * Built-in template for `useInfiniteQuery` hooks, enabled by `infinite` with `hooks: true`. Emits one

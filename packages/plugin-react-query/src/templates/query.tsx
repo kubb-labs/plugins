@@ -1,4 +1,4 @@
-import { createQueryTemplate } from './createQuery.tsx'
+import { createQueryTemplate } from './queryTemplate.tsx'
 
 /**
  * Built-in template for `useQuery` hooks. Emits one `useFoo` hook per
