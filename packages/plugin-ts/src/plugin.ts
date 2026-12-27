@@ -82,6 +82,7 @@ export const pluginTs = defineExtension<PluginTs>({
       syntaxType,
       operations,
       printer,
+      macros: userMacros,
     }
   },
 })

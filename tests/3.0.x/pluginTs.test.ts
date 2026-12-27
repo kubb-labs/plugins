@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
 import { Hookable, createKubb } from '@kubb/core'
-import { type Config, Diagnostics, type KubbHooks, fsStorage } from 'kubb/kit'
+import { ast, type Config, defineMacro, Diagnostics, type KubbHooks, fsStorage } from 'kubb/kit'
 import { parserTs } from '@kubb/parser-ts'
 import { pluginTs } from '@kubb/plugin-ts'
 import { describe, expect, test } from 'vitest'
@@ -95,6 +95,34 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
         pluginTs({
           output: { path: './types', mode: 'directory', barrel: false },
           include: [{ type: 'tag', pattern: 'pet' }],
+        }),
+      ],
+    },
+  },
+
+  // ─── macros ──────────────────────────────────────────────────────────────
+  {
+    // Regression: the types that use a renamed enum imported `ApiPetType`, while its file exports `ApiPetTypeKey`.
+    name: 'macroRenamesEnum',
+    config: {
+      root: __dirname,
+      input: '../../schemas/3.0.x/discriminatorSharedEnum.yaml',
+      output: { path: './gen', barrel: false },
+      adapter: adapterOas({ validate: false }),
+      parsers: [parserTs()],
+      storage: fsStorage(),
+      plugins: [
+        pluginTs({
+          output: { path: './types', mode: 'directory', barrel: false },
+          macros: [
+            defineMacro({
+              name: 'rename-pet-type',
+              schema(node) {
+                if (node.name === 'PetType' && node.type === 'enum') return { ...node, name: 'ApiPetType' }
+                return ast.ref.getName(node) === 'PetType' ? { ...node, targetName: 'ApiPetType' } : undefined
+              },
+            }),
+          ],
         }),
       ],
     },

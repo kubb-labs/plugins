@@ -49,14 +49,16 @@ export function getCircularNames(): ReadonlySet<string> {
 }
 
 /**
- * Names of the schemas whose type is `enum`, computed once per build. Reads the current context, so call it
- * in a generator or a printer factory.
+ * Names of the schemas whose type is `enum` after `macros`, the ones of the plugin that prints the enums. Computed once
+ * per build and list of macros. Reads the current context, so call it in a generator or a printer factory.
  */
-export function getEnumNames(): ReadonlySet<string> {
-  return memo(
-    'shared:enumNames',
-    () => new Set(useKubb<PrinterContext>().schemas.flatMap((schema) => (schema.type === 'enum' && schema.name ? [schema.name] : []))),
-  )
+export function getEnumNames(macros?: ReadonlyArray<ast.Macro>): ReadonlySet<string> {
+  const namesByMacros = memo('shared:enumNames', () => new Map<ReadonlyArray<ast.Macro> | undefined, ReadonlySet<string>>())
+
+  return memo(namesByMacros, macros, () => {
+    const schemas = useKubb<PrinterContext>().schemas.map((schema) => ast.macro.apply(schema, macros ?? []))
+    return new Set(schemas.flatMap((schema) => (schema.type === 'enum' && schema.name ? [schema.name] : [])))
+  })
 }
 
 declare global {

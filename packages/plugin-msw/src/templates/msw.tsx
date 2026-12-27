@@ -36,7 +36,7 @@ export const mswOperation = defineTemplate<PluginMsw>({
     const successResponses = ast.http.responses.filterSuccess(node)
     const referencedNames = ast.http.responses.getImportedNames(node.responses)
     const enumOptions = pluginTs.options?.enum
-    const enumNames = getEnumNames()
+    const enumNames = getEnumNames(pluginTs.options?.macros)
     const hasResponseNameCollision = referencedNames.some((name) => {
       return enumTypeName({ resolver: tsResolver, name, enumOptions, isEnum: enumNames.has(name) }) === responseType.name
     })
