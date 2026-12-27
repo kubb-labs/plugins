@@ -17,7 +17,7 @@ import {
   withFormatRange,
 } from '@internals/shared'
 import { buildList, buildObject } from '@internals/utils'
-import { createPrinter, text } from '@kubb/kit'
+import { definePrinter, text } from '@kubb/kit'
 import {
   applyModifiers,
   buildEnum,
@@ -164,7 +164,7 @@ export function collectDirectionalRefNames({ node, printerOptions }: { node: ast
  * printer.print(ast.factory.createSchema({ type: 'string', min: 1 })) // 'v.pipe(v.string(), v.minLength(1))'
  * ```
  */
-export const printerValibot = createPrinter<PrinterValibotFactory>((options) => {
+export const printerValibot = definePrinter<PrinterValibotFactory>((options) => {
   // Read once: `getObjectKind` and `strictMember` need the full set for every node.
   const { cyclicSchemas } = options
   // A const whose schema carries a `default` is a `v.optional(...)` wrapper, which has no `.entries`.

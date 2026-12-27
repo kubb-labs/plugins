@@ -1,6 +1,6 @@
 import { ast } from '@internals/ast'
 import { lazyGetter, objectKey } from '@internals/utils'
-import { createPrinter } from '@kubb/kit'
+import { definePrinter } from '@kubb/kit'
 import { shouldCoerce } from '@internals/shared'
 import {
   applyMiniModifiers,
@@ -71,7 +71,7 @@ function buildZodMiniObjectShape(ctx: ObjectShapeContext, node: ast.SchemaNode):
 }
 
 /**
- * Zod v4 Mini printer built with `createPrinter`.
+ * Zod v4 Mini printer built with `definePrinter`.
  *
  * Converts a `SchemaNode` AST into a Zod v4 code string using the functional API
  * (`z.optional(z.string())`) for improved tree-shaking. See {@link printerZod} for the chainable API.
@@ -100,7 +100,7 @@ const miniDialect: ZodDialect<PrinterZodMiniOptions> = {
     options.direction === 'encode' && containsDirectionalNode({ node, printerOptions: options as PrinterZodOptions, mini: true }),
 }
 
-export const printerZodMini = createPrinter<PrinterZodMiniFactory>((options) => {
+export const printerZodMini = definePrinter<PrinterZodMiniFactory>((options) => {
   return {
     name: 'zod-mini',
     options,

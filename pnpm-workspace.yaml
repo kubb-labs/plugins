@@ -14,24 +14,36 @@ allowBuilds:
 catalog:
   # Ranges, not pins: these end up in the published dependencies and peerDependencies of every
   # plugin, and a pin there conflicts with any newer Kubb release the user installs.
-  '@kubb/adapter-oas': ^5.43.0
-  '@kubb/ast': ^5.43.0
-  '@kubb/build': ^5.43.0
-  '@kubb/core': ^5.43.0
-  '@kubb/kit': ^5.43.0
-  '@kubb/plugin-barrel': ^5.43.0
-  '@kubb/renderer-jsx': ^5.43.0
-  '@kubb/parser-ts': ^5.43.0
+  '@kubb/adapter-oas': ^5.45.0
+  '@kubb/ast': ^5.45.0
+  '@kubb/build': ^5.45.0
+  '@kubb/core': ^5.45.0
+  '@kubb/kit': ^5.45.0
+  '@kubb/plugin-barrel': ^5.45.0
+  '@kubb/renderer-jsx': ^5.45.0
+  '@kubb/parser-ts': ^5.45.0
   '@types/node': 26.6.12
   '@types/react': ^19.3.4
   '@vitest/coverage-v8': ^5.1.2
-  kubb: ^5.43.0
+  kubb: ^5.45.0
   oxfmt: ^0.84.0
   oxlint: ^1.99.0
   prettier: ^3.10.3
   tsdown: ^0.23.11
   typescript: ^7.1.2
   vitest: ^5.1.2
+
+# Until Kubb 5.45.0 is released, installs use its canary build. Published ranges stay ^5.45.0. Drop this block with the release.
+overrides:
+  '@kubb/adapter-oas': 0.0.0-canary-20261227214840
+  '@kubb/ast': 0.0.0-canary-20261227214840
+  '@kubb/build': 0.0.0-canary-20261227214840
+  '@kubb/core': 0.0.0-canary-20261227214840
+  '@kubb/kit': 0.0.0-canary-20261227214840
+  '@kubb/parser-ts': 0.0.0-canary-20261227214840
+  '@kubb/plugin-barrel': 0.0.0-canary-20261227214840
+  '@kubb/renderer-jsx': 0.0.0-canary-20261227214840
+  kubb: 0.0.0-canary-20261227214840
 
 #overrides:
 #  '@kubb/adapter-oas': link:../kubb/packages/adapter-oas
