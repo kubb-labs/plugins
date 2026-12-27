@@ -35,7 +35,7 @@ export const pluginKyName = 'plugin-ky' satisfies PluginKy['name']
  */
 export const pluginKy = defineExtension<PluginKy>({
   kind: 'plugin',
-  meta: { name: pluginKyName, version, compatibility },
+  meta: { name: pluginKyName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: clientDependencies,
   setup(options) {
     const resolved = resolveClientOptions(options)

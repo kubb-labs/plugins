@@ -50,7 +50,7 @@ export const pluginReactQueryName = 'plugin-react-query' satisfies PluginReactQu
  */
 export const pluginReactQuery = defineExtension<PluginReactQuery>({
   kind: 'plugin',
-  meta: { name: pluginReactQueryName, version, compatibility },
+  meta: { name: pluginReactQueryName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: { [pluginTsName]: { optional: true } },
   setup(options) {
     const {

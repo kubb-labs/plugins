@@ -39,7 +39,7 @@ export const pluginFakerName = 'plugin-faker' satisfies PluginFaker['name']
  */
 export const pluginFaker = defineExtension<PluginFaker>({
   kind: 'plugin',
-  meta: { name: pluginFakerName, version, compatibility },
+  meta: { name: pluginFakerName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: { [pluginTsName]: {} },
   setup(options) {
     const {

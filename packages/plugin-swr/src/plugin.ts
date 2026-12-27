@@ -37,7 +37,7 @@ export const pluginSwrName = 'plugin-swr' satisfies PluginSwr['name']
  */
 export const pluginSwr = defineExtension<PluginSwr>({
   kind: 'plugin',
-  meta: { name: pluginSwrName, version, compatibility },
+  meta: { name: pluginSwrName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: { [pluginTsName]: { optional: true } },
   setup(options) {
     const {

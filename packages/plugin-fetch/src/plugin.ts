@@ -35,7 +35,7 @@ export const pluginFetchName = 'plugin-fetch' satisfies PluginFetch['name']
  */
 export const pluginFetch = defineExtension<PluginFetch>({
   kind: 'plugin',
-  meta: { name: pluginFetchName, version, compatibility },
+  meta: { name: pluginFetchName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: clientDependencies,
   setup(options) {
     const resolved = resolveClientOptions(options)

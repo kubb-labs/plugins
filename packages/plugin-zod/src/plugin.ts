@@ -44,7 +44,7 @@ export const pluginZodName = 'plugin-zod' satisfies PluginZod['name']
  */
 export const pluginZod = defineExtension<PluginZod>({
   kind: 'plugin',
-  meta: { name: pluginZodName, version, compatibility },
+  meta: { name: pluginZodName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   setup(options) {
     const {
       output = { path: 'zod', barrel: { type: 'named' } },

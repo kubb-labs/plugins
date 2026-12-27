@@ -43,7 +43,7 @@ export const pluginMswName = 'plugin-msw' satisfies PluginMsw['name']
  */
 export const pluginMsw = defineExtension<PluginMsw>({
   kind: 'plugin',
-  meta: { name: pluginMswName, version, compatibility },
+  meta: { name: pluginMswName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: (options) => ({ [pluginTsName]: {}, ...(options.parser === 'faker' ? { [pluginFakerName]: {} } : {}) }),
   setup(options) {
     const {

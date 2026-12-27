@@ -35,7 +35,7 @@ export const pluginAxiosName = 'plugin-axios' satisfies PluginAxios['name']
  */
 export const pluginAxios = defineExtension<PluginAxios>({
   kind: 'plugin',
-  meta: { name: pluginAxiosName, version, compatibility },
+  meta: { name: pluginAxiosName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: clientDependencies,
   setup(options) {
     const resolved = resolveClientOptions(options)

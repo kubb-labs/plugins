@@ -23,7 +23,7 @@ export const pluginClientName = 'plugin-client' satisfies PluginClient['name']
  */
 export const pluginClient = defineExtension<PluginClient>({
   kind: 'plugin',
-  meta: { name: pluginClientName, version, compatibility },
+  meta: { name: pluginClientName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: clientDependencies,
   setup(options) {
     // The shared defaults, except that a client module the application owns returns the body by default.

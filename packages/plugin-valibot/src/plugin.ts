@@ -37,7 +37,7 @@ export const pluginValibotName = 'plugin-valibot' satisfies PluginValibot['name'
  */
 export const pluginValibot = defineExtension<PluginValibot>({
   kind: 'plugin',
-  meta: { name: pluginValibotName, version, compatibility },
+  meta: { name: pluginValibotName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   setup(options) {
     const {
       output = { path: 'valibot', barrel: { type: 'named' } },
