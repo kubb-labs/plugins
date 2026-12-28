@@ -1,6 +1,6 @@
 import { ast } from '@internals/ast'
 import path from 'node:path'
-import { defineExtension, Diagnostics, injectFile, useConfig } from '@kubb/kit'
+import { defineExtension, Diagnostics, injectFile } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { getPageHTML, isOpenApiDocument } from './redoc.ts'
@@ -34,18 +34,14 @@ export const pluginRedocName = 'plugin-redoc' satisfies PluginRedoc['name']
 export const pluginRedoc = defineExtension<PluginRedoc>({
   kind: 'plugin',
   meta: { name: pluginRedocName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
-  async setup(options) {
-    const config = useConfig()
+  async setup(options, { config, document }) {
     const { output = { path: 'docs.html' } } = options
-
-    const adapter = config.adapter
-    const document = adapter?.document
 
     if (!isOpenApiDocument(document)) {
       throw new Diagnostics.Error({
         code: Diagnostics.code.adapterRequired,
         severity: 'error',
-        message: `Plugin "${pluginRedocName}" needs an OpenAPI document, but ${adapter ? `the "${adapter.name}" adapter did not produce one` : 'the config has no adapter'}.`,
+        message: `Plugin "${pluginRedocName}" needs an OpenAPI document, but ${config.adapter ? `the "${config.adapter.name}" adapter did not produce one` : 'the config has no adapter'}.`,
         help: 'Use an adapter that reads OpenAPI, such as `adapterOas()` in kubb.config.ts.',
         location: { kind: 'config' },
         plugin: pluginRedocName,
