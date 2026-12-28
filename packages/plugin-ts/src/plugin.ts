@@ -1,4 +1,4 @@
-import { defineExtension, getResolver, type PluginParts, Resolver } from '@kubb/kit'
+import { defineExtension, getResolver, Resolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { typeOperation, typeSchema } from './templates/type.tsx'
@@ -55,7 +55,7 @@ function resolveOverride(entry: NonNullable<PluginTsOptions['override']>[number]
 export const pluginTs = defineExtension<PluginTs>({
   kind: 'plugin',
   meta: { name: pluginTsName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
-  setup(options): PluginParts<PluginTs> {
+  setup(options) {
     const {
       output = { path: 'types', barrel: { type: 'named' } },
       group,

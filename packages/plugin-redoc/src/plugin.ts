@@ -1,6 +1,6 @@
 import { ast } from '@internals/ast'
 import path from 'node:path'
-import { defineExtension, Diagnostics, type PluginParts } from '@kubb/kit'
+import { defineExtension, Diagnostics } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { getPageHTML, isOpenApiDocument } from './redoc.ts'
@@ -34,7 +34,7 @@ export const pluginRedocName = 'plugin-redoc' satisfies PluginRedoc['name']
 export const pluginRedoc = defineExtension<PluginRedoc>({
   kind: 'plugin',
   meta: { name: pluginRedocName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
-  async setup(options, { config, document }): Promise<PluginParts<PluginRedoc>> {
+  async setup(options, { config, document }) {
     const { output = { path: 'docs.html' } } = options
     const { adapter } = config
 

@@ -1,5 +1,5 @@
 import { createInferredTypeResolver } from '@internals/shared'
-import { defineExtension, getResolver, type PluginParts, Resolver } from '@kubb/kit'
+import { defineExtension, getResolver, Resolver } from '@kubb/kit'
 import type { ResolverTs } from '@kubb/plugin-ts'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
@@ -38,7 +38,7 @@ export const pluginValibotName = 'plugin-valibot' satisfies PluginValibot['name'
 export const pluginValibot = defineExtension<PluginValibot>({
   kind: 'plugin',
   meta: { name: pluginValibotName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
-  setup(options): PluginParts<PluginValibot> {
+  setup(options) {
     const {
       output = { path: 'valibot', barrel: { type: 'named' } },
       group,

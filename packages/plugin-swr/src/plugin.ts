@@ -1,4 +1,4 @@
-import { defineExtension, type PluginParts, Resolver } from '@kubb/kit'
+import { defineExtension, Resolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { pluginTsName } from '@kubb/plugin-ts'
@@ -39,7 +39,7 @@ export const pluginSwr = defineExtension<PluginSwr>({
   kind: 'plugin',
   meta: { name: pluginSwrName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: { [pluginTsName]: { optional: true } },
-  setup(options, { config }): PluginParts<PluginSwr> {
+  setup(options, { config }) {
     const {
       output = { path: 'hooks', barrel: { type: 'named' } },
       group,

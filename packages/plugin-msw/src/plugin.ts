@@ -1,4 +1,4 @@
-import { defineExtension, type PluginParts, Resolver } from '@kubb/kit'
+import { defineExtension, Resolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { pluginFakerName } from '@kubb/plugin-faker'
@@ -45,7 +45,7 @@ export const pluginMsw = defineExtension<PluginMsw>({
   kind: 'plugin',
   meta: { name: pluginMswName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: (options) => ({ [pluginTsName]: {}, ...(options.parser === 'faker' ? { [pluginFakerName]: {} } : {}) }),
-  setup(options, { config }): PluginParts<PluginMsw> {
+  setup(options, { config }) {
     const {
       output = { path: 'handlers', barrel: { type: 'named' } },
       group,

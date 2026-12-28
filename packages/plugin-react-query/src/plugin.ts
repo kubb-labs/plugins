@@ -1,4 +1,4 @@
-import { defineExtension, type PluginParts, Resolver } from '@kubb/kit'
+import { defineExtension, Resolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { resolveContractClient } from '@internals/client'
@@ -52,7 +52,7 @@ export const pluginReactQuery = defineExtension<PluginReactQuery>({
   kind: 'plugin',
   meta: { name: pluginReactQueryName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: { [pluginTsName]: { optional: true } },
-  setup(options, { config }): PluginParts<PluginReactQuery> {
+  setup(options, { config }) {
     const {
       output = { path: 'hooks', barrel: { type: 'named' } },
       group,

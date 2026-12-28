@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url'
-import { defineExtension, type PluginParts } from '@kubb/kit'
+import { defineExtension } from '@kubb/kit'
 import { clientDependencies, clientParts, resolveClientOptions } from '@kubb/plugin-client'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
@@ -37,7 +37,7 @@ export const pluginKy = defineExtension<PluginKy>({
   kind: 'plugin',
   meta: { name: pluginKyName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: clientDependencies,
-  setup(options, { config }): PluginParts<PluginKy> {
+  setup(options, { config }) {
     return clientParts({
       config,
       resolved: resolveClientOptions(options),

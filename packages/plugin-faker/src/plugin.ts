@@ -1,4 +1,4 @@
-import { defineExtension, type PluginParts, Resolver } from '@kubb/kit'
+import { defineExtension, Resolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { pluginTsName } from '@kubb/plugin-ts'
@@ -41,7 +41,7 @@ export const pluginFaker = defineExtension<PluginFaker>({
   kind: 'plugin',
   meta: { name: pluginFakerName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: { [pluginTsName]: {} },
-  setup(options): PluginParts<PluginFaker> {
+  setup(options) {
     const {
       output = { path: 'mocks', barrel: { type: 'named' } },
       seed,

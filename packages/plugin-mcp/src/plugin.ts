@@ -1,5 +1,5 @@
 import { resolveContractClient } from '@internals/client'
-import { defineExtension, type PluginParts, Resolver } from '@kubb/kit'
+import { defineExtension, Resolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { pluginTsName } from '@kubb/plugin-ts'
@@ -47,7 +47,7 @@ export const pluginMcp = defineExtension<PluginMcp>({
   kind: 'plugin',
   meta: { name: pluginMcpName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: { [pluginTsName]: { optional: true }, [pluginZodName]: {} },
-  setup(options, { config }): PluginParts<PluginMcp> {
+  setup(options, { config }) {
     const {
       output = { path: 'mcp', barrel: { type: 'named' } },
       group,

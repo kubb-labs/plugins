@@ -1,5 +1,5 @@
 import { createInferredTypeResolver } from '@internals/shared'
-import { defineExtension, getResolver, type PluginParts, Resolver } from '@kubb/kit'
+import { defineExtension, getResolver, Resolver } from '@kubb/kit'
 import type { ResolverTs } from '@kubb/plugin-ts'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
@@ -45,7 +45,7 @@ export const pluginZodName = 'plugin-zod' satisfies PluginZod['name']
 export const pluginZod = defineExtension<PluginZod>({
   kind: 'plugin',
   meta: { name: pluginZodName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
-  setup(options): PluginParts<PluginZod> {
+  setup(options) {
     const {
       output = { path: 'zod', barrel: { type: 'named' } },
       group,

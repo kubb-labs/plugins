@@ -1,4 +1,4 @@
-import { defineExtension, type PluginParts, Resolver } from '@kubb/kit'
+import { defineExtension, Resolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { pluginTsName } from '@kubb/plugin-ts'
@@ -39,7 +39,7 @@ export const pluginCypress = defineExtension<PluginCypress>({
   kind: 'plugin',
   meta: { name: pluginCypressName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: { [pluginTsName]: {} },
-  setup(options): PluginParts<PluginCypress> {
+  setup(options) {
     const {
       output = { path: 'cypress', barrel: { type: 'named' } },
       group,
