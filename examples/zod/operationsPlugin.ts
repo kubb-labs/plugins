@@ -82,7 +82,7 @@ const operationsTemplate = defineTemplate({
     const importPath = zodOptions.importPath ?? 'zod'
     // Match the `z` import plugin-zod emits, so a single-file `output.mode: 'file'` merges both into one import.
     const isNamespaceImport = importPath === 'zod' || importPath === 'zod/mini'
-    const zodImport = ast.factory.createImport({ name: isNamespaceImport ? 'z' : ['z'], path: importPath, isNameSpace: isNamespaceImport })
+    const zodImport = ast.factory.createImport({ names: [isNamespaceImport ? { name: '*', alias: 'z' } : { name: 'z' }], path: importPath })
 
     const operationsFile = resolver.file({ name: 'operations', extname: '.ts', root: ctx.root, output, group })
     const transformed = nodes.filter(ast.http.isOperation).map((node) => ({ node, data: buildSchemaNames(node, resolver) }))
@@ -99,7 +99,7 @@ const operationsTemplate = defineTemplate({
         group,
       })
 
-      return ast.factory.createImport({ name: names, path: opFile.path, root: operationsFile.path })
+      return ast.factory.createImport({ names: names.map((name) => ({ name })), path: opFile.path, root: operationsFile.path })
     })
 
     const operations: Record<string, unknown> = {}
@@ -117,26 +117,22 @@ const operationsTemplate = defineTemplate({
         sources: [
           ast.factory.createSource({
             name: 'OperationSchema',
-            isExportable: true,
-            isIndexable: true,
+            export: true,
             nodes: [ast.factory.createText(`export type OperationSchema = ${operationSchemaType}`)],
           }),
           ast.factory.createSource({
             name: 'OperationsMap',
-            isExportable: true,
-            isIndexable: true,
+            export: true,
             nodes: [ast.factory.createText('export type OperationsMap = Record<string, OperationSchema>')],
           }),
           ast.factory.createSource({
             name: 'operations',
-            isExportable: true,
-            isIndexable: true,
+            export: true,
             nodes: [ast.factory.createText(`export const operations = ${renderObject(operations, '')} as const`)],
           }),
           ast.factory.createSource({
             name: 'paths',
-            isExportable: true,
-            isIndexable: true,
+            export: true,
             nodes: [ast.factory.createText(`export const paths = ${renderObject(paths, '')} as const`)],
           }),
         ],
