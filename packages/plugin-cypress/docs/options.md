@@ -4,11 +4,11 @@ Pass these options to `pluginCypress()`. It also takes the shared [`group`](http
 
 ## Options overview
 
-| Option                                                                    | Purpose                                                                                                                         | Default                                          |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| [`output`](https://kubb.dev/docs/5.x/reference/plugin-options#output)     | Where files are written.                                                                                                        | `{ path: 'cypress', barrel: { type: 'named' } }` |
-| [`baseURL`](#baseurl)                                                     | Base URL prepended to every request.                                                                                            | None                                             |
-| [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) | Customize generated names and file paths. Takes one patch or an array of patches. `resolverCypress` adds no members of its own. | `resolverCypress`                                |
+| Option                                                                    | Purpose                                                                                                  | Default                                          |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| [`output`](https://kubb.dev/docs/5.x/reference/plugin-options#output)     | Where files are written.                                                                                 | `{ path: 'cypress', barrel: { type: 'named' } }` |
+| [`baseURL`](#baseurl)                                                     | Base URL prepended to every request.                                                                     | None                                             |
+| [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) | Customize generated names and file paths. Takes one patch. `resolverCypress` adds no members of its own. | `resolverCypress`                                |
 
 ## Option details
 

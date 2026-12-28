@@ -521,7 +521,7 @@ export const printerFaker: (options: PrinterFakerOptions) => ast.Printer<Printer
 })
 
 /**
- * The `setPrinter` factory of `@kubb/plugin-faker`. Generators get its printer as `ctx.printer` and
+ * The `printer` factory of `@kubb/plugin-faker`. Generators get its printer as `ctx.printer` and
  * pass per-node options, such as `schemaName` and `typeName`, through `printer.with(...)`.
  */
 export const createPrinterFaker: PrinterFactory<PluginFaker> = (ctx) => {

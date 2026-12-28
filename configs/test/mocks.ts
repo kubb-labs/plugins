@@ -23,7 +23,7 @@ import { format as prettierFormat } from 'prettier'
 import pluginTypescript from 'prettier/plugins/typescript'
 import { jsxRenderer } from '@kubb/renderer-jsx'
 import { isKubbElement } from '@kubb/renderer-jsx/jsx-runtime'
-import { expect, type Mock, vi } from 'vitest'
+import { expect, vi } from 'vitest'
 
 // Test helpers copied from kubb's former `kubb/kit/testing` entry, so kubb ships no Vitest-backed API.
 
@@ -89,8 +89,6 @@ export function createMockedPluginDriver(options: MockedPluginDriverOptions = {}
 export type MockedSetupContext<TFactory extends PluginType = PluginType> = KubbPluginSetupContext<TFactory> & {
   plugin: { name: string }
   memo: { get(key: string): unknown }
-  setResolver: Mock
-  addMacro: Mock
 }
 
 /**
@@ -107,8 +105,6 @@ export function createMockedSetupContext<TFactory extends PluginType = PluginTyp
     config: { root: '.', output: { path: './gen' }, plugins: registered } as unknown as Config,
     options,
     plugin: { name: 'plugin-mock', meta: { name: 'plugin-mock' } },
-    setResolver: vi.fn(),
-    addMacro: vi.fn(),
     setOptions: vi.fn(),
     injectFile: vi.fn(),
     requirePlugin: vi.fn((pluginName: string) => {
@@ -177,7 +173,7 @@ export type RenderTemplateOptions<TOptions extends PluginType> = {
   plugin: MockedPlugin<TOptions>
   options: TOptions['resolvedOptions']
   resolver: TOptions['resolver']
-  /** The plugin's `setPrinter` factory. The template reads its result as `ctx.printer`. */
+  /** The plugin's `printer` factory. The template reads its result as `ctx.printer`. */
   printer?: PrinterFactory<TOptions>
 }
 
@@ -187,7 +183,7 @@ function withPrinter<TOptions extends PluginType>(ctx: PrinterContext<TOptions>,
   templateContext.file = (node, options) => withContext(templateContext, () => file(node, options))
   templateContext.from = ((source) => withContext(templateContext, () => from(source))) as TemplateContext<TOptions>['from']
   const printerFactory = opts.printer
-  // Without a factory the printer stays `undefined`, like a plugin that never calls `setPrinter`.
+  // Without a factory the printer stays `undefined`, like a plugin whose `setup` returns no `printer`.
   templateContext.printer = (printerFactory && withContext(ctx, () => printerFactory(ctx))) as TemplateContext<TOptions>['printer']
   return templateContext
 }

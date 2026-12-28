@@ -1,10 +1,10 @@
-import { addMacro, addTemplate, defineExtension, Resolver, setOptions, setResolver } from '@kubb/kit'
+import { defineExtension, Resolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { pluginTsName } from '@kubb/plugin-ts'
 import { cypressOperation } from './templates/cypress.tsx'
 import { resolverCypress } from './resolvers/resolverCypress.ts'
-import type { PluginCypress, ResolverCypress } from './types.ts'
+import type { PluginCypress } from './types.ts'
 
 /**
  * Canonical plugin name for `@kubb/plugin-cypress`. Used for driver lookups and
@@ -51,20 +51,12 @@ export const pluginCypress = defineExtension<PluginCypress>({
       macros: userMacros,
     } = options
 
-    const resolver = userResolver ? Resolver.merge<ResolverCypress>(resolverCypress, ...[userResolver].flat()) : resolverCypress
-
-    setResolver(resolver)
-    addMacro(...(userMacros ?? []))
-    addTemplate(cypressOperation)
-
-    setOptions<PluginCypress>({
-      output,
-      exclude,
-      include,
-      override,
-      group: group ?? null,
-      baseURL,
-    })
+    return {
+      options: { output, exclude, include, override, group: group ?? null, baseURL },
+      resolver: Resolver.merge(resolverCypress, userResolver),
+      macros: userMacros,
+      templates: [cypressOperation],
+    }
   },
 })
 

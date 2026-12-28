@@ -1,5 +1,5 @@
 import { createInferredTypeResolver } from '@internals/shared'
-import { addMacro, addTemplate, defineExtension, getResolver, provide, Resolver, setOptions, setPrinter, setResolver } from '@kubb/kit'
+import { defineExtension, getResolver, Resolver } from '@kubb/kit'
 import type { ResolverTs } from '@kubb/plugin-ts'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
@@ -67,36 +67,40 @@ export const pluginZod = defineExtension<PluginZod>({
       macros: userMacros,
     } = options
 
-    setResolver(userResolver ? Resolver.merge(resolverZod, ...[userResolver].flat()) : resolverZod)
+    // `'direction'` is the deprecated name of `'codec'`.
     const resolvedInferred = inferred === 'direction' ? 'codec' : inferred
-    // Codec types carry the domain value, so they win over plugin-ts. Plain inferred types are the fallback without plugin-ts.
-    if (resolvedInferred) {
-      provide('types', () => createInferredTypeResolver<ResolverTs>(getResolver(pluginZodName)), { priority: resolvedInferred === 'codec' ? 1 : -1 })
-    }
-    addMacro(...(userMacros ?? []))
-    setPrinter(createPrinterZod)
-    addTemplate(zodSchema)
-    addTemplate(zodOperation)
 
-    setOptions<PluginZod>({
-      output,
-      exclude,
-      include,
-      override,
-      group: group ?? null,
-      importPath,
-      coercion,
-      // `'direction'` is the deprecated name of `'codec'`.
-      inferred: resolvedInferred,
-      guidType,
-      regexType,
-      oneOfType,
-      compile,
-      meta: resolveMetaOptions(meta),
-      mini,
-      typeGuards,
-      printer,
-    })
+    return {
+      options: {
+        output,
+        exclude,
+        include,
+        override,
+        group: group ?? null,
+        importPath,
+        coercion,
+        inferred: resolvedInferred,
+        guidType,
+        regexType,
+        oneOfType,
+        compile,
+        meta: resolveMetaOptions(meta),
+        mini,
+        typeGuards,
+        printer,
+      },
+      resolver: Resolver.merge(resolverZod, userResolver),
+      macros: userMacros,
+      printer: createPrinterZod,
+      templates: [zodSchema, zodOperation],
+      provides: {
+        // Codec types carry the domain value, so they win over plugin-ts. Plain inferred types are the fallback without plugin-ts.
+        types: resolvedInferred && {
+          resolver: () => createInferredTypeResolver<ResolverTs>(getResolver(pluginZodName)),
+          priority: resolvedInferred === 'codec' ? 1 : -1,
+        },
+      },
+    }
   },
 })
 

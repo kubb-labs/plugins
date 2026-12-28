@@ -4,7 +4,7 @@ import type { PluginValibot } from '../types.ts'
 import { printerValibot } from './printerValibot.ts'
 
 /**
- * The `setPrinter` factory of `@kubb/plugin-valibot`. Templates pass `direction` and `keysToOmit`
+ * The `printer` factory of `@kubb/plugin-valibot`. Templates pass `direction` and `keysToOmit`
  * per node through `printer.with(...)`.
  */
 export const createPrinterValibot: PrinterFactory<PluginValibot> = (ctx) => {

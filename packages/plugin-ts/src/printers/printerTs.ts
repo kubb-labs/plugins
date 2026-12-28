@@ -479,7 +479,7 @@ export const printerTs = definePrinter<PrinterTsFactory>((options) => {
 })
 
 /**
- * The `setPrinter` factory of `@kubb/plugin-ts`. Generators get its printer as `ctx.printer` and pass
+ * The `printer` factory of `@kubb/plugin-ts`. Generators get its printer as `ctx.printer` and pass
  * per-node options, such as `name` and `keysToOmit`, through `printer.with(...)`.
  */
 export const createPrinterTs: PrinterFactory<PluginTs> = (ctx) => {

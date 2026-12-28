@@ -1,7 +1,7 @@
 import { ast } from '@internals/ast'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { addMacro, addTemplate, injectFile, Resolver, setResolver, useConfig } from '@kubb/kit'
+import { type Config, Resolver, type Template } from '@kubb/kit'
 import { pluginTsName } from '@kubb/plugin-ts'
 import { pluginValibotName, pluginZodName, resolveValidatorLibrary } from './builders/validatorLibrary.ts'
 import { createClientTemplates } from './templates/client.tsx'
@@ -46,31 +46,21 @@ export function resolveClientOptions(options: ClientOptions): ClientResolvedOpti
     auth: { mode: auth?.mode ?? 'optional' },
     returnType,
     sdk: sdk ? { mode: sdk.mode ?? 'tag', name: sdk.name } : undefined,
-    resolver: userResolver ? Resolver.merge<ResolverClient>(resolverClient, ...[userResolver].flat()) : resolverClient,
+    resolver: Resolver.merge(resolverClient, userResolver),
   }
 }
 
-export type SetupClientOptions = { resolved: ClientResolvedOptions; macros?: ClientOptions['macros']; client: string }
+export type ClientPartsOptions = {
+  config: Pick<Config, 'root' | 'output'>
+  resolved: ClientResolvedOptions
+  macros?: ClientOptions['macros']
+  /**
+   * The path of the plugin's own `client.ts`, which holds its transport.
+   */
+  client: string
+}
 
-/**
- * Wires a client plugin in its `setup`: resolver, macros, client or SDK templates, and the `.kubb/` runtime with the plugin's own `client.ts`.
- */
-export function setupClient({ resolved, macros = [], client }: SetupClientOptions): void {
-  const config = useConfig()
-
-  setResolver(resolved.resolver)
-  addMacro(...defaultMacros, ...macros)
-
-  const templates = templatePath('')
-  for (const template of resolved.sdk
-    ? [createSdkTemplate<ContractClientFactory>({ templates })]
-    : createClientTemplates<ContractClientFactory>({ templates })) {
-    addTemplate(template)
-  }
-
-  // With `importPath` the runtime comes from the module it points at, so only the template writes `spec.ts`.
-  if (resolved.importPath !== undefined) return
-
+function runtimeFiles({ config, client }: Pick<ClientPartsOptions, 'config' | 'client'>): Array<ast.UserFileNode> {
   const root = path.resolve(config.root, config.output.path)
   const files = [
     ['serializers.ts', templatePath('serializers.ts')],
@@ -83,11 +73,43 @@ export function setupClient({ resolved, macros = [], client }: SetupClientOption
     ['standardSchema.ts', templatePath('standardSchema.ts')],
   ] as const
 
-  for (const [baseName, copy] of files) {
+  return files.map(([baseName, copy]) => {
     // `client.ts` re-exports `core.ts` and `types.ts` and narrows some of their names to the transport's request and
     // response. A source that is not exported keeps them out of the barrel, so each name has one declaration there.
     const sources = baseName === 'core.ts' || baseName === 'types.ts' ? [ast.factory.createSource({ name: baseName, nodes: [] })] : undefined
-    injectFile({ baseName, path: path.resolve(root, '.kubb', baseName), copy, sources })
+
+    return { baseName, path: path.resolve(root, '.kubb', baseName), copy, sources }
+  })
+}
+
+export type ClientParts = {
+  options: ClientResolvedOptions
+  resolver: ResolverClient
+  macros: Array<ast.Macro>
+  templates: Array<Template<ContractClientFactory>>
+  files: Array<ast.UserFileNode>
+}
+
+/**
+ * The parts a client plugin returns from its `setup`: options, resolver, macros, client or SDK templates, and the `.kubb/` runtime with the plugin's own `client.ts`.
+ *
+ * @example
+ * ```ts
+ * setup(options, { config }) {
+ *   return clientParts({ config, resolved: resolveClientOptions(options), macros: options.macros, client })
+ * }
+ * ```
+ */
+export function clientParts({ config, resolved, macros = [], client }: ClientPartsOptions): ClientParts {
+  const templates = templatePath('')
+
+  return {
+    options: resolved,
+    resolver: resolved.resolver,
+    macros: [...defaultMacros, ...macros],
+    templates: resolved.sdk ? [createSdkTemplate({ templates })] : createClientTemplates({ templates }),
+    // With `importPath` the runtime comes from the module it points at, so only the template writes `spec.ts`.
+    files: resolved.importPath === undefined ? runtimeFiles({ config, client }) : [],
   }
 }
 

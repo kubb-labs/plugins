@@ -12,10 +12,10 @@ function setup(options: PluginTsOptions) {
 }
 
 describe('pluginTs setup', () => {
-  test('accepts the default options and sets them resolved', () => {
+  test('accepts the default options and sets them resolved', async () => {
     const { run, ctx } = setup({})
 
-    run()
+    await run()
 
     expect(ctx.setOptions).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({
@@ -34,24 +34,24 @@ describe('pluginTs setup', () => {
     ['typeSuffix', { typeSuffix: '' }, { type: 'asConst', constCasing: 'camelCase', typeSuffix: '', keyCasing: 'none' }],
     ['keyCasing', { keyCasing: 'pascalCase' }, { type: 'asConst', constCasing: 'camelCase', typeSuffix: 'Key', keyCasing: 'pascalCase' }],
     ['type', { type: 'asConst' }, { type: 'asConst', constCasing: 'camelCase', typeSuffix: 'Key', keyCasing: 'none' }],
-  ])('resolves an override that sets only enum.%s like the plugin option', (_name, enumOptions, expected) => {
+  ])('resolves an override that sets only enum.%s like the plugin option', async (_name, enumOptions, expected) => {
     const { run, ctx } = setup({ enum: enumOptions, override: [{ type: 'tag', pattern: 'pet', options: { enum: enumOptions } }] })
 
-    run()
+    await run()
 
     expect(ctx.setOptions).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({ enum: expected, override: [{ type: 'tag', pattern: 'pet', options: { enum: expected } }] }),
     )
   })
 
-  test('keeps an override that sets every enum field, or no enum', () => {
+  test('keeps an override that sets every enum field, or no enum', async () => {
     const override: PluginTsOptions['override'] = [
       { type: 'tag', pattern: 'pet', options: { enum: { type: 'enum', constCasing: 'camelCase', typeSuffix: 'Key', keyCasing: 'none' } } },
       { type: 'tag', pattern: 'store', options: { syntaxType: 'interface' } },
     ]
     const { run, ctx } = setup({ override })
 
-    run()
+    await run()
 
     expect(ctx.setOptions).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ override }))
   })

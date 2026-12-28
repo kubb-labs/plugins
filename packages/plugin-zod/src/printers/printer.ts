@@ -7,7 +7,7 @@ import { printerZodMini } from './printerZodMini.ts'
 import type { PrinterZodMiniOptions } from './printerZodMini.ts'
 
 /**
- * The `setPrinter` factory of `@kubb/plugin-zod`: `printerZod`, or `printerZodMini` with `mini: true`.
+ * The `printer` factory of `@kubb/plugin-zod`: `printerZod`, or `printerZodMini` with `mini: true`.
  * Templates pass `direction` and `keysToOmit` per node through `printer.with(...)`.
  */
 export const createPrinterZod: PrinterFactory<PluginZod> = (ctx) => {

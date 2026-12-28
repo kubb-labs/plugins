@@ -1,4 +1,4 @@
-import { addMacro, addTemplate, defineExtension, Resolver, setOptions, setResolver, useConfig } from '@kubb/kit'
+import { defineExtension, Resolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { pluginTsName } from '@kubb/plugin-ts'
@@ -6,7 +6,7 @@ import { resolveContractClient } from '@internals/client'
 import { mutationKeyTransformer, queryKeyTransformer, resolveMutationConfig, resolveQueryConfig } from '@internals/tanstack-query'
 import { mutationOperation, queryOperation } from './templates'
 import { resolverSwr } from './resolvers/resolverSwr.ts'
-import type { PluginSwr, ResolverSwr } from './types.ts'
+import type { PluginSwr } from './types.ts'
 
 /**
  * Canonical plugin name for `@kubb/plugin-swr`. Used for driver lookups and cross-plugin
@@ -39,7 +39,7 @@ export const pluginSwr = defineExtension<PluginSwr>({
   kind: 'plugin',
   meta: { name: pluginSwrName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: { [pluginTsName]: { optional: true } },
-  setup(options) {
+  setup(options, { config }) {
     const {
       output = { path: 'hooks', barrel: { type: 'named' } },
       group,
@@ -56,28 +56,27 @@ export const pluginSwr = defineExtension<PluginSwr>({
       macros: userMacros,
     } = options
 
-    const resolver = userResolver ? Resolver.merge<ResolverSwr>(resolverSwr, ...[userResolver].flat()) : resolverSwr
+    const resolver = Resolver.merge(resolverSwr, userResolver)
 
-    setResolver(resolver)
-    addMacro(...(userMacros ?? []))
-
-    addTemplate(queryOperation)
-    addTemplate(mutationOperation)
-
-    setOptions<PluginSwr>({
-      output,
-      client: resolveContractClient({ plugin: pluginSwrName, client, plugins: useConfig().plugins }),
-      returnType,
-      queryKey,
-      query: resolveQueryConfig(query, { importPath: 'swr' }),
-      mutationKey,
-      mutation: resolveMutationConfig(mutation, { importPath: 'swr/mutation' }),
-      group: group ?? null,
-      exclude,
-      include,
-      override,
+    return {
+      options: {
+        output,
+        client: resolveContractClient({ plugin: pluginSwrName, client, plugins: config.plugins }),
+        returnType,
+        queryKey,
+        query: resolveQueryConfig(query, { importPath: 'swr' }),
+        mutationKey,
+        mutation: resolveMutationConfig(mutation, { importPath: 'swr/mutation' }),
+        group: group ?? null,
+        exclude,
+        include,
+        override,
+        resolver,
+      },
       resolver,
-    })
+      macros: userMacros,
+      templates: [queryOperation, mutationOperation],
+    }
   },
 })
 

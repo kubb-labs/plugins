@@ -179,7 +179,7 @@ Builds each mutation's SWR key, for matching keys in SWR's global `mutate`. The 
 
 ### resolver
 
-Members you leave out keep `resolverSwr`. An array merges its patches over it from left to right. [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) lists the shared members.
+Members you leave out keep `resolverSwr`. [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) lists the shared members.
 
 |          |                              |
 | -------- | ---------------------------- |

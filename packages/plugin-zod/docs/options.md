@@ -263,7 +263,7 @@ To convert requests and responses differently, branch on `this.options.direction
 
 ## Resolver members
 
-`resolver` takes one patch or an array of patches, merged over `resolverZod` from left to right. Besides the shared members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverZod` has these:
+`resolver` takes one patch, merged over `resolverZod`. Besides the shared members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverZod` has these:
 
 ```text
 type ResolverZodPatch = {

@@ -40,7 +40,7 @@ function createReferences(ctx: TemplateContext<PluginTs>) {
 /**
  * Built-in template for `@kubb/plugin-ts`. Emits one TypeScript file per
  * schema in the spec plus per-operation request, response, and parameter
- * types. Register your own `Template<PluginTs>` with `addTemplate` to change how
+ * types. Return your own `Template<PluginTs>` in `templates` from a plugin's `setup` to change how
  * TypeScript output is produced.
  */
 export const typeSchema = defineTemplate<PluginTs>({

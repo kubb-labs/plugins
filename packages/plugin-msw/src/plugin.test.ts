@@ -12,11 +12,11 @@ function setupKubb(options: PluginMswOptions, pluginNames: Array<string>) {
 }
 
 describe('pluginMsw setup', () => {
-  test.each([{ handlers: true, templates: 2 }])('registers $templates templates when handlers is $handlers', ({ handlers, templates }) => {
+  test.each([{ handlers: true, templates: 2 }])('registers $templates templates when handlers is $handlers', async ({ handlers, templates }) => {
     const plugin = pluginMsw({ handlers })
     const ctx = createMockedSetupContext<PluginMsw>()
 
-    kubbContext.run(ctx, () => plugin.setup?.(plugin.options ?? {}, ctx))
+    await kubbContext.run(ctx, () => plugin.setup?.(plugin.options ?? {}, ctx))
 
     expect(registeredTemplates(ctx)).toHaveLength(templates)
   })
