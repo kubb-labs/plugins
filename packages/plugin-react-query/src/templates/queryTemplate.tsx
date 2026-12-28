@@ -69,7 +69,7 @@ export function createQueryTemplate({ variant }: { variant: QueryTemplateVariant
         if (pageParamsWarning) ctx.warn(pageParamsWarning)
       }
 
-      const contractOp = resolveClientOperation({ node, pluginName: client.pluginName })
+      const contractOp = resolveClientOperation({ ctx, node, pluginName: client.pluginName })
       if (!contractOp) return null
 
       const importPath = query ? query.importPath : '@tanstack/react-query'
@@ -78,9 +78,11 @@ export function createQueryTemplate({ variant }: { variant: QueryTemplateVariant
       const queryOptionsName = variantResolver.optionsName(node)
       const queryKeyName = variantResolver.keyName(node)
       const queryKeyTypeName = variantResolver.keyTypeName(node)
-      const tsResolver = resolveOperationTypes().resolver
+      const tsResolver = resolveOperationTypes(ctx).resolver
 
-      const hook = resolveHookFile(node, {
+      const hook = resolveHookFile({
+        ctx,
+        node,
         variant: hookFileVariants[variant],
         contractOp,
         returnType: ctx.options.returnType,

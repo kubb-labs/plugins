@@ -51,7 +51,7 @@ export const infiniteQueryOperation = defineTemplate<PluginVueQuery>({
     const importPath = query ? query.importPath : '@tanstack/vue-query'
 
     // The registered contract client plugin owns the `<op>` the composable imports and calls.
-    const contractOp = resolveClientOperation({ node, pluginName: client.pluginName })
+    const contractOp = resolveClientOperation({ ctx, node, pluginName: client.pluginName })
     if (!contractOp) return null
 
     const queryName = ctx.resolver.infiniteQuery.name(node)
@@ -59,14 +59,16 @@ export const infiniteQueryOperation = defineTemplate<PluginVueQuery>({
     const queryKeyName = ctx.resolver.infiniteQuery.keyName(node)
     const queryKeyTypeName = ctx.resolver.infiniteQuery.keyTypeName(node)
 
-    const hook = resolveHookFile(node, {
+    const hook = resolveHookFile({
+      ctx,
+      node,
       variant: 'Infinite',
       contractOp,
       returnType: ctx.options.returnType,
       keyTypeName: queryKeyTypeName,
       extraTypeNames: [
         resolvePageParamType(node, {
-          resolver: resolveOperationTypes().resolver,
+          resolver: resolveOperationTypes(ctx).resolver,
           initialPageParam: infiniteOptions.initialPageParam,
           queryParam: infiniteOptions.queryParam,
         }).queryParamsTypeName,

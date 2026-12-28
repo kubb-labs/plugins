@@ -14,7 +14,7 @@ export const handlersOperations = defineTemplate<PluginMsw>({
   render({ operations: nodes }, ctx) {
     const handlersName = ctx.resolver.handler.listName()
     const createHandlersName = ctx.resolver.resolveName({ key: ['handlers', 'create'], name: casing.camel(handlersName, { prefix: 'create' }) })
-    const file = namedFile({ name: handlersName })
+    const file = namedFile({ ctx, name: handlersName })
 
     const own = ctx.from().resolver
     const handlerRefs = nodes.map((node) => own.handler.name(node))

@@ -58,7 +58,7 @@ export const customHookOptionsFileOperations = defineTemplate<PluginReactQuery>(
     if (fs.existsSync(file.path)) return null
 
     // Same path `hookOptionsOperations` writes the type to, so the import resolves without a root barrel.
-    const hookOptionsPath = namedFile({ name: hookOptionsName }).path.replace(/[^/\\]+\.ts$/, `${hookOptionsName}.ts`)
+    const hookOptionsPath = namedFile({ ctx, name: hookOptionsName }).path.replace(/[^/\\]+\.ts$/, `${hookOptionsName}.ts`)
 
     return (
       <File baseName={file.baseName} path={file.path}>

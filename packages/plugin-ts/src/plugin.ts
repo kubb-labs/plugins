@@ -1,4 +1,4 @@
-import { defineExtension, getResolver, Resolver } from '@kubb/kit'
+import { defineExtension, Resolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { typeOperation, typeSchema } from './templates/type.tsx'
@@ -91,7 +91,7 @@ export const pluginTs = defineExtension<PluginTs>({
       macros: userMacros,
       printer: createPrinterTs,
       templates: [typeSchema, typeOperation],
-      provides: { types: { resolver: () => getResolver(pluginTsName) } },
+      provides: { types: { resolver: (resolver) => resolver } },
     }
   },
 })

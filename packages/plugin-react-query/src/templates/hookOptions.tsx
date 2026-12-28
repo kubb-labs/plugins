@@ -22,7 +22,7 @@ export const hookOptionsOperations = defineTemplate<PluginReactQuery>({
     if (!customOptions || !hooks) return null
 
     const name = ctx.resolver.hook.optionsName()
-    const resolvedFile = namedFile({ name })
+    const resolvedFile = namedFile({ ctx, name })
     const hookOptionsFile = {
       ...resolvedFile,
       baseName: `${name}.ts` as const,
@@ -34,7 +34,7 @@ export const hookOptionsOperations = defineTemplate<PluginReactQuery>({
 
     for (const node of nodes) {
       if (!ast.http.isOperation(node)) continue
-      if (!resolveClientOperation({ node, pluginName: client.pluginName })) continue
+      if (!resolveClientOperation({ ctx, node, pluginName: client.pluginName })) continue
       // The options the per-operation templates get: this plugin's `override`, `include` and `exclude` applied.
       const operationOptions = ctx.resolver.default.options(node, { options: ctx.options, exclude, include, override })
       if (!operationOptions) continue

@@ -36,7 +36,7 @@ function buildControllers(
     const name = tag ? ensureValidVarName(ctx.resolver.groupName(tag)) : ctx.resolver.className('ApiClient')
     // `group.name` names the folder and file, never the class.
     const fileName = tag && ctx.options.group ? ensureValidVarName(path.basename(ctx.resolver.groupDir(ctx.options.group, tag))) : name
-    const file = namedFile({ name: fileName, tag })
+    const file = namedFile({ ctx, name: fileName, tag })
     const operationData = resolveOperationData({ node: operationNode, ctx, types })
     const previous = acc.find((item) => item.file.path === file.path)
 
@@ -86,7 +86,7 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
         })
       }
 
-      const types = resolveOperationTypes()
+      const types = resolveOperationTypes(ctx)
 
       const controllers = buildControllers(nodes, ctx, types)
       // `importPath` is written verbatim; the bundled runtime is made relative to each file.
@@ -156,7 +156,7 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
       // `flat` collapses every operation into one class named by `sdk.name`, so callers reach
       // an operation as `new PetStore(config).getPetById(...)` without a per-tag sub-client.
       const renderFacadeFile = (name: string) => {
-        const sdkFile = namedFile({ name })
+        const sdkFile = namedFile({ ctx, name })
         const members = controllers.map(({ name, tag }) => ({ className: name, propName: ctx.resolver.propertyName(tag ?? name) }))
 
         return (
@@ -182,7 +182,7 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
         sdk.mode === 'flat'
           ? renderClassFile({
               name: ctx.resolver.className(sdk.name ?? 'sdk'),
-              file: namedFile({ name: sdk.name ?? 'sdk' }),
+              file: namedFile({ ctx, name: sdk.name ?? 'sdk' }),
               operations: controllers.flatMap((controller) => controller.operations),
             })
           : [...controllers.map(renderClassFile), sdk.name && renderFacadeFile(sdk.name)]

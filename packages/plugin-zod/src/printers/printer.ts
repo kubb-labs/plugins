@@ -21,7 +21,7 @@ export const createPrinterZod: PrinterFactory<PluginZod> = (ctx) => {
     resolver: ctx.resolver,
     // A `printer.nodes` override can print differently per call, so its lookups are not cached.
     directionalCache: printer?.nodes ? undefined : new WeakMap(),
-    cyclicSchemas: getCircularNames(),
+    cyclicSchemas: getCircularNames(ctx),
     nodes: printer?.nodes,
   }
   return mini ? printerZodMini(options as PrinterZodMiniOptions) : printerZod(options)

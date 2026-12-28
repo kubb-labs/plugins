@@ -24,7 +24,7 @@ export const mutationOperation = defineTemplate<PluginSwr>({
     const importPath = mutation ? mutation.importPath : 'swr/mutation'
 
     // The registered contract client plugin owns the `<op>` the hook imports and calls.
-    const contractOp = resolveClientOperation({ node, pluginName: client.pluginName })
+    const contractOp = resolveClientOperation({ ctx, node, pluginName: client.pluginName })
     if (!contractOp) return null
 
     const mutationHookName = ctx.resolver.mutation.name(node)
@@ -32,7 +32,7 @@ export const mutationOperation = defineTemplate<PluginSwr>({
     const mutationKeyTypeName = ctx.resolver.mutation.keyTypeName(node)
     const mutationArgTypeName = ctx.resolver.mutation.argTypeName(node)
 
-    const hook = resolveHookFile(node, { variant: 'mutation', contractOp, returnType: ctx.options.returnType })
+    const hook = resolveHookFile({ ctx, node, variant: 'mutation', contractOp, returnType: ctx.options.returnType })
 
     return (
       <HookFile hook={hook}>

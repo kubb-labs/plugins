@@ -24,7 +24,7 @@ export const valibotSchema = defineTemplate<PluginValibot>({
       return
     }
 
-    const cyclicSchemas = getCircularNames()
+    const cyclicSchemas = getCircularNames(ctx)
     const printerOptions = printer.options
     // Rendered twice: the schema decodes, and its `${name}InputSchema` variant encodes.
     const hasDirectionalNode = containsDirectionalNode({ node, printerOptions })
@@ -87,7 +87,7 @@ export const valibotOperation = defineTemplate<PluginValibot>({
       file: ctx.file(node),
     } as const
 
-    const cyclicSchemas = getCircularNames()
+    const cyclicSchemas = getCircularNames(ctx)
     const printerOptions = printer.options
 
     function renderSchemaEntry({

@@ -1,5 +1,5 @@
 import { createInferredTypeResolver } from '@internals/shared'
-import { defineExtension, getResolver, Resolver } from '@kubb/kit'
+import { defineExtension, Resolver } from '@kubb/kit'
 import type { ResolverTs } from '@kubb/plugin-ts'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
@@ -64,7 +64,7 @@ export const pluginValibot = defineExtension<PluginValibot>({
       templates: [valibotSchema, valibotOperation],
       provides: {
         // Inferred types are the fallback source of operation types when plugin-ts is not in the pipeline.
-        types: inferred && { resolver: () => createInferredTypeResolver<ResolverTs>(getResolver(pluginValibotName)), priority: -1 },
+        types: inferred && { resolver: (resolver) => createInferredTypeResolver<ResolverTs>(resolver), priority: -1 },
       },
     }
   },
