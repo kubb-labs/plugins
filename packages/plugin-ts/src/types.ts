@@ -228,7 +228,7 @@ export type EnumOptions =
  *
  * @default { path: 'types', barrel: { type: 'named' } }
  */
-export type PluginTsOptions = PluginOptions<PluginTsResolvedOptions> & {
+export type PluginTsOptions = PluginOptions<PluginTsOverrideOptions> & {
   /**
    * Whether object schemas are emitted as `type` aliases or `interface` declarations.
    * - `'type'` emits closed type aliases. Safer default for generated code.
@@ -312,6 +312,10 @@ export type PluginTsOptions = PluginOptions<PluginTsResolvedOptions> & {
    * How OpenAPI enums are represented in the generated TypeScript, and how their names are cased.
    */
   enum?: EnumOptions
+}
+
+type PluginTsOverrideOptions = Omit<PluginTsResolvedOptions, 'enum'> & {
+  enum: EnumOptions | ResolvedEnumOptions
 }
 
 export type ResolvedEnumOptions = {

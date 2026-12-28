@@ -4,13 +4,29 @@ import { version } from '../package.json'
 import { typeOperation, typeSchema } from './templates/type.tsx'
 import { createPrinterTs } from './printers/printerTs.ts'
 import { resolverTs } from './resolvers/resolverTs.ts'
-import type { PluginTs } from './types.ts'
+import type { EnumOptions, PluginTs, PluginTsOptions, ResolvedEnumOptions } from './types.ts'
 
 /**
  * Canonical plugin name for `@kubb/plugin-ts`. Used for driver lookups and
  * cross-plugin dependency references.
  */
 export const pluginTsName = 'plugin-ts' satisfies PluginTs['name']
+
+function resolveEnum({ type, constCasing, typeSuffix, keyCasing }: EnumOptions | ResolvedEnumOptions = {}): ResolvedEnumOptions {
+  return {
+    type: type ?? 'asConst',
+    constCasing: constCasing ?? 'camelCase',
+    typeSuffix: typeSuffix ?? 'Key',
+    keyCasing: keyCasing ?? 'none',
+  }
+}
+
+// An override replaces the plugin's `enum` as a whole, so the fields it leaves out need the same defaults.
+function resolveOverride(entry: NonNullable<PluginTsOptions['override']>[number]): PluginTs['resolvedOptions']['override'][number] {
+  const { enum: enumOptions, ...options } = entry.options
+
+  return { ...entry, options: enumOptions ? { ...options, enum: resolveEnum(enumOptions) } : options }
+}
 
 /**
  * Generates TypeScript `type` aliases and `interface` declarations from an
@@ -46,7 +62,7 @@ export const pluginTs = defineExtension<PluginTs>({
       exclude = [],
       include,
       override = [],
-      enum: enumOptions = {},
+      enum: enumOptions,
       optionalType = 'questionToken',
       arrayType = 'array',
       syntaxType = 'type',
@@ -55,13 +71,6 @@ export const pluginTs = defineExtension<PluginTs>({
       resolver: userResolver,
       macros: userMacros,
     } = options
-
-    const resolvedEnum = {
-      type: enumOptions.type ?? 'asConst',
-      constCasing: enumOptions.constCasing ?? 'camelCase',
-      typeSuffix: enumOptions.typeSuffix ?? 'Key',
-      keyCasing: enumOptions.keyCasing ?? 'none',
-    }
 
     setResolver(userResolver ? Resolver.merge(resolverTs, ...[userResolver].flat()) : resolverTs)
     provide('types', () => getResolver(pluginTsName))
@@ -74,11 +83,11 @@ export const pluginTs = defineExtension<PluginTs>({
       output,
       exclude,
       include,
-      override,
+      override: override.map(resolveOverride),
       optionalType,
       group: group ?? null,
       arrayType,
-      enum: resolvedEnum,
+      enum: resolveEnum(enumOptions),
       syntaxType,
       operations,
       printer,

@@ -24,6 +24,8 @@ Pass these options to `pluginTs()`. It also takes the shared [`group`](https://k
 
 How enums are generated and named. `constCasing` and `typeSuffix` apply only to `'asConst'`. `keyCasing` also applies to `'enum'` and `'constEnum'`.
 
+An `enum` in an [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override) entry replaces the plugin's `enum` whole. A field you leave out there gets its default from this page, not the plugin's value.
+
 |          |                                                                                       |
 | -------- | ------------------------------------------------------------------------------------- |
 | Type     | `{ type?, constCasing?, typeSuffix?, keyCasing? }`                                    |
