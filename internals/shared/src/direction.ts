@@ -41,12 +41,3 @@ export function containsDirectionalNode({
 
   return ast.schema.find(node, { predicate: varies, follow: ['ref'], cache }) !== undefined
 }
-
-/**
- * Names of the `$ref` schemas a request schema reads from their `${name}InputSchema` variant.
- */
-export function collectDirectionalRefNames({ node, contains }: { node: ast.SchemaNode; contains: (node: ast.SchemaNode) => boolean }): Array<string> {
-  return ast.node.collect<string>(node, {
-    schema: (n) => (n.type === ast.schema.types.ref && n.ref && contains(n) ? (ast.ref.getName(n) ?? undefined) : undefined),
-  })
-}

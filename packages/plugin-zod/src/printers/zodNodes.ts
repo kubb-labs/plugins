@@ -1,6 +1,6 @@
 import { ast } from '@internals/ast'
 import { buildList } from '@internals/utils'
-import { text } from '@kubb/kit'
+import { type From, text } from '@kubb/kit'
 import type { PluginZod, ResolverZod } from '../types.ts'
 import {
   conditionExpression,
@@ -43,6 +43,7 @@ export type ZodNodeOptions = {
   regexType?: PluginZod['resolvedOptions']['regexType']
   oneOfType?: PluginZod['resolvedOptions']['oneOfType']
   resolver?: ResolverZod
+  from?: From<ResolverZod>
   cyclicSchemas?: ReadonlySet<string>
   direction?: Direction
   nodes?: Partial<Record<ast.SchemaType, unknown>>
@@ -294,21 +295,15 @@ export function buildZodNodes<TOptions extends ZodNodeOptions>(
     ref(node) {
       const refName = ast.ref.getName(node)
       if (!refName) return null
+      if (!node.ref) return node.name ?? refName
 
-      // In the input direction, a component whose fields print differently by direction resolves
-      // to its `${name}InputSchema` variant so request bodies encode instead of decoding.
-      const useInputVariant = node.ref != null && (dialect.useInputVariant?.(node, this.options) ?? false)
-      const resolvedName = node.ref
-        ? useInputVariant
-          ? (this.options.resolver?.schema.inputName(refName) ?? refName)
-          : (this.options.resolver?.name(refName) ?? refName)
-        : (node.name ?? refName)
+      // A request schema reads a component whose fields print differently by direction from its `${name}InputSchema` variant.
+      const isInput = dialect.useInputVariant?.(node, this.options) ?? false
+      const resolver = this.options.from?.resolver ?? this.options.resolver
+      const target = (isInput ? resolver?.schema.inputName(refName) : resolver?.name(refName)) ?? refName
+      if (typeof target !== 'string' && target.import) this.import(target.import)
 
-      if (node.ref && this.options.cyclicSchemas?.has(refName)) {
-        return `z.lazy(() => ${resolvedName})`
-      }
-
-      return resolvedName
+      return this.options.cyclicSchemas?.has(refName) ? `z.lazy(() => ${target})` : `${target}`
     },
     object(node) {
       const entries = node.properties ?? []

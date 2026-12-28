@@ -1,18 +1,28 @@
 import { ast } from '@internals/ast'
-import { buildOptionsSchema, buildResponses, getEnumNames, requirePrinter, resolveContentTypeVariants, toResponseContent } from '@internals/shared'
+import {
+  buildOptionsSchema,
+  buildResponses,
+  getEnumNames,
+  requirePrinter,
+  resolveContentTypeVariants,
+  toResponseContent,
+  withMissingImports,
+} from '@internals/shared'
 import { defineTemplate, type TemplateContext } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { Type } from '../components/Type.tsx'
+import * as factory from '../factory.ts'
+import type { PrinterTsOptions } from '../printers/printerTs.ts'
 import type { GetEnumOptions, PluginTs } from '../types'
 import { buildParams, buildResponseComments, collectDiscriminantEnumRefs, enumTypeName, isInlineConstEnum, resolveInlineEnumNames } from '../utils.ts'
 
 /**
- * Returns the printer and the imports both templates write a file with. With an `override`, a reference to an enum uses the
+ * Returns the printer both templates write a file with. With an `override`, a reference to an enum uses the
  * `enum` options that enum is written with instead of the ones of the plugin.
  */
 function createReferences(ctx: TemplateContext<PluginTs>) {
-  const { enum: enumOptions, group, macros, output, override } = ctx.options
-  const { resolver, root } = ctx
+  const { enum: enumOptions, macros, override } = ctx.options
+  const { resolver } = ctx
   const enumSchemaNames = getEnumNames({ ctx, macros })
   const types = override?.length ? ctx.from() : null
   const getEnumOptions: GetEnumOptions | undefined = types ? (schemaName) => types.options(schemaName)?.enum ?? enumOptions : undefined
@@ -21,20 +31,28 @@ function createReferences(ctx: TemplateContext<PluginTs>) {
     return enumTypeName({ resolver, name: schemaName, enumOptions: getEnumOptions?.(schemaName) ?? enumOptions, isEnum: enumSchemaNames.has(schemaName) })
   }
 
-  function getImports(node: ast.SchemaNode): Array<ast.ImportNode> {
-    // `resolver.imports` reads only refs, so the enums that discriminants print as enum members (`PetType.cat`) are added as refs.
-    const refs = collectDiscriminantEnumRefs({ node, enumOptions, enumSchemaNames, getEnumOptions })
+  const printer = requirePrinter(ctx).with({ getEnumOptions })
 
-    return resolver.imports({
-      node: refs.length ? ast.factory.createSchema({ type: 'intersection', members: [node, ...refs] }) : node,
-      root,
-      output,
-      group: group ?? undefined,
-      name: getImportName,
+  function toPrinter({ node, filePath, options }: { node: ast.SchemaNode; filePath: string; options: Partial<PrinterTsOptions> }) {
+    const nodePrinter = printer.with(options)
+
+    return withMissingImports({
+      ctx,
+      node,
+      printer: nodePrinter,
+      // The enums that discriminants print as enum members (`PetType.cat`).
+      refs: collectDiscriminantEnumRefs({ node, enumOptions, enumSchemaNames, getEnumOptions }),
+      printText: (schema) => {
+        const type = nodePrinter.transform(schema)
+        return type ? factory.print(type) : ''
+      },
+      toNames: (schemaName) => [getImportName(schemaName)],
+      filePath,
+      space: 'type',
     })
   }
 
-  return { enumSchemaNames, getImportName, getImports, printer: requirePrinter(ctx).with({ getEnumOptions }) }
+  return { enumSchemaNames, getImportName, printer, toPrinter }
 }
 
 /**
@@ -48,13 +66,12 @@ export const typeSchema = defineTemplate<PluginTs>({
   render(node, ctx) {
     const { enum: enumOptions } = ctx.options
     const { resolver } = ctx
-    const { enumSchemaNames, getImports, printer } = createReferences(ctx)
+    const { enumSchemaNames, toPrinter } = createReferences(ctx)
 
     if (enumOptions.type !== 'inlineLiteral') node = resolveInlineEnumNames({ node, owner: node.name ?? '', resolver, enumOptions })
     if (!node.name) {
       return
     }
-    const imports = getImports(node)
 
     const enumNode = ast.schema.narrow(node, ast.schema.types.enum)
     // An inline `const` (single-value enum the adapter did not register) renders as a literal type,
@@ -68,13 +85,10 @@ export const typeSchema = defineTemplate<PluginTs>({
     // Kit reserves the plain schema names. A suffixed enum name such as `PetStatusResponse` can also be the name of an operation type.
     resolver.reserveNames([meta.name])
 
-    const schemaPrinter = printer.with({ name: meta.name, description: node.description })
+    const schemaPrinter = toPrinter({ node, filePath: meta.file.path, options: { name: meta.name, description: node.description } })
 
     return (
       <File {...meta.file}>
-        {imports.map((imp) => (
-          <File.Import key={[node.name, imp.path].join('-')} names={ast.imports.asType(imp)} root={meta.file.path} path={imp.path} />
-        ))}
         <Type name={meta.name} node={node} enum={enumOptions} resolver={resolver} printer={schemaPrinter} />
       </File>
     )
@@ -86,7 +100,7 @@ export const typeOperation = defineTemplate<PluginTs>({
   render(node, ctx) {
     const { enum: enumOptions, output, operations } = ctx.options
     const { resolver } = ctx
-    const { getImportName, getImports, printer } = createReferences(ctx)
+    const { getImportName, printer, toPrinter } = createReferences(ctx)
     // A single output file also holds the schemas, so marking it inline would drop them. Operation types stay exported there.
     const inline = operations === 'inline' && output.mode !== 'file'
 
@@ -110,18 +124,9 @@ export const typeOperation = defineTemplate<PluginTs>({
       if (!schema) return null
       if (!inline && enumOptions.type !== 'inlineLiteral') schema = resolveInlineEnumNames({ node: schema, owner: node.operationId, resolver, enumOptions })
 
-      const imports = getImports(schema)
+      const schemaPrinter = toPrinter({ node: schema, filePath: meta.file.path, options: { name, description: schema.description, comments, keysToOmit } })
 
-      const schemaPrinter = printer.with({ name, description: schema.description, comments, keysToOmit })
-
-      return (
-        <>
-          {imports.map((imp) => (
-            <File.Import key={[name, imp.path].join('-')} names={ast.imports.asType(imp)} root={meta.file.path} path={imp.path} />
-          ))}
-          <Type name={name} node={schema} enum={enumOptions} resolver={resolver} printer={schemaPrinter} inline={inline} />
-        </>
-      )
+      return <Type name={name} node={schema} enum={enumOptions} resolver={resolver} printer={schemaPrinter} inline={inline} />
     }
 
     /**
@@ -139,6 +144,8 @@ export const typeOperation = defineTemplate<PluginTs>({
       const variants = resolveContentTypeVariants(entries, baseName)
       // Inline, content types that print the same type would repeat it in the union (`Order | Order`).
       const keys = variants.map((variant) => (inlinePrinter ? `${inlinePrinter.print(variant.schema)}:${variant.keysToOmit ?? ''}` : variant.name))
+      // Each variant prints again below, with its own imports.
+      inlinePrinter?.drainImports()
       const members = variants.filter((_, index) => keys.indexOf(keys[index]!) === index)
       const unionSchema = ast.factory.createSchema({
         type: 'union',

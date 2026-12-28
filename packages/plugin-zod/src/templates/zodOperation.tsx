@@ -1,12 +1,10 @@
 import { ast } from '@internals/ast'
-import { buildOperationSchemaEntries, requirePrinter } from '@internals/shared'
+import { buildOperationSchemaEntries, requirePrinter, withMissingImports } from '@internals/shared'
 import { File } from '@kubb/renderer-jsx'
 import { defineTemplate } from '@kubb/kit'
 import { Zod } from '../components/Zod.tsx'
 import type { PluginZod } from '../types.ts'
 import { aliasKind, schemaMetaComments } from '../utils.ts'
-import { collectDirectionalRefNames } from '../printers/printerZod.ts'
-import type { PrinterZodOptions } from '../printers/printerZod.ts'
 import type { Direction } from '@internals/shared/types'
 
 /**
@@ -16,7 +14,7 @@ export const zodOperation = defineTemplate<PluginZod>({
   kind: ast.node.kinds.operation,
   render(node, ctx) {
     if (!ast.http.isOperation(node)) return null
-    const { output, compile, mini, inferred, importPath, group, meta: metaOptions } = ctx.options
+    const { compile, inferred, importPath, meta: metaOptions } = ctx.options
     const printer = requirePrinter(ctx)
 
     const isZodImport = importPath === 'zod' || importPath === 'zod/mini'
@@ -25,7 +23,6 @@ export const zodOperation = defineTemplate<PluginZod>({
       file: ctx.file(node),
     } as const
 
-    const printerOptions = printer.options as PrinterZodOptions
     // The schemas of this file by name, so a union of them can tell what its members print.
     const siblings = new Map<string, ast.SchemaNode>()
 
@@ -43,22 +40,16 @@ export const zodOperation = defineTemplate<PluginZod>({
       if (!schema) return null
       siblings.set(name, schema)
 
-      const directionalRefNames = direction === 'encode' ? new Set(collectDirectionalRefNames({ node: schema, printerOptions, mini })) : null
-      const schemaPrinter = printer.with({ keysToOmit, direction })
-      const imports = ctx.resolver.imports({
+      const schemaPrinter = withMissingImports({
+        ctx,
         node: schema,
-        root: ctx.root,
-        output,
-        group: group ?? undefined,
-        checks: true,
-        name: (schemaName) => (directionalRefNames?.has(schemaName) ? ctx.resolver.schema.inputName(schemaName) : ctx.resolver.name(schemaName)),
+        printer: printer.with({ keysToOmit, direction }),
+        toNames: (schemaName) => [ctx.resolver.name(schemaName), ctx.resolver.schema.inputName(schemaName)],
+        filePath: meta.file.path,
       })
 
       return (
         <>
-          {imports.map((imp) => (
-            <File.Import key={[name, imp.path].join('-')} names={ast.file.getNames(imp)} root={meta.file.path} path={imp.path} />
-          ))}
           {/* Operation schemas reference (and import) the component schemas, which carry the
               `z.ZodType` annotation at their own definition when cyclic. Annotating the operation
               schema too would only erase its inferred type to `unknown`, breaking typed consumers

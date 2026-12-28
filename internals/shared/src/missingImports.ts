@@ -1,0 +1,130 @@
+import { ast } from '@internals/ast'
+import type { FileTarget, Group, Output, RefName, Resolver } from '@kubb/kit'
+
+/**
+ * Whether the config replaces the deprecated `resolver.imports`. Its result then decides the imports, so the printer adds none itself.
+ */
+export function hasCustomImports(resolver: Resolver): boolean {
+  return Object.hasOwn(resolver, 'imports')
+}
+
+type ImportContext = {
+  root: string
+  plugin: { name: string }
+  resolver: Resolver
+  options: { output: Output; group?: Group | null }
+  file: (node: ast.SchemaNode) => FileTarget
+  from: () => { resolver: { name: (name: string) => RefName } }
+  memo: (key: `${string}:missing-imports`, compute: () => boolean) => boolean
+  warn: (message: string, options: { code: 'KUBB_DEPRECATED'; help: string }) => void
+}
+
+export type WithMissingImportsOptions<TPrinter> = {
+  ctx: ImportContext
+  /**
+   * The schema that `printer` prints.
+   */
+  node: ast.SchemaNode
+  printer: TPrinter
+  /**
+   * The refs the printer names without being in `node`, such as the enum of a discriminant.
+   */
+  refs?: Array<ast.SchemaNode>
+  /**
+   * @default `String(printer.print(node))`
+   */
+  printText?: (node: ast.SchemaNode) => string
+  /**
+   * The names a reference to a schema can print, such as the schema and its input variant.
+   */
+  toNames: (schemaName: string) => Array<string>
+  /**
+   * The file that gets the imports.
+   */
+  filePath: string
+  /**
+   * @default 'value'
+   */
+  space?: 'type' | 'value'
+}
+
+type ImportingPrinter = {
+  print: (node: ast.SchemaNode) => unknown
+  drainImports: () => Array<ast.ImportNode>
+}
+
+function readCustomImports({
+  ctx,
+  node,
+  toNames,
+  checks,
+}: Pick<WithMissingImportsOptions<ImportingPrinter>, 'ctx' | 'node' | 'toNames'> & { checks: boolean }): Array<ast.ImportNode> {
+  const { resolver, root, options } = ctx
+  const variants = toNames('').map((_, index) => (schemaName: string) => toNames(schemaName)[index] ?? schemaName)
+
+  return variants.flatMap((name) => resolver.imports({ node, root, output: options.output, group: options.group ?? undefined, checks, name }))
+}
+
+/**
+ * The printer, with an import for each schema name it prints without one: in a `printer.nodes` handler, with a printer that has
+ * no `from`, or with a config that replaces `resolver.imports`. Kubb v6 adds only the imports of the printer, so this warns.
+ */
+export function withMissingImports<TPrinter extends ImportingPrinter>({
+  ctx,
+  node,
+  printer,
+  refs = [],
+  printText = (schema) => String(printer.print(schema) ?? ''),
+  toNames,
+  filePath,
+  space = 'value',
+}: WithMissingImportsOptions<TPrinter>): TPrinter {
+  const isCustom = hasCustomImports(ctx.resolver)
+  // A type names the schema of a `contentSchema` only in its JSDoc.
+  const checks = space === 'value'
+  const scanned = refs.length ? ast.factory.createSchema({ type: 'intersection', members: [node, ...refs] }) : node
+
+  function findImports(isDeclared: (name: string) => boolean): Array<ast.ImportNode> {
+    if (isCustom) return readCustomImports({ ctx, node: scanned, toNames, checks })
+    const missing = ast.graph.getImportedNames(scanned, { checks }).filter((schemaName) => !toNames(schemaName).some(isDeclared))
+    if (!missing.length) return []
+
+    const { resolver } = ctx.from()
+    return missing.flatMap((schemaName) => {
+      const path = resolver.name(schemaName).import?.path ?? ctx.file(ast.factory.createSchema({ type: 'unknown', name: schemaName })).path
+      return toNames(schemaName).map((name) => ast.factory.createImport({ names: [{ name, space }], path }))
+    })
+  }
+
+  return {
+    ...printer,
+    drainImports() {
+      const declared = printer.drainImports()
+      const declaredNames = new Set(declared.flatMap((entry) => ast.file.getNames(entry).map((item) => item.name)))
+      const candidates = findImports((name) => declaredNames.has(name))
+      if (!candidates.length) return declared
+
+      const printed = new Set(printText(node).match(/[\w$]+/g))
+      // Printing again also declared the same imports again.
+      printer.drainImports()
+      const missing = candidates.filter((entry) => ast.file.getNames(entry).some((item) => printed.has(item.name) && !declaredNames.has(item.name)))
+      if (!missing.length) return declared
+
+      ctx.memo(`${ctx.plugin.name}:missing-imports`, () => {
+        const reason = isCustom
+          ? 'A resolver replaces `imports`'
+          : `The printer prints a schema name it does not import${node.name ? `, in "${node.name}"` : ''}`
+        ctx.warn(`${reason}. This works until Kubb v6.`, {
+          code: 'KUBB_DEPRECATED',
+          help: 'In the `printer.nodes` handler that prints the name, pass its import to `this.import`. For a schema of this plugin, read it from `this.options.from.resolver.name(schemaName).import`.',
+        })
+        return true
+      })
+
+      const imports = missing.map((entry) =>
+        ast.factory.createImport({ names: space === 'type' ? ast.imports.asType(entry) : ast.file.getNames(entry), path: entry.path, root: filePath }),
+      )
+      return [...declared, ...imports]
+    },
+  }
+}

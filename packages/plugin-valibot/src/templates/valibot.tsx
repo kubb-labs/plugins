@@ -1,9 +1,9 @@
 import { ast } from '@internals/ast'
-import { buildOperationSchemaEntries, getCircularNames, requirePrinter, schemaComments } from '@internals/shared'
+import { buildOperationSchemaEntries, getCircularNames, requirePrinter, schemaComments, withMissingImports } from '@internals/shared'
 import { defineTemplate } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { Valibot } from '../components/Valibot.tsx'
-import { collectDirectionalRefNames, containsDirectionalNode } from '../printers/printerValibot.ts'
+import { containsDirectionalNode } from '../printers/printerValibot.ts'
 import type { PluginValibot } from '../types.ts'
 import type { Direction } from '@internals/shared/types'
 
@@ -17,7 +17,7 @@ const inferKinds = { encode: 'InferInput', decode: 'InferOutput' } as const
 export const valibotSchema = defineTemplate<PluginValibot>({
   kind: ast.node.kinds.schema,
   render(node, ctx) {
-    const { output, inferred, typeGuards, importPath, group } = ctx.options
+    const { inferred, typeGuards, importPath } = ctx.options
     const printer = requirePrinter(ctx)
 
     if (!node.name) {
@@ -28,28 +28,27 @@ export const valibotSchema = defineTemplate<PluginValibot>({
     const printerOptions = printer.options
     // Rendered twice: the schema decodes, and its `${name}InputSchema` variant encodes.
     const hasDirectionalNode = containsDirectionalNode({ node, printerOptions })
-    const valibot = ctx.from().resolver
-    const inputImports = hasDirectionalNode
-      ? collectDirectionalRefNames({ node, printerOptions }).flatMap((schemaName) => valibot.schema.inputName(schemaName).import ?? [])
-      : []
-    const imports = [...ctx.resolver.imports({ node, root: ctx.root, output, group: group ?? undefined, checks: true }), ...inputImports]
     const inputName = ctx.resolver.schema.inputName(node.name)
     const meta = {
       name: ctx.resolver.name(node.name),
       file: ctx.file(node),
     } as const
+    const toSchemaPrinter = (direction: Direction) =>
+      withMissingImports({
+        ctx,
+        node,
+        printer: printer.with({ direction }),
+        toNames: (schemaName) => [ctx.resolver.name(schemaName), ctx.resolver.schema.inputName(schemaName)],
+        filePath: meta.file.path,
+      })
 
     return (
       <File {...meta.file}>
         <File.Import names={[{ name: '*', alias: 'v', space: 'value' }]} path={importPath} />
-        {imports.map((imp) => (
-          <File.Import key={[node.name, imp.path].join('-')} names={ast.file.getNames(imp)} root={meta.file.path} path={imp.path} />
-        ))}
-
         <Valibot
           name={meta.name}
           node={node}
-          printer={printer.with({ direction: 'decode' })}
+          printer={toSchemaPrinter('decode')}
           inferTypeName={inferred ? ctx.resolver.schema.typeName(node.name) : null}
           typeGuards={typeGuards}
           isName={ctx.resolver.schema.isName(node.name)}
@@ -61,7 +60,7 @@ export const valibotSchema = defineTemplate<PluginValibot>({
           <Valibot
             name={inputName}
             node={node}
-            printer={printer.with({ direction: 'encode' })}
+            printer={toSchemaPrinter('encode')}
             inferTypeName={inferred ? ctx.resolver.schema.inputTypeName(node.name) : null}
             inferKind="InferInput"
             typeGuards={typeGuards}
@@ -80,7 +79,7 @@ export const valibotOperation = defineTemplate<PluginValibot>({
   kind: ast.node.kinds.operation,
   render(node, ctx) {
     if (!ast.http.isOperation(node)) return null
-    const { output, inferred, importPath, group } = ctx.options
+    const { inferred, importPath } = ctx.options
     const printer = requirePrinter(ctx)
 
     const meta = {
@@ -88,7 +87,6 @@ export const valibotOperation = defineTemplate<PluginValibot>({
     } as const
 
     const cyclicSchemas = getCircularNames(ctx)
-    const printerOptions = printer.options
 
     function renderSchemaEntry({
       schema,
@@ -121,27 +119,22 @@ export const valibotOperation = defineTemplate<PluginValibot>({
         if (inline.type === 'object' || inline.type === 'intersection') return renderSchemaEntry({ schema: inline, name, direction })
       }
 
-      const inputRefNames = direction === 'encode' ? new Set(collectDirectionalRefNames({ node: schema, printerOptions })) : null
-      const imports = ctx.resolver.imports({
+      const schemaPrinter = withMissingImports({
+        ctx,
         node: schema,
-        root: ctx.root,
-        output,
-        group: group ?? undefined,
-        checks: true,
-        name: (schemaName) => (inputRefNames?.has(schemaName) ? ctx.resolver.schema.inputName(schemaName) : ctx.resolver.name(schemaName)),
+        printer: printer.with({ keysToOmit, direction }),
+        toNames: (schemaName) => [ctx.resolver.name(schemaName), ctx.resolver.schema.inputName(schemaName)],
+        filePath: meta.file.path,
       })
 
       return (
         <>
-          {imports.map((imp) => (
-            <File.Import key={[name, imp.path].join('-')} names={ast.file.getNames(imp)} root={meta.file.path} path={imp.path} />
-          ))}
           {/* A circular component schema carries the `v.GenericSchema` annotation at its own definition.
               Annotating the operation schema too would erase its inferred type to `unknown`. */}
           <Valibot
             name={name}
             node={schema}
-            printer={printer.with({ keysToOmit, direction })}
+            printer={schemaPrinter}
             inferTypeName={inferred ? ctx.resolver.schema.type(name) : null}
             inferKind={inferKinds[direction]}
             comments={schemaComments(schema)}

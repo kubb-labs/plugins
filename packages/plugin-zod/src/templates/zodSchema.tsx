@@ -1,12 +1,13 @@
 import { ast } from '@internals/ast'
-import { getCircularNames, requirePrinter } from '@internals/shared'
+import { getCircularNames, requirePrinter, withMissingImports } from '@internals/shared'
 import { File } from '@kubb/renderer-jsx'
 import { defineTemplate } from '@kubb/kit'
 import { Zod } from '../components/Zod.tsx'
 import type { PluginZod } from '../types.ts'
 import { aliasKind, schemaMetaComments } from '../utils.ts'
-import { collectDirectionalRefNames, containsDirectionalNode } from '../printers/printerZod.ts'
+import { containsDirectionalNode } from '../printers/printerZod.ts'
 import type { PrinterZodOptions } from '../printers/printerZod.ts'
+import type { Direction } from '@internals/shared/types'
 
 /**
  * Writes one file per schema: the Zod schema, plus an `Input` variant when encoding differs from decoding.
@@ -14,7 +15,7 @@ import type { PrinterZodOptions } from '../printers/printerZod.ts'
 export const zodSchema = defineTemplate<PluginZod>({
   kind: ast.node.kinds.schema,
   render(node, ctx) {
-    const { output, compile, mini, inferred, typeGuards, importPath, group, meta: metaOptions } = ctx.options
+    const { compile, mini, inferred, typeGuards, importPath, meta: metaOptions } = ctx.options
     const printer = requirePrinter(ctx)
 
     if (!node.name) {
@@ -28,17 +29,6 @@ export const zodSchema = defineTemplate<PluginZod>({
     // Rendered twice: the canonical schema decodes, the `${name}InputSchema` variant encodes.
     const hasDirectionalNode = containsDirectionalNode({ node, printerOptions, mini })
 
-    const directionalRefNames = new Set(hasDirectionalNode ? collectDirectionalRefNames({ node, printerOptions, mini }) : [])
-    const importOptions = { node, root: ctx.root, output, group: group ?? undefined, checks: true }
-    const importEntries = ctx.resolver.imports(importOptions)
-    const inputNames = new Set([...directionalRefNames].map((schemaName) => ctx.resolver.schema.inputName(schemaName)))
-    const inputImportEntries = inputNames.size
-      ? ctx.resolver
-          .imports({ ...importOptions, name: (schemaName) => ctx.resolver.schema.inputName(schemaName) })
-          .filter((imp) => ast.file.getNames(imp).some((item) => inputNames.has(item.name)))
-      : []
-    const imports = [...importEntries, ...inputImportEntries]
-
     const meta = {
       name: ctx.resolver.name(node.name),
       file: ctx.file(node),
@@ -47,20 +37,23 @@ export const zodSchema = defineTemplate<PluginZod>({
     const isName = typeGuards ? ctx.resolver.schema.isName(node.name) : null
     const assertName = typeGuards ? ctx.resolver.schema.assertName(node.name) : null
 
-    const schemaPrinter = printer.with({ direction: 'decode' })
+    const toSchemaPrinter = (direction: Direction) =>
+      withMissingImports({
+        ctx,
+        node,
+        printer: printer.with({ direction }),
+        toNames: (schemaName) => [ctx.resolver.name(schemaName), ctx.resolver.schema.inputName(schemaName)],
+        filePath: meta.file.path,
+      })
     const comments = schemaMetaComments(node, metaOptions)
 
     return (
       <File {...meta.file}>
         <File.Import names={[isZodImport ? { name: '*', alias: 'z', space: 'value' } : { name: 'z', space: 'value' }]} path={importPath} />
-        {imports.map((imp) => (
-          <File.Import key={[node.name, imp.path].join('-')} names={ast.file.getNames(imp)} root={meta.file.path} path={imp.path} />
-        ))}
-
         <Zod
           name={meta.name}
           node={node}
-          printer={schemaPrinter}
+          printer={toSchemaPrinter('decode')}
           inferTypeName={inferred ? ctx.resolver.schema.typeName(node.name) : null}
           inferKind={aliasKind(inferred, 'decode')}
           typeGuards={typeGuards}
@@ -75,7 +68,7 @@ export const zodSchema = defineTemplate<PluginZod>({
           <Zod
             name={ctx.resolver.schema.inputName(node.name)}
             node={node}
-            printer={printer.with({ direction: 'encode' })}
+            printer={toSchemaPrinter('encode')}
             inferTypeName={inferred ? ctx.resolver.schema.inputTypeName(node.name) : null}
             inferKind={aliasKind(inferred, 'encode')}
             typeGuards={typeGuards}

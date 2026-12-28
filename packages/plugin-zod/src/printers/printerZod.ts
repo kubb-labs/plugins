@@ -1,9 +1,8 @@
 import { ast } from '@internals/ast'
 import { lazyGetter, objectKey } from '@internals/utils'
-import { definePrinter } from '@kubb/kit'
+import { definePrinter, type From } from '@kubb/kit'
 import type { PluginZod, ResolverZod } from '../types.ts'
 import {
-  collectDirectionalRefNames as collectDirectionalRefs,
   containsDirectionalNode as containsDirectional,
   defaultLiteral,
   hasInputChecks,
@@ -90,6 +89,10 @@ export type PrinterZodOptions = {
    * Transforms raw schema names into valid JavaScript identifiers.
    */
   resolver?: ResolverZod
+  /**
+   * Names a schema with its import, for the `ref` handler. Pass `ctx.from()` in the plugin's `printer` factory. Without it, the printer adds no imports.
+   */
+  from?: From<ResolverZod>
   /**
    * Caches the directional-node lookups of `containsDirectionalNode`. The plugin's `printer` factory creates
    * one per printer, so the cache lives as long as that printer. Without it, nothing is cached.
@@ -262,21 +265,6 @@ export function containsDirectionalNode({
   if (mini && !printerOptions.nodes) return false
 
   return containsDirectional({ node, varies: varies({ printerOptions, mini }), cache: printerOptions.directionalCache })
-}
-
-/**
- * Names of the `$ref` schemas the generator should route to their input (encode) variant.
- */
-export function collectDirectionalRefNames({
-  node,
-  printerOptions,
-  mini,
-}: {
-  node: ast.SchemaNode
-  printerOptions: PrinterZodOptions
-  mini?: boolean
-}): Array<string> {
-  return collectDirectionalRefs({ node, contains: (ref) => containsDirectionalNode({ node: ref, printerOptions, mini }) })
 }
 
 /**

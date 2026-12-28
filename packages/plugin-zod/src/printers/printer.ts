@@ -1,4 +1,4 @@
-import { getCircularNames } from '@internals/shared'
+import { getCircularNames, hasCustomImports } from '@internals/shared'
 import type { PrinterFactory } from '@kubb/kit'
 import type { PluginZod } from '../types.ts'
 import { printerZod } from './printerZod.ts'
@@ -19,6 +19,7 @@ export const createPrinterZod: PrinterFactory<PluginZod> = (ctx) => {
     oneOfType,
     meta,
     resolver: ctx.resolver,
+    from: hasCustomImports(ctx.resolver) ? undefined : ctx.from(),
     // A `printer.nodes` override can print differently per call, so its lookups are not cached.
     directionalCache: printer?.nodes ? undefined : new WeakMap(),
     cyclicSchemas: getCircularNames(ctx),

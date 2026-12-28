@@ -1,6 +1,5 @@
 import { ast } from '@internals/ast'
 import {
-  collectDirectionalRefNames as collectDirectionalRefs,
   containsDirectionalNode as containsDirectional,
   getChecks,
   getObjectKind,
@@ -17,7 +16,7 @@ import {
   withFormatRange,
 } from '@internals/shared'
 import { buildList, buildObject } from '@internals/utils'
-import { definePrinter, text } from '@kubb/kit'
+import { definePrinter, type From, text } from '@kubb/kit'
 import {
   applyModifiers,
   buildEnum,
@@ -80,6 +79,10 @@ export type PrinterValibotOptions = {
    * Turns a schema name from the spec into the name of its generated const.
    */
   resolver?: ResolverValibot
+  /**
+   * Names a schema with its import, for the `ref` handler. Pass `ctx.from()` in the plugin's `printer` factory. Without it, the printer adds no imports.
+   */
+  from?: From<ResolverValibot>
   /**
    * Caches the directional-node lookups of `containsDirectionalNode`. The plugin's `printer` factory creates
    * one per printer, so the cache lives as long as that printer. Without it, nothing is cached.
@@ -145,13 +148,6 @@ const varies = (printerOptions: PrinterValibotOptions) => (node: ast.SchemaNode)
  */
 export function containsDirectionalNode({ node, printerOptions }: { node: ast.SchemaNode | undefined; printerOptions: PrinterValibotOptions }): boolean {
   return containsDirectional({ node, varies: varies(printerOptions), cache: printerOptions.directionalCache })
-}
-
-/**
- * Names of the `$ref` schemas a request schema reads from their `${name}InputSchema` variant.
- */
-export function collectDirectionalRefNames({ node, printerOptions }: { node: ast.SchemaNode; printerOptions: PrinterValibotOptions }): Array<string> {
-  return collectDirectionalRefs({ node, contains: (ref) => containsDirectionalNode({ node: ref, printerOptions }) })
 }
 
 /**
@@ -294,12 +290,15 @@ export const printerValibot = definePrinter<PrinterValibotFactory>((options) => 
     ref(node) {
       const refName = ast.ref.getName(node)
       if (!refName) return null
-      // A request schema reads a component with a direction-dependent field from its `${name}InputSchema` variant.
-      const useInputVariant = node.ref != null && this.options.direction === 'encode' && containsDirectionalNode({ node, printerOptions: this.options })
-      const resolver = this.options.resolver
-      const resolvedName = node.ref ? ((useInputVariant ? resolver?.schema.inputName(refName) : resolver?.name(refName)) ?? refName) : (node.name ?? refName)
+      if (!node.ref) return node.name ?? refName
 
-      return node.ref && cyclicSchemas?.has(refName) ? `v.lazy(() => ${resolvedName})` : resolvedName
+      // A request schema reads a component with a direction-dependent field from its `${name}InputSchema` variant.
+      const isInput = this.options.direction === 'encode' && containsDirectionalNode({ node, printerOptions: this.options })
+      const resolver = this.options.from?.resolver ?? this.options.resolver
+      const target = (isInput ? resolver?.schema.inputName(refName) : resolver?.name(refName)) ?? refName
+      if (typeof target !== 'string' && target.import) this.import(target.import)
+
+      return cyclicSchemas?.has(refName) ? `v.lazy(() => ${target})` : `${target}`
     },
     object(node) {
       const hasProperties = node.properties.length > 0
