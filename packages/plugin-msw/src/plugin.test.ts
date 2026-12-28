@@ -1,5 +1,5 @@
 import { createKubb } from '@kubb/core'
-import { defineExtension, kubbContext } from '@kubb/kit'
+import { defineExtension } from '@kubb/kit'
 import { createMockedSetupContext, registeredTemplates } from '#mocks'
 import { describe, expect, test } from 'vitest'
 import { pluginMsw } from './plugin.ts'
@@ -16,7 +16,7 @@ describe('pluginMsw setup', () => {
     const plugin = pluginMsw({ handlers })
     const ctx = createMockedSetupContext<PluginMsw>()
 
-    await kubbContext.run(ctx, () => plugin.setup?.(plugin.options ?? {}, ctx))
+    await plugin.setup?.(plugin.options ?? {}, ctx)
 
     expect(registeredTemplates(ctx)).toHaveLength(templates)
   })
