@@ -158,7 +158,6 @@ After scaffolding, add a runnable example under `examples/`, add tests in `src/`
 
    ```bash
    pnpm format && pnpm lint:fix
-   pnpm lint        # also finds calls of deprecated Kubb APIs
    pnpm typecheck
    pnpm test
    pnpm generate    # update generated examples after a plugin change

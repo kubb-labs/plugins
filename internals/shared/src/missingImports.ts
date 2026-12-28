@@ -63,7 +63,6 @@ function readCustomImports({
   const { resolver, root, options } = ctx
   const variants = toNames('').map((_, index) => (schemaName: string) => toNames(schemaName)[index] ?? schemaName)
 
-  // oxlint-disable-next-line typescript/no-deprecated -- Reads the `imports` that a config replaces, which works until v6.
   return variants.flatMap((name) => resolver.imports({ node, root, output: options.output, group: options.group ?? undefined, checks, name }))
 }
 
