@@ -6,7 +6,6 @@ import { adapterOas } from '@kubb/adapter-oas'
 import { Hookable, createKubb } from '@kubb/core'
 import { parserTs } from '@kubb/parser-ts'
 import { pluginFaker } from '@kubb/plugin-faker'
-import { pluginMsw } from '@kubb/plugin-msw'
 import { pluginTs } from '@kubb/plugin-ts'
 import { type Config, Diagnostics, fsStorage, type KubbHooks } from 'kubb/kit'
 import { afterEach, describe, expect, test } from 'vitest'
@@ -101,10 +100,12 @@ describe('pluginTs({ override }) that changes the type name of an enum', () => {
     expect(await typeCheck(output)).toEqual([])
   })
 
-  test('types the pluginMsw handler with the status type when the enum takes the name of the response type', async () => {
+  test('gives the response type another name when the enum takes its name', async () => {
     const override: Override = [{ type: 'schemaName', pattern: '^PetStatus$', options: { enum: { typeSuffix: 'Response' } } }]
-    const { read } = await generate([pluginTs({ operations: 'export', override }), pluginMsw()])
+    const { output, read } = await generate([pluginTs({ operations: 'export', override }), pluginFaker()])
 
-    expect(await read('handlers/petStatusHandler.ts')).toContain("import type { PetStatusStatus200 } from '../types/PetStatusOperation'")
+    expect(await read('types/PetStatusOperation.ts')).toContain('export type PetStatusResponse2 = PetStatusStatus200')
+    expect(await read('mocks/createPetStatusOperation.ts')).toContain('PetStatusResponse2')
+    expect(await typeCheck(output)).toEqual([])
   })
 })

@@ -65,6 +65,8 @@ export const typeSchema = defineTemplate<PluginTs>({
       name: enumOptions.type === 'asConst' && isEnumSchema ? resolver.enum.keyName(node, enumOptions.typeSuffix) : resolver.name(node.name),
       file: ctx.file(node),
     } as const
+    // Kit reserves the plain schema names. A suffixed enum name such as `PetStatusResponse` can also be the name of an operation type.
+    resolver.reserveNames([meta.name])
 
     const schemaPrinter = printer.with({ name: meta.name, description: node.description })
 
