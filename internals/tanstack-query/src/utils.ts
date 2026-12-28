@@ -402,11 +402,11 @@ export function getDefaultPageParamsWarning(node: ast.OperationNode, infinite: I
   const jsonContent = content?.find((item) => ast.mediaType.isJson(item)) ?? content?.[0]
   const schema = jsonContent?.schema
 
-  let resolved: ast.SchemaNode | null | undefined = schema
-  while (resolved?.type === 'ref' || (resolved?.type === 'intersection' && resolved.members?.length === 1)) {
-    resolved = resolved.type === 'ref' ? resolved.schema : resolved.members?.[0]
+  let resolved = schema && ast.ref.getSchema(schema)
+  while (resolved?.type === 'intersection' && resolved.members?.length === 1) {
+    resolved = ast.ref.getSchema(resolved.members[0]!)
   }
-  if (!resolved || resolved.type === 'array') return null
+  if (!resolved || resolved.type === 'ref' || resolved.type === 'array') return null
 
   return `${node.operationId}: the default infinite page params expect an array response and never end for this one. Set \`infinite.getNextPageParam\` (or \`nextParam\`) to read the next page from the response.`
 }
