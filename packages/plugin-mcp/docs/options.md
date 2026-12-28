@@ -49,7 +49,7 @@ Calls [`@kubb/plugin-client`](https://kubb.dev/extensions/kubb-labs/plugin-clien
 
 ## Resolver members
 
-`resolver` takes one patch, merged over `resolverMcp`. Besides the shared `name`, `file`, and `imports` members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverMcp` has these:
+`resolver` takes one patch, merged over `resolverMcp`. Besides the shared `name` and `file` members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverMcp` has these:
 
 ```typescript [Partial override]
 type ResolverMcpPatch = {

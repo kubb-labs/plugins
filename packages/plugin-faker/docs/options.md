@@ -140,7 +140,7 @@ Replaces the handler for a schema type, such as `'integer'`. Each handler return
 
 ## Resolver members
 
-`resolver` takes one patch, merged over `resolverFaker`. A patch can add a `Mock` suffix so factories do not clash with imported types. Next to the shared `name`, `file`, and `imports` [members](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverFaker` has these members. Each returns the name as a string. `node` is the `OperationNode`, `param` the `ParameterNode`, and `statusCode` the `StatusCode`.
+`resolver` takes one patch, merged over `resolverFaker`. A patch can add a `Mock` suffix so factories do not clash with imported types. Next to the shared `name` and `file` [members](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverFaker` has these members. Each returns the name as a string. `node` is the `OperationNode`, `param` the `ParameterNode`, and `statusCode` the `StatusCode`.
 
 | Member               | Arguments            | Example name                   |
 | -------------------- | -------------------- | ------------------------------ |
