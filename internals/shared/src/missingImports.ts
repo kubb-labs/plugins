@@ -49,6 +49,7 @@ export type WithMissingImportsOptions<TPrinter> = {
 }
 
 type ImportingPrinter = {
+  options: { from?: unknown; nodes?: unknown }
   print: (node: ast.SchemaNode) => unknown
   drainImports: () => Array<ast.ImportNode>
 }
@@ -80,6 +81,9 @@ export function withMissingImports<TPrinter extends ImportingPrinter>({
   space = 'value',
 }: WithMissingImportsOptions<TPrinter>): TPrinter {
   const isCustom = hasCustomImports(ctx.resolver)
+  // The built-in handlers import what they print. A name they leave out is a word in a comment, a property name, or a schema that
+  // the spec does not have, and no config change adds an import for it.
+  const canWarn = isCustom || !printer.options.from || !!printer.options.nodes
   // A type names the schema of a `contentSchema` only in its JSDoc.
   const checks = space === 'value'
   const scanned = refs.length ? ast.factory.createSchema({ type: 'intersection', members: [node, ...refs] }) : node
@@ -110,16 +114,18 @@ export function withMissingImports<TPrinter extends ImportingPrinter>({
       const missing = candidates.filter((entry) => ast.file.getNames(entry).some((item) => printed.has(item.name) && !declaredNames.has(item.name)))
       if (!missing.length) return declared
 
-      ctx.memo(`${ctx.plugin.name}:missing-imports`, () => {
-        const reason = isCustom
-          ? 'A resolver replaces `imports`'
-          : `The printer prints a schema name it does not import${node.name ? `, in "${node.name}"` : ''}`
-        ctx.warn(`${reason}. This works until Kubb v6.`, {
-          code: 'KUBB_DEPRECATED',
-          help: 'In the `printer.nodes` handler that prints the name, pass its import to `this.import`. For a schema of this plugin, read it from `this.options.from.resolver.name(schemaName).import`.',
+      if (canWarn) {
+        ctx.memo(`${ctx.plugin.name}:missing-imports`, () => {
+          const reason = isCustom
+            ? 'A resolver replaces `imports`'
+            : `The printer prints a schema name it does not import${node.name ? `, in "${node.name}"` : ''}`
+          ctx.warn(`${reason}. This works until Kubb v6.`, {
+            code: 'KUBB_DEPRECATED',
+            help: 'In the `printer.nodes` handler that prints the name, pass its import to `this.import`. For a schema of this plugin, read it from `this.options.from.resolver.name(schemaName).import`.',
+          })
+          return true
         })
-        return true
-      })
+      }
 
       const imports = missing.map((entry) =>
         ast.factory.createImport({ names: space === 'type' ? ast.imports.asType(entry) : ast.file.getNames(entry), path: entry.path, root: filePath }),
