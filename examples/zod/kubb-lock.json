@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "inputs": {
     "zod": {
-      "hash": "d51c94c25d8e1721631534238faaa2a114280b5275966428fd74de30bbc31c9b",
+      "hash": "4d14c8fdd9f7a439b9572f44985f5335de82ca4cc9a3b1ab7d4bef6c3ffa3e85",
       "sources": ["petStore.yaml"]
     },
     "zod-mini": {
