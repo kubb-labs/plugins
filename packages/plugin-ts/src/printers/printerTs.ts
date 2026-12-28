@@ -490,7 +490,7 @@ export const createPrinterTs: PrinterFactory<PluginTs> = (ctx) => {
     enum: enumOptions,
     syntaxType,
     resolver: ctx.resolver,
-    enumSchemaNames: getEnumNames(ctx.options.macros),
+    enumSchemaNames: getEnumNames({ ctx, macros: ctx.options.macros }),
     nodes: printer?.nodes,
   })
 }

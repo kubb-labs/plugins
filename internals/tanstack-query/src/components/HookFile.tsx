@@ -1,7 +1,7 @@
 import { ast } from '@internals/ast'
 import { getResponseHeadersTypeNames, resolveOperationTypes } from '@internals/client'
 import { resolveOperationTypeNames } from '@internals/shared'
-import { code, Diagnostics, type FileTarget, type TemplateContext, useKubb } from '@kubb/kit'
+import { code, Diagnostics, type FileTarget, type TemplateContext } from '@kubb/kit'
 import type { ResolverTs } from '@kubb/plugin-ts'
 import { File } from '@kubb/renderer-jsx'
 import { type HookFileVariant, hookFileName } from '../resolver.ts'
@@ -9,6 +9,8 @@ import type { KubbReactNode } from '@kubb/renderer-jsx'
 import type { ClientOperation, ReturnTypeOption } from '@internals/client'
 
 export type ResolveHookFileOptions = {
+  ctx: Pick<TemplateContext, 'file' | 'from' | 'getPlugin' | 'getResolver' | 'memo' | 'plugin' | 'resolver'>
+  node: ast.OperationNode
   /** The hook's variant, which names its file through `hookFileName`. */
   variant?: HookFileVariant
   contractOp: ClientOperation
@@ -39,9 +41,15 @@ export type ResolvedHookFile = {
 /**
  * Resolves what every TanStack hook file shares: its file with banner and footer, and the type imports from the `types` provider.
  */
-export function resolveHookFile(node: ast.OperationNode, options: ResolveHookFileOptions): ResolvedHookFile {
-  const ctx = useKubb<TemplateContext>()
-  const { variant = '', contractOp, keyTypeName, extraTypeNames = [], returnType = 'data' } = options
+export function resolveHookFile({
+  ctx,
+  node,
+  variant = '',
+  contractOp,
+  keyTypeName,
+  extraTypeNames = [],
+  returnType = 'data',
+}: ResolveHookFileOptions): ResolvedHookFile {
   if (returnType !== 'data' && contractOp.returnType === 'data') {
     throw new Diagnostics.Error({
       code: Diagnostics.code.invalidPluginOptions,
@@ -52,7 +60,7 @@ export function resolveHookFile(node: ast.OperationNode, options: ResolveHookFil
       plugin: ctx.resolver.pluginName,
     })
   }
-  const types = resolveOperationTypes()
+  const types = resolveOperationTypes(ctx)
   const tsResolver = types.resolver
   const headerTypeNames = returnType === 'data' || !contractOp.typedHeaders ? [] : getResponseHeadersTypeNames({ node, types: tsResolver })
 

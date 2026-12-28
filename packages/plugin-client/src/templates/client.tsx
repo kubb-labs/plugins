@@ -44,7 +44,7 @@ export function createClientTemplates<TFactory extends ContractClientFactory>({ 
         const { returnType, throwOnErrorDefault, importPath } = ctx.options
         const custom = templates === undefined
 
-        const resolvedTypes = resolveOperationTypes()
+        const resolvedTypes = resolveOperationTypes(ctx)
         // A custom client module keeps the two-argument `RequestResult` it documents, so its results get no typed headers.
         const types = custom ? { ...resolvedTypes, response: { ...resolvedTypes.response, headers: undefined } } : resolvedTypes
 

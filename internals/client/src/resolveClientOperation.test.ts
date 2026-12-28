@@ -42,7 +42,7 @@ function createContext(pluginOptions: Record<string, unknown> | undefined, resol
   return { getResolver, ctx }
 }
 
-const run = (ctx: object, node: ast.OperationNode, pluginName = 'plugin-axios') => withContext(ctx as never, () => resolveClientOperation({ node, pluginName }))
+const run = (ctx: object, node: ast.OperationNode, pluginName = 'plugin-axios') => resolveClientOperation({ ctx: ctx as never, node, pluginName })
 
 describe('resolveClientOperation', () => {
   const getPetById = ast.factory.createOperation({ operationId: 'getPetById', method: 'GET', path: '/pets/{id}' })

@@ -16,7 +16,7 @@ export const createPrinterValibot: PrinterFactory<PluginValibot> = (ctx) => {
     resolver: ctx.resolver,
     // A `printer.nodes` override can print differently per call, so its lookups are not cached.
     directionalCache: printer?.nodes ? undefined : new WeakMap(),
-    cyclicSchemas: getCircularNames(),
+    cyclicSchemas: getCircularNames(ctx),
     nodes: printer?.nodes,
   })
 }

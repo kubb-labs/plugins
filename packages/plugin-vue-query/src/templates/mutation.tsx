@@ -25,13 +25,13 @@ export const mutationOperation = defineTemplate<PluginVueQuery>({
     const importPath = mutation ? mutation.importPath : '@tanstack/vue-query'
 
     // The registered contract client plugin owns the `<op>` the composable imports and calls.
-    const contractOp = resolveClientOperation({ node, pluginName: client.pluginName })
+    const contractOp = resolveClientOperation({ ctx, node, pluginName: client.pluginName })
     if (!contractOp) return null
 
     const mutationHookName = ctx.resolver.mutation.name(node)
     const mutationKeyName = ctx.resolver.mutation.keyName(node)
 
-    const hook = resolveHookFile(node, { variant: 'mutation', contractOp, returnType: ctx.options.returnType })
+    const hook = resolveHookFile({ ctx, node, variant: 'mutation', contractOp, returnType: ctx.options.returnType })
 
     // The contract body unwraps each request group with `toValue()`, so it needs the runtime import.
     const groups = ast.http.getRequestGroups(node)

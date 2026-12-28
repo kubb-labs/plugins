@@ -21,11 +21,11 @@ export const mcpOperation = defineTemplate<PluginMcp>({
     if (stream?.shape || stream?.hasVariant) return null
     const { client } = ctx.options
 
-    const types = resolveOperationTypes()
+    const types = resolveOperationTypes(ctx)
     const tsResolver = types.resolver
 
     // The registered contract client plugin owns the `<op>` the handler imports and calls.
-    const contractOp = resolveClientOperation({ node, pluginName: client.pluginName })
+    const contractOp = resolveClientOperation({ ctx, node, pluginName: client.pluginName })
     if (!contractOp) {
       return null
     }

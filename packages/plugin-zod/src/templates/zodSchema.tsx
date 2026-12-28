@@ -23,7 +23,7 @@ export const zodSchema = defineTemplate<PluginZod>({
 
     const isZodImport = importPath === 'zod' || importPath === 'zod/mini'
     const printerOptions = printer.options as PrinterZodOptions
-    const cyclicSchemas = getCircularNames()
+    const cyclicSchemas = getCircularNames(ctx)
 
     // Rendered twice: the canonical schema decodes, the `${name}InputSchema` variant encodes.
     const hasDirectionalNode = containsDirectionalNode({ node, printerOptions, mini })

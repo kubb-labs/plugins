@@ -13,7 +13,7 @@ import { buildParams, buildResponseComments, collectDiscriminantEnumRefs, enumTy
 function createReferences(ctx: TemplateContext<PluginTs>) {
   const { enum: enumOptions, group, macros, output, override } = ctx.options
   const { resolver, root } = ctx
-  const enumSchemaNames = getEnumNames(macros)
+  const enumSchemaNames = getEnumNames({ ctx, macros })
   const types = override?.length ? ctx.from() : null
   const getEnumOptions: GetEnumOptions | undefined = types ? (schemaName) => types.options(schemaName)?.enum ?? enumOptions : undefined
 

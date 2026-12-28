@@ -1,6 +1,6 @@
 import type { ast } from '@internals/ast'
 import path from 'node:path'
-import { operationKey, useKubb } from '@kubb/kit'
+import { operationKey } from '@kubb/kit'
 import type { Filter, Override, TemplateContext } from '@kubb/kit'
 import { pluginClientName } from './resolveClient.ts'
 
@@ -78,7 +78,11 @@ function resolveImportPath(options: { importPath: string; operationFile: string 
   return isRelativeImport(importPath) ? path.resolve(path.dirname(operationFile), importPath) : importPath
 }
 
-export type ResolveClientOperationOptions = { node: ast.OperationNode; pluginName: string }
+export type ResolveClientOperationOptions = {
+  ctx: Pick<TemplateContext, 'file' | 'getResolver' | 'memo' | 'requirePlugin' | 'root'>
+  node: ast.OperationNode
+  pluginName: string
+}
 
 /**
  * Resolves the contract client `<op>` a consumer (query hook, MCP handler) imports, from the registered contract client plugin
@@ -87,14 +91,12 @@ export type ResolveClientOperationOptions = { node: ast.OperationNode; pluginNam
  * output root, the same path consumers read `RequestConfig` / `ResponseErrorConfig` from. With plugin-client they come from
  * the user's `importPath` module instead.
  *
- * Call it from a generator. The result is cached in `ctx.memo` per client plugin and operation, so the query, mutation and
+ * The result is cached in `ctx.memo` per client plugin and operation, so the query, mutation and
  * MCP generators share it. `returnType` and `importPath` come from the client plugin's options after its `override` entries,
  * and `ctx.file()` finds its file, so a dependent's call and import match the `<op>` actually emitted.
  * Throws `KUBB_PLUGIN_NOT_FOUND` when `pluginName` is not in the config.
  */
-export function resolveClientOperation({ node, pluginName }: ResolveClientOperationOptions): ClientOperation | null {
-  const ctx = useKubb<TemplateContext>()
-
+export function resolveClientOperation({ ctx, node, pluginName }: ResolveClientOperationOptions): ClientOperation | null {
   return ctx.memo(`${pluginName}:clientOperation:${node.operationId}`, () => {
     const resolver = ctx.getResolver(pluginName)
     const pluginOptions = (ctx.requirePlugin(pluginName).options ?? {}) as ClientPluginOptions

@@ -1,5 +1,5 @@
 import type { ast } from '@internals/ast'
-import { Diagnostics, operationKey, type TemplateContext, text, useKubb } from '@kubb/kit'
+import { Diagnostics, operationKey, type TemplateContext, text } from '@kubb/kit'
 import { pluginTsName, type ResolverTs } from '@kubb/plugin-ts'
 import type { PluginValibot } from '@kubb/plugin-valibot'
 import type { PluginZod } from '@kubb/plugin-zod'
@@ -111,16 +111,15 @@ export type OperationTypeSource = OperationTypeNames & {
  *
  * `pluginZod({ inferred: 'codec' })` wins, so a codec param takes its domain value. Otherwise `plugin-ts`
  * wins when it is in the pipeline, and without it any `pluginZod({ inferred })` or `pluginValibot({ inferred: true })`. Throws
- * `KUBB_MISSING_DEPENDENCY` for the current plugin when neither is available. Reads the current generator context.
+ * `KUBB_MISSING_DEPENDENCY` for the current plugin when neither is available.
  *
  * @example
  * ```ts
- * const types = resolveOperationTypes()
+ * const types = resolveOperationTypes(ctx)
  * types.response.options(node) // 'GetPetByIdOptions', or 'GetPetByIdOptionsSchemaType' from zod or valibot
  * ```
  */
-export function resolveOperationTypes(): OperationTypeSource {
-  const ctx = useKubb<TemplateContext>()
+export function resolveOperationTypes(ctx: Pick<TemplateContext, 'getPlugin' | 'getResolver' | 'memo' | 'plugin'>): OperationTypeSource {
   const pluginName = ctx.plugin.name
   return ctx.memo(`operationTypes:${pluginName}`, () => {
     const hasInferredTypes = !!ctx.getPlugin(pluginZodName)?.options?.inferred || !!ctx.getPlugin(pluginValibotName)?.options?.inferred

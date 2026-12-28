@@ -50,7 +50,7 @@ export const serverOperations = defineTemplate<PluginMcp>({
       .filter(ast.http.isOperation)
       .filter((node) => {
         const stream = getStream(node)
-        return !stream?.shape && !stream?.hasVariant && resolveClientOperation({ node, pluginName: client.pluginName }) !== null
+        return !stream?.shape && !stream?.hasVariant && resolveClientOperation({ ctx, node, pluginName: client.pluginName }) !== null
       })
       .map((node) => {
         const { path: pathParams, query: queryParams, header: headerParams, cookie: cookieParams } = ast.http.groupParameters(node)
