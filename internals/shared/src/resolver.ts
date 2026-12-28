@@ -53,7 +53,8 @@ export function getCircularNames(): ReadonlySet<string> {
  * per build and list of macros. Reads the current context, so call it in a generator or a printer factory.
  */
 export function getEnumNames(macros?: ReadonlyArray<ast.Macro>): ReadonlySet<string> {
-  const namesByMacros = memo('shared:enumNames', () => new Map<ReadonlyArray<ast.Macro> | undefined, ReadonlySet<string>>())
+  // Released plugins keep a `Set` under `shared:enumNames`, and a config can mix plugin versions.
+  const namesByMacros = memo('shared:enumNamesByMacros', () => new Map<ReadonlyArray<ast.Macro> | undefined, ReadonlySet<string>>())
 
   return memo(namesByMacros, macros, () => {
     const schemas = useKubb<PrinterContext>().schemas.map((schema) => ast.macro.apply(schema, macros ?? []))
