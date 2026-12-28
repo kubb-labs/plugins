@@ -204,7 +204,7 @@ export const printerValibot = definePrinter<PrinterValibotFactory>((options) => 
     this: ValibotPrinterContext,
     { node, transformed, keysToOmit }: { node: ast.SchemaNode; transformed: string; keysToOmit: Array<string> },
   ): string {
-    const target = ast.schema.narrow(node, 'ref')?.schema ?? node
+    const target = ast.ref.getTarget(node) ?? node
     const keys = `[${keysToOmit.map((key) => text.quote(key)).join(', ')}]`
 
     // A circular const is typed `v.GenericSchema`, which `v.omit` does not take. The generator prints that object inline.

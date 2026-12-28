@@ -169,7 +169,7 @@ export function hasMetadata(node: ast.SchemaNode): boolean {
 export function unwrapChain(node: ast.SchemaNode, direction: PrinterValibotOptions['direction']): string {
   const ref = ast.schema.narrow(node, 'ref')
   if (!ref) return ''
-  const target = ref.schema ?? ref
+  const target = ast.ref.getTarget(ref) ?? ref
   // `print` reads the modifiers of a const from its merged schema, so an alias of a nullable schema is nullable twice.
   const meta = ast.ref.mergeSchema(target)
   const hasDefault = meta.default !== undefined && !expectsDate(target, direction) && defaultLiteral(target, meta.default) !== null
