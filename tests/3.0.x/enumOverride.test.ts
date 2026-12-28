@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process'
+import { spawnSync } from 'node:child_process'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -83,17 +83,15 @@ async function generate({ input = document(), plugins }: { input?: object; plugi
   return { output, read: (file: string) => fs.readFile(path.join(output, file), 'utf8') }
 }
 
-function typeCheck(output: string): Array<string> {
+async function typeCheck(output: string): Promise<Array<string>> {
+  const tsc = path.join(__dirname, 'node_modules/typescript/bin/tsc')
   const flags = '--ignoreConfig --noEmit --strict --skipLibCheck --allowImportingTsExtensions --module preserve --moduleResolution bundler --target es2022'
-  try {
-    execFileSync(path.join(__dirname, 'node_modules/.bin/tsc'), [...flags.split(' '), '--lib', 'es2022,dom', path.join(output, '*/*.ts')], {
-      encoding: 'utf8',
-      shell: true,
-    })
-    return []
-  } catch (error) {
-    return (error as { stdout: string }).stdout.split('\n').filter((line) => line.includes('error TS'))
-  }
+  const files = (await fs.readdir(output, { recursive: true })).filter((file) => file.endsWith('.ts')).map((file) => path.join(output, file))
+  const { status, stdout, stderr } = spawnSync(process.execPath, [tsc, ...flags.split(' '), '--lib', 'es2022,dom', ...files], { encoding: 'utf8' })
+  const errors = stdout.split('\n').filter((line) => line.includes('error TS'))
+  if (status !== 0 && !errors.length) throw new Error(`tsc stopped without a type error: ${stderr || stdout}`)
+
+  return errors
 }
 
 afterEach(async () => {
@@ -131,7 +129,7 @@ describe('pluginTs({ override }) that changes the type name of an enum', () => {
     const { output, read } = await generate({ plugins: [pluginTs({ operations: 'export', override })] })
 
     for (const [file, name] of Object.entries(imported)) expect(await read(`types/${file}.ts`)).toContain(`import type { ${name} } from './PetStatus'`)
-    expect(typeCheck(output)).toEqual([])
+    expect(await typeCheck(output)).toEqual([])
   })
 
   test('imports the name of an enum that inherits an override through another schema', async () => {
@@ -139,7 +137,7 @@ describe('pluginTs({ override }) that changes the type name of an enum', () => {
     const { output, read } = await generate({ input, plugins: [pluginTs({ override: [onSchema('^Shelter$', { enum: { typeSuffix: 'Value' } })] })] })
 
     expect(await read('types/Order.ts')).toContain("import type { PetStatusValue } from './PetStatus'")
-    expect(typeCheck(output)).toEqual([])
+    expect(await typeCheck(output)).toEqual([])
   })
 
   test.each([
@@ -159,7 +157,7 @@ describe('pluginTs({ override }) that changes the type name of an enum', () => {
     })
 
     expect(await read('types/Pet.ts')).toContain(`import type { ${imported} } from './ApiPetStatus'`)
-    expect(typeCheck(output)).toEqual([])
+    expect(await typeCheck(output)).toEqual([])
   })
 
   test('imports the name of an overridden enum that only a schemaName include keeps', async () => {
@@ -168,7 +166,7 @@ describe('pluginTs({ override }) that changes the type name of an enum', () => {
     })
 
     expect(await read('types/Order.ts')).toContain("import type { PetStatusValue } from './PetStatus'")
-    expect(typeCheck(output)).toEqual([])
+    expect(await typeCheck(output)).toEqual([])
   })
 
   test.each<{ name: string; pattern: string; include?: PluginTsOptions['include']; exclude?: PluginTsOptions['exclude'] }>([
@@ -185,31 +183,37 @@ describe('pluginTs({ override }) that changes the type name of an enum', () => {
     const { output, read } = await generate({ input, plugins: [pluginTs({ include, exclude, override })] })
 
     expect(await read('types/Order.ts')).toContain("import type { PetStatusKey } from './PetStatus'")
-    expect(typeCheck(output)).toEqual([])
+    expect(await typeCheck(output)).toEqual([])
   })
 
-  test.each<{ name: string; plugin: EnumOptions; override: EnumOptions; discriminant: string }>([
-    { name: 'the enum members once overridden to enum', plugin: { type: 'asConst' }, override: { type: 'enum' }, discriminant: 'animalType: AnimalType.cat;' },
+  test.each<{ name: string; plugin: EnumOptions; override: EnumOptions; members: Array<string> }>([
+    {
+      name: 'the enum members once overridden to enum',
+      plugin: { type: 'asConst' },
+      override: { type: 'enum' },
+      members: ['AnimalType.cat', 'AnimalType.dog'],
+    },
     {
       name: 'the enum members in the key casing of the override',
       plugin: { type: 'enum' },
       override: { type: 'enum', keyCasing: 'screamingSnakeCase' },
-      discriminant: 'animalType: AnimalType.CAT;',
+      members: ['AnimalType.CAT', 'AnimalType.DOG'],
     },
-    { name: 'the literals once overridden from enum', plugin: { type: 'enum' }, override: { type: 'asConst' }, discriminant: "animalType: 'cat';" },
-  ])('prints a discriminant as $name', async ({ plugin, override, discriminant }) => {
+    { name: 'the literals once overridden from enum', plugin: { type: 'enum' }, override: { type: 'asConst' }, members: ["'cat'", "'dog'"] },
+  ])('prints a discriminant as $name', async ({ plugin, override, members }) => {
     const { output, read } = await generate({
       input: document(animals),
       plugins: [pluginTs({ enum: plugin, override: [onSchema('^AnimalType$', { enum: override })] })],
     })
-    // A literal intersected with a TypeScript enum is `never`, which compiles.
+    // A literal intersected with a TypeScript enum is `never`, which compiles and drops that branch from the union.
     await fs.writeFile(
       path.join(output, 'types/check.ts'),
-      "import type { Animal } from './Animal'\nexport const isNever: [Animal] extends [never] ? true : false = false\n",
+      "import type { Animal } from './Animal'\ntype KeyOf<T> = T extends unknown ? keyof T : never\nexport const keys: Array<KeyOf<Animal>> = ['name', 'bark']\n",
     )
 
-    expect(await read('types/Animal.ts')).toContain(discriminant)
-    expect(typeCheck(output)).toEqual([])
+    const animal = await read('types/Animal.ts')
+    for (const member of members) expect(animal).toContain(`animalType: ${member};`)
+    expect(await typeCheck(output)).toEqual([])
   })
 
   test.each([
@@ -219,7 +223,7 @@ describe('pluginTs({ override }) that changes the type name of an enum', () => {
     const { output, read } = await generate({ plugins: [pluginTs({ override: [onSchema(pattern, { enum: { typeSuffix: 'Value' } })] }), pluginFaker()] })
 
     expect(await read('mocks/createPetStatus.ts')).toContain("import type { PetStatusValue } from '../types/PetStatus'")
-    expect(typeCheck(output)).toEqual([])
+    expect(await typeCheck(output)).toEqual([])
   })
 
   test('types the pluginMsw handler with the status type when an overridden enum takes the name of the response type', async () => {
