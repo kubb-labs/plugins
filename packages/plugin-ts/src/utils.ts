@@ -210,23 +210,21 @@ function findEnumPropertyRef({
   enumSchemaNames,
   seen = new Set(),
 }: {
-  schema: ast.SchemaNode | null | undefined
+  schema: ast.SchemaNode
   propertyName: string
   enumSchemaNames?: ReadonlySet<string>
   seen?: Set<ast.SchemaNode>
 }): { enumRef: ast.RefSchemaNode; enumNode: ast.EnumSchemaNode } | undefined {
-  if (!schema || seen.has(schema)) return undefined
-  seen.add(schema)
+  const target = ast.ref.getSchema(schema)
+  if (seen.has(target)) return undefined
+  seen.add(target)
 
-  const refNode = ast.schema.narrow(schema, 'ref')
-  if (refNode) return findEnumPropertyRef({ schema: refNode.schema, propertyName, enumSchemaNames, seen })
-
-  const intersectionNode = ast.schema.narrow(schema, 'intersection')
+  const intersectionNode = ast.schema.narrow(target, 'intersection')
   if (intersectionNode) {
     return (intersectionNode.members ?? []).map((member) => findEnumPropertyRef({ schema: member, propertyName, enumSchemaNames, seen })).find(Boolean)
   }
 
-  const property = ast.schema.narrow(schema, 'object')?.properties.find((prop) => prop.name === propertyName)
+  const property = ast.schema.narrow(target, 'object')?.properties.find((prop) => prop.name === propertyName)
 
   return property && toEnumRef(property.schema, enumSchemaNames)
 }

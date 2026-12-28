@@ -192,12 +192,11 @@ export const printerValibot = definePrinter<PrinterValibotFactory>((options) => 
   }
   // Whether the schema prints with `.entries`, which `v.omit` reads. A `v.union` and a `v.intersect` have none.
   const printsEntries = (node: ast.SchemaNode): boolean => {
-    const ref = ast.schema.narrow(node, ast.schema.types.ref)
-    if (ref?.schema && ref.schema !== ref) return printsEntries(ref.schema)
+    const target = ast.ref.getSchema(node)
     // An unresolved ref has no schema to read, so it counts as an object, as it does for `v.variant`.
-    if (ref) return true
+    if (target.type === ast.schema.types.ref) return true
 
-    return node.type === ast.schema.types.object ? node.properties.length > 0 : mergesToObject(node)
+    return target.type === ast.schema.types.object ? target.properties.length > 0 : mergesToObject(target)
   }
 
   // Prints the schema without `keysToOmit`. `v.omit` takes a bare object schema, so each wrapper is peeled off first.
