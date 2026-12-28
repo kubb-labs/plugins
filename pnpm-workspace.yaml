@@ -33,18 +33,6 @@ catalog:
   typescript: ^7.1.2
   vitest: ^5.1.2
 
-# Until Kubb 5.45.0 is released, installs use its canary build. Published ranges stay ^5.45.0. Drop this block with the release.
-overrides:
-  '@kubb/adapter-oas': 0.0.0-canary-20261228202849
-  '@kubb/ast': 0.0.0-canary-20261228202849
-  '@kubb/build': 0.0.0-canary-20261228202849
-  '@kubb/core': 0.0.0-canary-20261228202849
-  '@kubb/kit': 0.0.0-canary-20261228202849
-  '@kubb/parser-ts': 0.0.0-canary-20261228202849
-  '@kubb/plugin-barrel': 0.0.0-canary-20261228202849
-  '@kubb/renderer-jsx': 0.0.0-canary-20261228202849
-  kubb: 0.0.0-canary-20261228202849
-
 #overrides:
 #  '@kubb/adapter-oas': link:../kubb/packages/adapter-oas
 #  '@kubb/ast': link:../kubb/packages/ast
