@@ -237,7 +237,7 @@ function unwrapSchema(schema: ast.SchemaNode): ast.SchemaNode {
 
 function toEnumRef(schema: ast.SchemaNode, enumSchemaNames?: ReadonlySet<string>): { enumRef: ast.RefSchemaNode; enumNode: ast.EnumSchemaNode } | undefined {
   const enumRef = ast.schema.narrow(unwrapSchema(schema), 'ref')
-  const enumNode = ast.schema.narrow(enumRef?.schema ?? undefined, 'enum')
+  const enumNode = ast.schema.narrow(ast.ref.getTarget(enumRef), 'enum')
   const name = enumRef && ast.ref.getName(enumRef)
   // A `const` the adapter did not register as a named enum prints as a literal, which intersects fine.
   if (!enumRef || !enumNode || !name || isInlineConstEnum({ ...enumNode, name }, enumSchemaNames)) return undefined

@@ -142,7 +142,7 @@ export function throwsOnStrictCompile({
 
   switch (node.type) {
     case ast.schema.types.ref:
-      return throws(node.schema ?? (node.ref || !node.name ? undefined : siblings?.get(node.name)))
+      return throws(ast.ref.getTarget(node) ?? (node.ref || !node.name ? undefined : siblings?.get(node.name)))
     case ast.schema.types.union:
       // Every `oneOf` counts under `xor`, also the ones that print as `z.discriminatedUnion`.
       if (node.strategy === 'one' && options.oneOfType === 'xor') return true

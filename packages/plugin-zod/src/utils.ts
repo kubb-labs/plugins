@@ -324,7 +324,7 @@ export function omitUnwrapChain(node: ast.SchemaNode, step = '.unwrap()'): strin
   const ref = ast.schema.narrow(node, 'ref')
   if (!ref) return ''
 
-  const target = ref.schema ?? ref
+  const target = ast.ref.getTarget(ref) ?? ref
   const depth = modifierDepth(target) + (target.default !== undefined ? 1 : 0)
   return step.repeat(depth)
 }

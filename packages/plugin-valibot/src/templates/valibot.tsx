@@ -104,17 +104,18 @@ export const valibotOperation = defineTemplate<PluginValibot>({
       if (!schema) return null
       // A circular const is typed `v.GenericSchema`, which `v.omit` does not take, so its object prints here without the keys.
       const refName = schema.type === 'ref' ? ast.ref.getName(schema) : null
-      const target = schema.type === 'ref' ? schema.schema : undefined
+      const target = ast.ref.getTarget(schema)
       if (keysToOmit?.length && target && refName && cyclicSchemas.has(refName)) {
         const declaresKey = (node: ast.SchemaNode) => keysToOmit.some((propertyName) => ast.schema.findProperties({ node, propertyName }).length > 0)
         // Drops the keys from an object, from every `allOf` member, and from a `$ref` member that declares one, which prints inline.
         const withoutKeys = (node: ast.SchemaNode, seen = new Set<ast.SchemaNode>()): ast.SchemaNode => {
           if (node.type === 'object') return { ...node, properties: node.properties.filter((property) => !keysToOmit.includes(property.name)) }
           if (node.type === 'intersection') return { ...node, members: (node.members ?? []).map((member) => withoutKeys(member, seen)) }
-          if (node.type !== 'ref' || !node.schema || seen.has(node.schema) || !declaresKey(node.schema)) return node
+          const next = ast.ref.getTarget(node)
+          if (!next || seen.has(next) || !declaresKey(next)) return node
 
           // A copy per branch: the set stops a cycle, and a schema that two members reference prints inline in both.
-          return withoutKeys(node.schema, new Set(seen).add(node.schema))
+          return withoutKeys(next, new Set(seen).add(next))
         }
         const inline = withoutKeys(target)
         if (inline.type === 'object' || inline.type === 'intersection') return renderSchemaEntry({ schema: inline, name, direction })

@@ -303,9 +303,10 @@ export function getObjectKind(node: ast.SchemaNode, { circularSchemas }: ObjectK
     if (current.type === 'ref') {
       const name = ast.ref.getName(current)
       if (name && circularSchemas?.has(name)) return null
-      if (!current.schema) return 'properties'
-      if (seen.has(current.schema)) return null
-      seen.add(current.schema)
+      const target = ast.ref.getTarget(current)
+      if (!target) return 'properties'
+      if (seen.has(target)) return null
+      seen.add(target)
       return kindOf(ast.ref.mergeSchema(current))
     }
 

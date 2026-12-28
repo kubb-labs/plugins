@@ -160,7 +160,7 @@ function strictOneOfMember(member: string, node: ast.SchemaNode, cyclicSchemas?:
     if (schema.type === ast.schema.types.object && (schema.additionalProperties === undefined || schema.additionalProperties === false)) {
       // Input checks print a `z.pipe(…)`, which has no `.strict()`, so its object output is made strict.
       // A ref with its own `conditionals` around a target with checks is a pipe in a pipe, which stays as it is.
-      const checks = [node, node.schema].filter((entry) => entry && hasInputChecks(entry)).length
+      const checks = [node, ast.ref.getTarget(node)].filter((entry) => entry && hasInputChecks(entry)).length
       if (checks === 2) return member
       return checks ? `z.pipe(${member}.in, ${member}.out.strict())` : `${member}.strict()`
     }
