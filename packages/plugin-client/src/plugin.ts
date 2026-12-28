@@ -1,4 +1,4 @@
-import { addMacro, addTemplate, defineExtension, setResolver } from '@kubb/kit'
+import { addMacro, addTemplate, defineExtension, setOptions, setResolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { createClientTemplates } from './templates/client.tsx'
@@ -35,7 +35,7 @@ export const pluginClient = defineExtension<PluginClient>({
       addTemplate(template)
     }
 
-    return { ...resolved, importPath: options.importPath }
+    setOptions<PluginClient>({ ...resolved, importPath: options.importPath })
   },
 })
 

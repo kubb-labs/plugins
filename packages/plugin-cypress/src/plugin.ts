@@ -1,4 +1,4 @@
-import { addMacro, addTemplate, defineExtension, Resolver, setResolver } from '@kubb/kit'
+import { addMacro, addTemplate, defineExtension, Resolver, setOptions, setResolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { pluginTsName } from '@kubb/plugin-ts'
@@ -57,14 +57,14 @@ export const pluginCypress = defineExtension<PluginCypress>({
     addMacro(...(userMacros ?? []))
     addTemplate(cypressOperation)
 
-    return {
+    setOptions<PluginCypress>({
       output,
       exclude,
       include,
       override,
       group: group ?? null,
       baseURL,
-    }
+    })
   },
 })
 

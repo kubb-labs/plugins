@@ -1,5 +1,5 @@
 import { createInferredTypeResolver } from '@internals/shared'
-import { addMacro, addTemplate, defineExtension, getResolver, provide, Resolver, setPrinter, setResolver } from '@kubb/kit'
+import { addMacro, addTemplate, defineExtension, getResolver, provide, Resolver, setOptions, setPrinter, setResolver } from '@kubb/kit'
 import type { ResolverTs } from '@kubb/plugin-ts'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
@@ -66,7 +66,7 @@ export const pluginValibot = defineExtension<PluginValibot>({
     addTemplate(valibotSchema)
     addTemplate(valibotOperation)
 
-    return {
+    setOptions<PluginValibot>({
       output,
       exclude,
       include,
@@ -79,7 +79,7 @@ export const pluginValibot = defineExtension<PluginValibot>({
       coercion,
       typeGuards,
       printer,
-    }
+    })
   },
 })
 

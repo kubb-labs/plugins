@@ -1,4 +1,4 @@
-import { addMacro, addTemplate, defineExtension, getResolver, provide, Resolver, setPrinter, setResolver } from '@kubb/kit'
+import { addMacro, addTemplate, defineExtension, getResolver, provide, Resolver, setOptions, setPrinter, setResolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { typeOperation, typeSchema } from './templates/type.tsx'
@@ -70,7 +70,7 @@ export const pluginTs = defineExtension<PluginTs>({
     addTemplate(typeSchema)
     addTemplate(typeOperation)
 
-    return {
+    setOptions<PluginTs>({
       output,
       exclude,
       include,
@@ -83,7 +83,7 @@ export const pluginTs = defineExtension<PluginTs>({
       operations,
       printer,
       macros: userMacros,
-    }
+    })
   },
 })
 

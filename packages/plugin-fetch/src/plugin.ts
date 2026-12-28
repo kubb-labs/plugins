@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url'
-import { defineExtension } from '@kubb/kit'
+import { defineExtension, setOptions } from '@kubb/kit'
 import { clientDependencies, resolveClientOptions, setupClient } from '@kubb/plugin-client'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
@@ -40,7 +40,7 @@ export const pluginFetch = defineExtension<PluginFetch>({
   setup(options) {
     const resolved = resolveClientOptions(options)
     setupClient({ resolved, macros: options.macros, client: fileURLToPath(new URL('../templates/client.ts', import.meta.url)) })
-    return resolved
+    setOptions<PluginFetch>(resolved)
   },
 })
 

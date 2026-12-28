@@ -1,5 +1,5 @@
 import { resolveContractClient } from '@internals/client'
-import { addMacro, addTemplate, defineExtension, Resolver, setResolver, useConfig } from '@kubb/kit'
+import { addMacro, addTemplate, defineExtension, Resolver, setOptions, setResolver, useConfig } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { pluginTsName } from '@kubb/plugin-ts'
@@ -66,7 +66,7 @@ export const pluginMcp = defineExtension<PluginMcp>({
     addTemplate(mcpOperation)
     addTemplate(serverOperations)
 
-    return {
+    setOptions<PluginMcp>({
       output,
       exclude,
       include,
@@ -74,7 +74,7 @@ export const pluginMcp = defineExtension<PluginMcp>({
       group: group ?? null,
       client: resolveContractClient({ plugin: pluginMcpName, client, plugins: useConfig().plugins }),
       resolver,
-    }
+    })
   },
 })
 

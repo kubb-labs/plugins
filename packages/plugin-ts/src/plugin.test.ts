@@ -12,10 +12,20 @@ function setup(options: PluginTsOptions) {
 }
 
 describe('pluginTs setup', () => {
-  test('accepts the default options and returns them resolved', () => {
+  test('accepts the default options and sets them resolved', () => {
     const { run, ctx } = setup({})
 
-    expect(run()).toMatchObject({ output: { path: 'types' }, enum: { type: 'asConst' }, syntaxType: 'type', arrayType: 'array', optionalType: 'questionToken' })
+    run()
+
+    expect(ctx.setOptions).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        output: expect.objectContaining({ path: 'types' }),
+        enum: expect.objectContaining({ type: 'asConst' }),
+        syntaxType: 'type',
+        arrayType: 'array',
+        optionalType: 'questionToken',
+      }),
+    )
     expect(registeredTemplates(ctx)).toHaveLength(2)
   })
 })
