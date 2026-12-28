@@ -183,6 +183,30 @@ settings:
 
 catalogs:
   default:
+    '@kubb/adapter-oas':
+      specifier: ^5.45.0
+      version: 5.45.0
+    '@kubb/ast':
+      specifier: ^5.45.0
+      version: 5.45.0
+    '@kubb/build':
+      specifier: ^5.45.0
+      version: 5.45.0
+    '@kubb/core':
+      specifier: ^5.45.0
+      version: 5.45.0
+    '@kubb/kit':
+      specifier: ^5.45.0
+      version: 5.45.0
+    '@kubb/parser-ts':
+      specifier: ^5.45.0
+      version: 5.45.0
+    '@kubb/plugin-barrel':
+      specifier: ^5.45.0
+      version: 5.45.0
+    '@kubb/renderer-jsx':
+      specifier: ^5.45.0
+      version: 5.45.0
     '@types/node':
       specifier: 26.6.12
       version: 26.6.12
@@ -192,6 +216,9 @@ catalogs:
     '@vitest/coverage-v8':
       specifier: ^5.1.2
       version: 5.1.2
+    kubb:
+      specifier: ^5.45.0
+      version: 5.45.0
     oxfmt:
       specifier: ^0.84.0
       version: 0.84.0
@@ -211,17 +238,6 @@ catalogs:
       specifier: ^5.1.2
       version: 5.1.2
 
-overrides:
-  '@kubb/adapter-oas': 0.0.0-canary-20261228202849
-  '@kubb/ast': 0.0.0-canary-20261228202849
-  '@kubb/build': 0.0.0-canary-20261228202849
-  '@kubb/core': 0.0.0-canary-20261228202849
-  '@kubb/kit': 0.0.0-canary-20261228202849
-  '@kubb/parser-ts': 0.0.0-canary-20261228202849
-  '@kubb/plugin-barrel': 0.0.0-canary-20261228202849
-  '@kubb/renderer-jsx': 0.0.0-canary-20261228202849
-  kubb: 0.0.0-canary-20261228202849
-
 importers:
 
   .:
@@ -233,23 +249,23 @@ importers:
         specifier: ^3.2.0
         version: 3.2.0
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/core':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/parser-ts':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)(@kubb/core@0.0.0-canary-20261228202849)
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/ast@5.45.0)(@kubb/core@5.45.0)
       '@kubb/plugin-barrel':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/renderer-jsx':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/ast@5.45.0)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -260,8 +276,8 @@ importers:
         specifier: 3.59.1
         version: 3.59.1
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       oxfmt:
         specifier: 'catalog:'
         version: 0.84.0(svelte@5.63.0)
@@ -363,14 +379,14 @@ importers:
         version: 4.6.7
     devDependencies:
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-ts':
         specifier: workspace:*
         version: link:../../packages/plugin-ts
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -378,8 +394,8 @@ importers:
   examples/axios:
     dependencies:
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-axios':
         specifier: workspace:*
         version: link:../../packages/plugin-axios
@@ -390,8 +406,8 @@ importers:
         specifier: ^1.23.0
         version: 1.23.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -400,8 +416,8 @@ importers:
   examples/client:
     dependencies:
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-client':
         specifier: workspace:*
         version: link:../../packages/plugin-client
@@ -409,8 +425,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/plugin-ts
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -419,8 +435,8 @@ importers:
   examples/cypress:
     dependencies:
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-cypress':
         specifier: workspace:*
         version: link:../../packages/plugin-cypress
@@ -428,8 +444,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/plugin-ts
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -447,8 +463,8 @@ importers:
         specifier: ^10.6.0
         version: 10.6.0
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-faker':
         specifier: workspace:*
         version: link:../../packages/plugin-faker
@@ -459,8 +475,8 @@ importers:
         specifier: ^1.11.23
         version: 1.11.23
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -472,8 +488,8 @@ importers:
   examples/fetch:
     dependencies:
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -481,12 +497,12 @@ importers:
         specifier: workspace:*
         version: link:../../packages/plugin-ts
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       '@kubb/build':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -494,8 +510,8 @@ importers:
   examples/ky:
     dependencies:
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-ky':
         specifier: workspace:*
         version: link:../../packages/plugin-ky
@@ -503,8 +519,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/plugin-ts
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       ky:
         specifier: ^2.3.0
         version: 2.3.0
@@ -516,11 +532,11 @@ importers:
   examples/mcp:
     dependencies:
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/parser-ts':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)(@kubb/core@0.0.0-canary-20261228202849)
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/ast@5.45.0)(@kubb/core@5.45.0)
       '@kubb/plugin-axios':
         specifier: workspace:*
         version: link:../../packages/plugin-axios
@@ -540,8 +556,8 @@ importers:
         specifier: ^1.23.0
         version: 1.23.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -556,8 +572,8 @@ importers:
         specifier: ^10.6.0
         version: 10.6.0
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-faker':
         specifier: workspace:*
         version: link:../../packages/plugin-faker
@@ -571,8 +587,8 @@ importers:
         specifier: ^0.11.0
         version: 0.11.0(msw@3.0.13(@types/node@26.6.12)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       msw:
         specifier: ^3.0.13
         version: 3.0.13(@types/node@26.6.12)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
@@ -587,8 +603,8 @@ importers:
   examples/react-query:
     dependencies:
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -602,8 +618,8 @@ importers:
         specifier: ^5.108.9
         version: 5.108.9(@types/react@19.3.4)(react@19.3.1)
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -618,8 +634,8 @@ importers:
   examples/sdk:
     dependencies:
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -627,8 +643,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/plugin-ts
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -637,11 +653,11 @@ importers:
   examples/simple-single:
     dependencies:
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/parser-ts':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)(@kubb/core@0.0.0-canary-20261228202849)
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/ast@5.45.0)(@kubb/core@5.45.0)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -664,8 +680,8 @@ importers:
         specifier: ^1.23.0
         version: 1.23.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -679,8 +695,8 @@ importers:
   examples/swr:
     dependencies:
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -691,8 +707,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/plugin-ts
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -710,8 +726,8 @@ importers:
   examples/typescript:
     dependencies:
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-ts':
         specifier: workspace:*
         version: link:../../packages/plugin-ts
@@ -719,8 +735,8 @@ importers:
         specifier: ^1.23.0
         version: 1.23.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -729,14 +745,14 @@ importers:
   examples/valibot:
     dependencies:
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-valibot':
         specifier: workspace:*
         version: link:../../packages/plugin-valibot
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -747,8 +763,8 @@ importers:
   examples/vue-query:
     dependencies:
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -762,8 +778,8 @@ importers:
         specifier: ^5.108.9
         version: 5.108.9(vue@3.5.48(typescript@7.1.2))
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       vue:
         specifier: ^3.5.48
         version: 3.5.48(typescript@7.1.2)
@@ -775,8 +791,8 @@ importers:
   examples/zod:
     dependencies:
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-ts':
         specifier: workspace:*
         version: link:../../packages/plugin-ts
@@ -787,8 +803,8 @@ importers:
         specifier: ^1.23.0
         version: 1.23.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -802,11 +818,11 @@ importers:
   examples/zod-codec:
     dependencies:
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/parser-ts':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)(@kubb/core@0.0.0-canary-20261228202849)
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/ast@5.45.0)(@kubb/core@5.45.0)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -814,8 +830,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/plugin-zod
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -830,11 +846,11 @@ importers:
   internals/ast:
     dependencies:
       '@kubb/ast':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -846,8 +862,8 @@ importers:
         specifier: workspace:*
         version: link:../ast
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/plugin-ts':
         specifier: workspace:*
         version: link:../../packages/plugin-ts
@@ -871,8 +887,8 @@ importers:
         specifier: workspace:*
         version: link:../utils
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -893,14 +909,14 @@ importers:
         specifier: workspace:*
         version: link:../utils
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/plugin-ts':
         specifier: workspace:*
         version: link:../../packages/plugin-ts
       '@kubb/renderer-jsx':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/ast@5.45.0)
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -909,8 +925,8 @@ importers:
   internals/utils:
     dependencies:
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -919,8 +935,8 @@ importers:
   packages/plugin-axios:
     dependencies:
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/plugin-client':
         specifier: workspace:^
         version: link:../plugin-client
@@ -935,17 +951,17 @@ importers:
   packages/plugin-client:
     dependencies:
       '@kubb/ast':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/ast@5.45.0)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -972,17 +988,17 @@ importers:
   packages/plugin-cypress:
     dependencies:
       '@kubb/ast':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/ast@5.45.0)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1000,17 +1016,17 @@ importers:
   packages/plugin-faker:
     dependencies:
       '@kubb/ast':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/ast@5.45.0)
     devDependencies:
       '@faker-js/faker':
         specifier: ^10.6.0
@@ -1028,8 +1044,8 @@ importers:
   packages/plugin-fetch:
     dependencies:
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/plugin-client':
         specifier: workspace:^
         version: link:../plugin-client
@@ -1041,8 +1057,8 @@ importers:
   packages/plugin-ky:
     dependencies:
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/plugin-client':
         specifier: workspace:^
         version: link:../plugin-client
@@ -1057,11 +1073,11 @@ importers:
   packages/plugin-mcp:
     dependencies:
       '@kubb/ast':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
@@ -1069,8 +1085,8 @@ importers:
         specifier: workspace:^
         version: link:../plugin-zod
       '@kubb/renderer-jsx':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/ast@5.45.0)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1097,11 +1113,11 @@ importers:
   packages/plugin-msw:
     dependencies:
       '@kubb/ast':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/plugin-faker':
         specifier: workspace:^
         version: link:../plugin-faker
@@ -1109,8 +1125,8 @@ importers:
         specifier: workspace:^
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/ast@5.45.0)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1128,17 +1144,17 @@ importers:
   packages/plugin-react-query:
     dependencies:
       '@kubb/ast':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/ast@5.45.0)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1162,11 +1178,11 @@ importers:
   packages/plugin-redoc:
     dependencies:
       '@kubb/ast':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1175,17 +1191,17 @@ importers:
   packages/plugin-swr:
     dependencies:
       '@kubb/ast':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/ast@5.45.0)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1209,14 +1225,14 @@ importers:
   packages/plugin-ts:
     dependencies:
       '@kubb/ast':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/renderer-jsx':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/ast@5.45.0)
       '@typescript/typescript6':
         specifier: ^6.0.2
         version: 6.0.2
@@ -1234,8 +1250,8 @@ importers:
         specifier: workspace:*
         version: link:../../internals/utils
       '@kubb/parser-ts':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)(@kubb/core@0.0.0-canary-20261228202849)
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/ast@5.45.0)(@kubb/core@5.45.0)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -1243,14 +1259,14 @@ importers:
   packages/plugin-valibot:
     dependencies:
       '@kubb/ast':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/renderer-jsx':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/ast@5.45.0)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1271,17 +1287,17 @@ importers:
   packages/plugin-vue-query:
     dependencies:
       '@kubb/ast':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/ast@5.45.0)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1308,14 +1324,14 @@ importers:
   packages/plugin-zod:
     dependencies:
       '@kubb/ast':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/kit':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/renderer-jsx':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/ast@5.45.0)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1339,14 +1355,14 @@ importers:
         specifier: workspace:*
         version: link:../../internals/utils
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/core':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849
+        specifier: 'catalog:'
+        version: 5.45.0
       '@kubb/parser-ts':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)(@kubb/core@0.0.0-canary-20261228202849)
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/ast@5.45.0)(@kubb/core@5.45.0)
       '@kubb/plugin-axios':
         specifier: workspace:*
         version: link:../../packages/plugin-axios
@@ -1393,8 +1409,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/plugin-zod
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -1418,11 +1434,11 @@ importers:
         specifier: ^10.6.0
         version: 10.6.0
       '@kubb/adapter-oas':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
+        specifier: 'catalog:'
+        version: 5.45.0(@scalar/openapi-types@0.9.10)
       '@kubb/parser-ts':
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)(@kubb/core@0.0.0-canary-20261228202849)
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/ast@5.45.0)(@kubb/core@5.45.0)
       '@kubb/plugin-axios':
         specifier: workspace:*
         version: link:../../packages/plugin-axios
@@ -1469,8 +1485,8 @@ importers:
         specifier: ^16.7.0
         version: 16.7.0
       kubb:
-        specifier: 0.0.0-canary-20261228202849
-        version: 0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 'catalog:'
+        version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       msw:
         specifier: ^3.0.13
         version: 3.0.13(@types/node@26.6.12)(supports-color@8.1.1)(typescript@7.1.2)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
@@ -1737,26 +1753,26 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@kubb/adapter-oas@0.0.0-canary-20261228202849':
-    resolution: {integrity: sha512-dTJ+DWyFIOwgbZP1jTihFQUc0Sn+7ez05kJh6l8PBnhjNc0yNkq1wdv6oSPIRdpUUYNSifadhVMCTbcW3ecVgg==}
+  '@kubb/adapter-oas@5.45.0':
+    resolution: {integrity: sha512-nVudofCMJD3qEDaO6RHQnQ3aOLPt7lDYd3b7MppzES1Xf51HKHpWyEZwFYeqA9yv8MRBTj9bPkUPKkRL5vQw8g==}
     engines: {node: '>=22.22'}
 
-  '@kubb/ast@0.0.0-canary-20261228202849':
-    resolution: {integrity: sha512-DJr1wBmoE8z4pMWKXc7jH5Jesp3qejYB61HfvvMtY5EdnE9mCiehZZ9FBOSDsC2iRwQugeOGATSfGFtWHbpk7g==}
+  '@kubb/ast@5.45.0':
+    resolution: {integrity: sha512-P2h2tnwT9R7UFD6dyuY7xc6RDb9BLvPVgPICWpj1/CC6vYXgY2vydSKe8R+hl0EUVWtEhHd6kScdIJBL57JNHA==}
     engines: {node: '>=22.22'}
 
-  '@kubb/build@0.0.0-canary-20261228202849':
-    resolution: {integrity: sha512-nZvPRvLVDtgW9SfZ41XbAnLI/MHm9nAKZMp8An5rgh1Rp++fc03uUfs/3eBmamn6OcPheZe37e1heDYayJ/pww==}
+  '@kubb/build@5.45.0':
+    resolution: {integrity: sha512-iJGbMr5vbyaPU3L4+z1Ewdfx2wkfpQqoEPo3A81ysVcXF5x1JgNOtC+q081qxTPwewxHAUViik4LlOZu+QqOeA==}
     engines: {node: '>=22.22'}
 
-  '@kubb/cli@0.0.0-canary-20261228202849':
-    resolution: {integrity: sha512-V7yow7QUZZ+jgyq3KP5Ek9PUEMgZ4cMFIxNFHapIsA117vwq6ZJRggUrn7oTqMsCMuzcn4166sVBwyPcsgs7wA==}
+  '@kubb/cli@5.45.0':
+    resolution: {integrity: sha512-/cd2HAqE2n03b+upOEEiQazXNr6fo+2AMhR5CkI1Z1/oTGd0HbiXWHar4OFZ5/Bj1hNAebdWAz+LtNZHtkQnzQ==}
     engines: {node: '>=22.22'}
     hasBin: true
     peerDependencies:
-      '@kubb/adapter-oas': 0.0.0-canary-20261228202849
-      '@kubb/build': 0.0.0-canary-20261228202849
-      '@kubb/studio': 0.0.0-canary-20261228202849
+      '@kubb/adapter-oas': 5.45.0
+      '@kubb/build': 5.45.0
+      '@kubb/studio': 5.45.0
     peerDependenciesMeta:
       '@kubb/adapter-oas':
         optional: true
@@ -1765,37 +1781,37 @@ packages:
       '@kubb/studio':
         optional: true
 
-  '@kubb/core@0.0.0-canary-20261228202849':
-    resolution: {integrity: sha512-h+m/NHfHmGPdppwBauvnEFIVc7H1P8CAY69yOAT+Qpj2w2zqP2yVUD+BSgi/dAijaQ2DHq6xNI7isbsHC7jYxA==}
+  '@kubb/core@5.45.0':
+    resolution: {integrity: sha512-uRC3PVMa23kEW5T07mdeRQqXTdvvwOAnyBkzvYy9VCko2XDRTn2uzAL7vujcaudMzSHinArJC5kt73psV5JutQ==}
     engines: {node: '>=22.22'}
 
-  '@kubb/kit@0.0.0-canary-20261228202849':
-    resolution: {integrity: sha512-9vO+Z54IF/RoQW16+fdnXxezdFEB9NL3Ri1FH7EmMgpD+KBd+3DuF7WlIc3VJkbfSBkelHJxsf7Kiv2LYpc9zg==}
+  '@kubb/kit@5.45.0':
+    resolution: {integrity: sha512-Pf/iRE8CkYGOMoLVYhBeODgXBXFAwrOgkqIfLQ4UATw2ERYEu1Cqjwyy0YJqQIpVu/q6tNaIs/xktjbscBZaBA==}
     engines: {node: '>=22.22'}
 
-  '@kubb/parser-ts@0.0.0-canary-20261228202849':
-    resolution: {integrity: sha512-Sr+Tqu8h4hn/Wkltzwunszr7Vduprb111WxzL+fbr4i6P91uN2sqo3T/fX4I20j/g/W7TC33mDvU/Yg5bshf3w==}
-    engines: {node: '>=22.22'}
-    peerDependencies:
-      '@kubb/ast': 0.0.0-canary-20261228202849
-      '@kubb/core': 0.0.0-canary-20261228202849
-
-  '@kubb/plugin-barrel@0.0.0-canary-20261228202849':
-    resolution: {integrity: sha512-sjg0lkxk8IlxPAZQB7X9bwFdQRjshIEMMswwm16K4xyZVD9gDVT3gkrRYLAYmtBjFaiHwhDxwNv59MH8R7yINQ==}
-    engines: {node: '>=22.22'}
-
-  '@kubb/renderer-jsx@0.0.0-canary-20261228202849':
-    resolution: {integrity: sha512-wbgmM3tT9FkKY1XsCGhyzwszuRbH13T6+WDP8wsd4ZMmIYvZh7KxVOjXckoN9SVaxj2mkhs1DjbIp3GR78N0ew==}
+  '@kubb/parser-ts@5.45.0':
+    resolution: {integrity: sha512-VGN4VbAyV83Mip4z8r4GH0164YOUMAWF/cWGaKfcO1NFIb4Sfwms2ssOmUU1Z+Sx1J+zlEwLPxOfy5VtvqIASA==}
     engines: {node: '>=22.22'}
     peerDependencies:
-      '@kubb/ast': 0.0.0-canary-20261228202849
+      '@kubb/ast': ^5.45.0
+      '@kubb/core': ^5.45.0
 
-  '@kubb/schema-json@0.0.0-canary-20261228202849':
-    resolution: {integrity: sha512-frwxMaaaEc9ie8hhGC3Dx6qoBad4bLs61/zcizVPmM3S6E5zc5vngnYiUPulTNgmhtwi9RjAytwYjOagASkLCQ==}
+  '@kubb/plugin-barrel@5.45.0':
+    resolution: {integrity: sha512-gkx5fGvam6fIrInbUVPGIQsf7ssWlQp702UgKd66jPo919R0EyeLzQhemOXptjAj2EXoDgv3a2M8Vl26hN907g==}
     engines: {node: '>=22.22'}
 
-  '@kubb/studio@0.0.0-canary-20261228202849':
-    resolution: {integrity: sha512-xYNwkcrMNl54zmf4LVueIKJxYw/x6o5ChhPfa581qeI+IRFc7oFshXwGrbew2S6B0g1DCiCs1k627lN5BAE+9Q==}
+  '@kubb/renderer-jsx@5.45.0':
+    resolution: {integrity: sha512-MOjsIe7aB8yTX/Hn+yOMHQQzMn45oDHAicxmDY5ZJICXCG66osStNrsHi3Sd9VRjmxEgpP4nPLaYs2puhbfnew==}
+    engines: {node: '>=22.22'}
+    peerDependencies:
+      '@kubb/ast': ^5.45.0
+
+  '@kubb/schema-json@5.45.0':
+    resolution: {integrity: sha512-CrXRI7gwjH2CCNRPoyQpJfR+iYu60HZQQyMZBm8aqWehp48CyGdYqqG0TuN+5SlDFq0nsDevs3YSL9YIyoXv3w==}
+    engines: {node: '>=22.22'}
+
+  '@kubb/studio@5.45.0':
+    resolution: {integrity: sha512-F13NNlXQmJp6GYUHSpLQLg9niDNbWweKobiRWmOu4AFo/rRBpn40wHNs4ivJv+R3VTZUEsFsh3HgXxro9ogHjQ==}
     engines: {node: '>=22.22'}
 
   '@manypkg/find-root@3.1.0':
@@ -3333,8 +3349,8 @@ packages:
   jsprim@2.0.2:
     resolution: {integrity: sha512-gqXddjPqQ6G40VdnI6T6yObEC+pDNvyP95wdQhkWkg7crHH3km5qP1FsOXEkzEQwnz6gz5qGTn1c2Y52wP3OyQ==}
 
-  kubb@0.0.0-canary-20261228202849:
-    resolution: {integrity: sha512-ZG9PUdQ78J1Z0cSrOX8KsY33EOZkGWcXxQ2Srx46Pa5YzKWSeWkEiQcHG2LPTindw/q4Xz1T95kg6KK4/HboAA==}
+  kubb@5.45.0:
+    resolution: {integrity: sha512-7/IMCk1Q2lNH/A3rtfM3y9DANSu/vsaY722dWqzbWkxUPwDDwXOzodc3xEYkSbQoNTINj3Jv4LFDfhw66COhUA==}
     engines: {node: '>=22.22'}
     hasBin: true
 
@@ -3984,8 +4000,8 @@ packages:
     resolution: {integrity: sha512-gptHNQghINnc/vTGIk0SOFGFNXw7JVrlRUtConJRlvaw6DuX0wO5Jeko9sWrMBhh+PsYAZ7oXAiOnf/UKogyiw==}
     engines: {node: '>= 10.0.0'}
 
-  unplugin-kubb@0.0.0-canary-20261228202849:
-    resolution: {integrity: sha512-ElbVjv80zPgN79i1zmMIjWBokD9GB0akcPvXX3/RsDIHY7DPytepoeZmUIWGP0KfpepoXroZYFtXgf6lxywhMw==}
+  unplugin-kubb@5.45.0:
+    resolution: {integrity: sha512-HO+C+gY4C88XqVnTA8tT7DJDci0bKdOv1LdQD1VjajRKYtjb5IRexAriJW2xvsK6wXMsB7sEUI+kzhP8Dckevw==}
     engines: {node: '>=22.22'}
     peerDependencies:
       '@farmfe/core': ^1.7.0 || ^2.0.0
@@ -4534,21 +4550,21 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@kubb/adapter-oas@0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)':
+  '@kubb/adapter-oas@5.45.0(@scalar/openapi-types@0.9.10)':
     dependencies:
-      '@kubb/core': 0.0.0-canary-20261228202849
-      '@kubb/kit': 0.0.0-canary-20261228202849
-      '@kubb/schema-json': 0.0.0-canary-20261228202849
+      '@kubb/core': 5.45.0
+      '@kubb/kit': 5.45.0
+      '@kubb/schema-json': 5.45.0
       '@readme/openapi-parser': 12.0.3(@scalar/openapi-types@0.9.10)
       '@scalar/openapi-upgrader': 0.5.10
     transitivePeerDependencies:
       - '@scalar/openapi-types'
 
-  '@kubb/ast@0.0.0-canary-20261228202849': {}
+  '@kubb/ast@5.45.0': {}
 
-  '@kubb/build@0.0.0-canary-20261228202849':
+  '@kubb/build@5.45.0':
     dependencies:
-      '@kubb/core': 0.0.0-canary-20261228202849
+      '@kubb/core': 5.45.0
       ofetch: 1.5.1
       tsdown: 0.23.11(typescript@7.1.2)
       typescript: 7.1.2
@@ -4567,12 +4583,12 @@ snapshots:
       - unrun
       - vue-tsc
 
-  '@kubb/cli@0.0.0-canary-20261228202849(@kubb/adapter-oas@0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10))(@kubb/build@0.0.0-canary-20261228202849)(@kubb/studio@0.0.0-canary-20261228202849)':
+  '@kubb/cli@5.45.0(@kubb/adapter-oas@5.45.0(@scalar/openapi-types@0.9.10))(@kubb/build@5.45.0)(@kubb/studio@5.45.0)':
     dependencies:
       '@clack/core': 1.6.0
       '@clack/prompts': 1.9.0
       '@gunshi/plugin-dryrun': 0.37.3
-      '@kubb/core': 0.0.0-canary-20261228202849
+      '@kubb/core': 5.45.0
       '@napi-rs/keyring': 2.1.3
       chokidar: 6.0.1
       gunshi: 0.37.3
@@ -4583,52 +4599,52 @@ snapshots:
       verkit: 0.5.0
       yuku: 0.30.2
     optionalDependencies:
-      '@kubb/adapter-oas': 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
-      '@kubb/build': 0.0.0-canary-20261228202849
-      '@kubb/studio': 0.0.0-canary-20261228202849
+      '@kubb/adapter-oas': 5.45.0(@scalar/openapi-types@0.9.10)
+      '@kubb/build': 5.45.0
+      '@kubb/studio': 5.45.0
     transitivePeerDependencies:
       - '@yuku-toolchain/wasm'
 
-  '@kubb/core@0.0.0-canary-20261228202849':
+  '@kubb/core@5.45.0':
     dependencies:
-      '@kubb/ast': 0.0.0-canary-20261228202849
+      '@kubb/ast': 5.45.0
       pretty-ms: 10.0.0
       tinyexec: 1.6.0
       verkit: 0.5.0
 
-  '@kubb/kit@0.0.0-canary-20261228202849':
+  '@kubb/kit@5.45.0':
     dependencies:
-      '@kubb/ast': 0.0.0-canary-20261228202849
-      '@kubb/core': 0.0.0-canary-20261228202849
-      '@kubb/renderer-jsx': 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)
+      '@kubb/ast': 5.45.0
+      '@kubb/core': 5.45.0
+      '@kubb/renderer-jsx': 5.45.0(@kubb/ast@5.45.0)
       api-ref-bundler: 1.2.0
       js-yaml: 5.6.1
 
-  '@kubb/parser-ts@0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)(@kubb/core@0.0.0-canary-20261228202849)':
+  '@kubb/parser-ts@5.45.0(@kubb/ast@5.45.0)(@kubb/core@5.45.0)':
     dependencies:
-      '@kubb/ast': 0.0.0-canary-20261228202849
-      '@kubb/core': 0.0.0-canary-20261228202849
+      '@kubb/ast': 5.45.0
+      '@kubb/core': 5.45.0
       yuku: 0.30.2
     transitivePeerDependencies:
       - '@yuku-toolchain/wasm'
 
-  '@kubb/plugin-barrel@0.0.0-canary-20261228202849':
+  '@kubb/plugin-barrel@5.45.0':
     dependencies:
-      '@kubb/core': 0.0.0-canary-20261228202849
-      '@kubb/kit': 0.0.0-canary-20261228202849
+      '@kubb/core': 5.45.0
+      '@kubb/kit': 5.45.0
 
-  '@kubb/renderer-jsx@0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)':
+  '@kubb/renderer-jsx@5.45.0(@kubb/ast@5.45.0)':
     dependencies:
-      '@kubb/ast': 0.0.0-canary-20261228202849
+      '@kubb/ast': 5.45.0
 
-  '@kubb/schema-json@0.0.0-canary-20261228202849':
+  '@kubb/schema-json@5.45.0':
     dependencies:
-      '@kubb/kit': 0.0.0-canary-20261228202849
+      '@kubb/kit': 5.45.0
 
-  '@kubb/studio@0.0.0-canary-20261228202849':
+  '@kubb/studio@5.45.0':
     dependencies:
-      '@kubb/ast': 0.0.0-canary-20261228202849
-      '@kubb/core': 0.0.0-canary-20261228202849
+      '@kubb/ast': 5.45.0
+      '@kubb/core': 5.45.0
       capnweb: 0.13.1
       ofetch: 1.5.1
       tinyexec: 1.6.0
@@ -5806,18 +5822,18 @@ snapshots:
       json-schema: 0.4.0
       verror: 1.10.0
 
-  kubb@0.0.0-canary-20261228202849(@kubb/build@0.0.0-canary-20261228202849)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)):
+  kubb@5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
-      '@kubb/adapter-oas': 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
-      '@kubb/ast': 0.0.0-canary-20261228202849
-      '@kubb/cli': 0.0.0-canary-20261228202849(@kubb/adapter-oas@0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10))(@kubb/build@0.0.0-canary-20261228202849)(@kubb/studio@0.0.0-canary-20261228202849)
-      '@kubb/core': 0.0.0-canary-20261228202849
-      '@kubb/kit': 0.0.0-canary-20261228202849
-      '@kubb/parser-ts': 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)(@kubb/core@0.0.0-canary-20261228202849)
-      '@kubb/plugin-barrel': 0.0.0-canary-20261228202849
-      '@kubb/renderer-jsx': 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)
-      '@kubb/studio': 0.0.0-canary-20261228202849
-      unplugin-kubb: 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+      '@kubb/adapter-oas': 5.45.0(@scalar/openapi-types@0.9.10)
+      '@kubb/ast': 5.45.0
+      '@kubb/cli': 5.45.0(@kubb/adapter-oas@5.45.0(@scalar/openapi-types@0.9.10))(@kubb/build@5.45.0)(@kubb/studio@5.45.0)
+      '@kubb/core': 5.45.0
+      '@kubb/kit': 5.45.0
+      '@kubb/parser-ts': 5.45.0(@kubb/ast@5.45.0)(@kubb/core@5.45.0)
+      '@kubb/plugin-barrel': 5.45.0
+      '@kubb/renderer-jsx': 5.45.0(@kubb/ast@5.45.0)
+      '@kubb/studio': 5.45.0
+      unplugin-kubb: 5.45.0(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@kubb/build'
@@ -6488,13 +6504,13 @@ snapshots:
 
   universalify@2.0.1: {}
 
-  unplugin-kubb@0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)):
+  unplugin-kubb@5.45.0(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
-      '@kubb/adapter-oas': 0.0.0-canary-20261228202849(@scalar/openapi-types@0.9.10)
-      '@kubb/ast': 0.0.0-canary-20261228202849
-      '@kubb/core': 0.0.0-canary-20261228202849
-      '@kubb/parser-ts': 0.0.0-canary-20261228202849(@kubb/ast@0.0.0-canary-20261228202849)(@kubb/core@0.0.0-canary-20261228202849)
-      '@kubb/plugin-barrel': 0.0.0-canary-20261228202849
+      '@kubb/adapter-oas': 5.45.0(@scalar/openapi-types@0.9.10)
+      '@kubb/ast': 5.45.0
+      '@kubb/core': 5.45.0
+      '@kubb/parser-ts': 5.45.0(@kubb/ast@5.45.0)(@kubb/core@5.45.0)
+      '@kubb/plugin-barrel': 5.45.0
       jiti: 2.7.0
       unplugin: 3.8.0(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       yuku: 0.30.2
