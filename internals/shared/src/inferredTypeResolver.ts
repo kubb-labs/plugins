@@ -18,8 +18,10 @@ export function createInferredTypeResolver<TResolver>(resolver: InferredSchemaRe
 
   return {
     ...resolver,
-    // A spread drops class methods, and `file` reads private fields. `memo` gets its own key space, apart from the schema names.
+    name: (name: string) => type(resolver.name(name)),
+    // A spread drops class methods, and these two read private fields. `memo` gets its own key space, apart from the schema names.
     file: resolver.file.bind(resolver),
+    resolveName: resolver.resolveName.bind(resolver),
     memo: (key: string, compute: () => unknown) => resolver.memo(`shared:inferredTypes:${key}`, compute),
     param: {
       name: (node: ast.OperationNode, p: ast.ParameterNode) => type(resolver.param.name(node, p)),
