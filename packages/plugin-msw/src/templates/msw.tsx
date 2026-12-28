@@ -1,5 +1,5 @@
 import { ast } from '@internals/ast'
-import { getEnumNames } from '@internals/shared'
+import { getEnumNames, getSchemaOptions } from '@internals/shared'
 import { code, defineTemplate } from '@kubb/kit'
 import { pluginFakerName } from '@kubb/plugin-faker'
 import { enumTypeName, pluginTsName } from '@kubb/plugin-ts'
@@ -37,8 +37,9 @@ export const mswOperation = defineTemplate<PluginMsw>({
     const referencedNames = ast.http.responses.getImportedNames(node.responses)
     const enumOptions = pluginTs.options?.enum
     const enumNames = getEnumNames(pluginTs.options?.macros)
+    const schemaOptions = getSchemaOptions({ resolver: tsResolver, options: pluginTs.options })
     const hasResponseNameCollision = referencedNames.some((name) => {
-      return enumTypeName({ resolver: tsResolver, name, enumOptions, isEnum: enumNames.has(name) }) === responseType.name
+      return enumTypeName({ resolver: tsResolver, name, enumOptions, isEnum: enumNames.has(name), schemaOptions }) === responseType.name
     })
     // One helper per documented status, a range such as `4xx` included. `default` has no status to mock,
     // and the Fetch `Response` constructor rejects a `1xx` status.

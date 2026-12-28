@@ -1,9 +1,9 @@
 import { ast } from '@internals/ast'
 import { createRequire } from 'node:module'
-import { getEnumNames } from '@internals/shared'
-import { definePrinter, Diagnostics, type PrinterFactory } from '@kubb/kit'
+import { getEnumNames, getSchemaOptions } from '@internals/shared'
+import { definePrinter, Diagnostics, type NormalizedPlugin, type PrinterFactory } from '@kubb/kit'
 import * as factory from '../factory.ts'
-import type { PluginTs, ResolvedEnumOptions, ResolverTs } from '../types.ts'
+import type { PluginTs, ResolvedEnumOptions, ResolverTs, SchemaOptions } from '../types.ts'
 import { buildPropertyJSDocComments, enumTypeName, findDiscriminantEnum, isInlineConstEnum } from '../utils.ts'
 
 const { isNonNullable } = factory
@@ -114,6 +114,11 @@ export type PrinterTsOptions = {
    */
   enumSchemaNames?: ReadonlySet<string>
   /**
+   * The options each schema is written with, by schema name, so a reference to an enum that an `override` changes uses the
+   * name its file exports. Without it, every reference uses `enum`.
+   */
+  schemaOptions?: SchemaOptions
+  /**
    * Custom handler map for node type overrides.
    */
   nodes?: PrinterTsNodes
@@ -130,7 +135,13 @@ function findPrintableDiscriminant({
   options: PrinterTsOptions
 }) {
   if (options.nodes?.object || options.nodes?.enum) return undefined
-  const found = findDiscriminantEnum({ member, siblings, enumOptions: options.enum, enumSchemaNames: options.enumSchemaNames })
+  const found = findDiscriminantEnum({
+    member,
+    siblings,
+    enumOptions: options.enum,
+    enumSchemaNames: options.enumSchemaNames,
+    schemaOptions: options.schemaOptions,
+  })
   const refName = found && ast.ref.getName(found.enumRef)
 
   return found && refName ? { ...found, refName } : undefined
@@ -155,10 +166,10 @@ function printDiscriminantAsEnumMember({
   const found = findPrintableDiscriminant({ member, siblings, options })
   if (!found) return null
 
-  const typeName = enumTypeName({ resolver: options.resolver, name: found.refName, enumOptions: options.enum, isEnum: true })
+  const typeName = enumTypeName({ resolver: options.resolver, name: found.refName, enumOptions: found.enumOptions, isEnum: true })
   const type = factory.createUnionDeclaration({
     nodes: found.keys.map((key) =>
-      factory.createEnumMemberTypeNode({ typeName, memberName: factory.enumMemberName({ key, typeName, keyCasing: options.enum.keyCasing }) }),
+      factory.createEnumMemberTypeNode({ typeName, memberName: factory.enumMemberName({ key, typeName, keyCasing: found.enumOptions.keyCasing }) }),
     ),
   })
   if (!type) return null
@@ -325,6 +336,7 @@ export const printerTs = definePrinter<PrinterTsFactory>((options) => {
               name: refName,
               enumOptions: this.options.enum,
               isEnum: !!this.options.enumSchemaNames?.has(refName),
+              schemaOptions: this.options.schemaOptions,
             })
           : refName
 
@@ -480,6 +492,7 @@ export const createPrinterTs: PrinterFactory<PluginTs> = (ctx) => {
     syntaxType,
     resolver: ctx.resolver,
     enumSchemaNames: getEnumNames(ctx.options.macros),
+    schemaOptions: getSchemaOptions({ resolver: ctx.resolver, options: (ctx.plugin as NormalizedPlugin<PluginTs>).options }),
     nodes: printer?.nodes,
   })
 }

@@ -3,7 +3,7 @@ import { buildOptionsSchema, buildResponses, getEnumNames, requirePrinter, resol
 import { defineTemplate } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { Type } from '../components/Type.tsx'
-import type { PluginTs, ResolvedEnumOptions } from '../types'
+import type { PluginTs, ResolvedEnumOptions, SchemaOptions } from '../types'
 import { buildParams, buildResponseComments, collectDiscriminantEnumRefs, enumTypeName, isInlineConstEnum, resolveInlineEnumNames } from '../utils.ts'
 
 /**
@@ -13,12 +13,14 @@ function withDiscriminantEnumRefs({
   node,
   enumOptions,
   enumSchemaNames,
+  schemaOptions,
 }: {
   node: ast.SchemaNode
   enumOptions: ResolvedEnumOptions
   enumSchemaNames: ReadonlySet<string>
+  schemaOptions: SchemaOptions | undefined
 }): ast.SchemaNode {
-  const refs = collectDiscriminantEnumRefs({ node, enumOptions, enumSchemaNames })
+  const refs = collectDiscriminantEnumRefs({ node, enumOptions, enumSchemaNames, schemaOptions })
 
   return refs.length ? ast.factory.createSchema({ type: 'intersection', members: [node, ...refs] }) : node
 }
@@ -32,9 +34,12 @@ function withDiscriminantEnumRefs({
 export const typeSchema = defineTemplate<PluginTs>({
   kind: ast.node.kinds.schema,
   render(node, ctx) {
-    const { enum: enumOptions, output, group } = ctx.options
+    const { output, group } = ctx.options
     const { resolver, root } = ctx
     const printer = requirePrinter(ctx)
+    const { schemaOptions } = printer.options
+    // The files that use this schema read the same lookup, so they import the names this file exports.
+    const { enum: enumOptions } = schemaOptions?.get(node.name ?? '') ?? ctx.options
 
     if (enumOptions.type !== 'inlineLiteral') node = resolveInlineEnumNames({ node, owner: node.name ?? '', resolver, enumOptions })
     if (!node.name) {
@@ -43,10 +48,10 @@ export const typeSchema = defineTemplate<PluginTs>({
     // Enum schema names, so the ref handler and the imports
     // name callback can use the suffixed type name (e.g. `StatusKey`) for those refs.
     const enumSchemaNames = getEnumNames(ctx.options.macros)
-    const importName = (schemaName: string) => enumTypeName({ resolver, name: schemaName, enumOptions, isEnum: enumSchemaNames.has(schemaName) })
+    const importName = (schemaName: string) => enumTypeName({ resolver, name: schemaName, enumOptions, isEnum: enumSchemaNames.has(schemaName), schemaOptions })
 
     const imports = resolver.imports({
-      node: withDiscriminantEnumRefs({ node, enumOptions, enumSchemaNames }),
+      node: withDiscriminantEnumRefs({ node, enumOptions, enumSchemaNames, schemaOptions }),
       root,
       output,
       group: group ?? undefined,
@@ -63,7 +68,7 @@ export const typeSchema = defineTemplate<PluginTs>({
       file: ctx.file(node),
     } as const
 
-    const schemaPrinter = printer.with({ name: meta.name, description: node.description })
+    const schemaPrinter = printer.with({ name: meta.name, description: node.description, enum: enumOptions })
 
     return (
       <File {...meta.file}>
@@ -82,6 +87,7 @@ export const typeOperation = defineTemplate<PluginTs>({
     const { enum: enumOptions, group, output, operations } = ctx.options
     const { resolver, root } = ctx
     const printer = requirePrinter(ctx)
+    const { schemaOptions } = printer.options
     // A single output file also holds the schemas, so marking it inline would drop them. Operation types stay exported there.
     const inline = operations === 'inline' && output.mode !== 'file'
 
@@ -92,7 +98,7 @@ export const typeOperation = defineTemplate<PluginTs>({
     // Enum schema names, so the ref handler and the imports
     // name callback can use the suffixed type name (e.g. `StatusKey`) for those refs.
     const enumSchemaNames = getEnumNames(ctx.options.macros)
-    const importName = (schemaName: string) => enumTypeName({ resolver, name: schemaName, enumOptions, isEnum: enumSchemaNames.has(schemaName) })
+    const importName = (schemaName: string) => enumTypeName({ resolver, name: schemaName, enumOptions, isEnum: enumSchemaNames.has(schemaName), schemaOptions })
     const inlinePrinter = inline ? printer : null
 
     function renderSchemaType({
@@ -110,7 +116,7 @@ export const typeOperation = defineTemplate<PluginTs>({
       if (!inline && enumOptions.type !== 'inlineLiteral') schema = resolveInlineEnumNames({ node: schema, owner: node.operationId, resolver, enumOptions })
 
       const imports = resolver.imports({
-        node: withDiscriminantEnumRefs({ node: schema, enumOptions, enumSchemaNames }),
+        node: withDiscriminantEnumRefs({ node: schema, enumOptions, enumSchemaNames, schemaOptions }),
         root,
         output,
         group: group ?? undefined,

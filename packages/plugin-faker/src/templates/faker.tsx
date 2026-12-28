@@ -1,5 +1,5 @@
 import { ast } from '@internals/ast'
-import { getPerContentTypeName, requirePrinter, resolveContentTypeVariants, toResponseContent } from '@internals/shared'
+import { getPerContentTypeName, getSchemaOptions, requirePrinter, resolveContentTypeVariants, toResponseContent } from '@internals/shared'
 import { jsDocEscape } from '@internals/utils'
 import { createImportAliases, filterUsedImports } from '../utils/imports.ts'
 import { defineTemplate } from '@kubb/kit'
@@ -41,7 +41,13 @@ export const fakerSchema = defineTemplate<PluginFaker>({
 
     const schemaName = node.name
     const isEnumSchema = !!ast.schema.narrow(node, ast.schema.types.enum)
-    const schemaTypeName = enumTypeName({ resolver: tsResolver, name: schemaName, enumOptions: pluginTs.options?.enum, isEnum: isEnumSchema })
+    const schemaTypeName = enumTypeName({
+      resolver: tsResolver,
+      name: schemaName,
+      enumOptions: pluginTs.options?.enum,
+      isEnum: isEnumSchema,
+      schemaOptions: getSchemaOptions({ resolver: tsResolver, options: pluginTs.options }),
+    })
     const types = ctx.from(pluginTsName)
     const meta = {
       name: ctx.resolver.name(schemaName),

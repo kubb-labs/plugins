@@ -32,6 +32,7 @@ export type { ResponseStream } from './operation.ts'
 export { requirePrinter } from './printer.ts'
 export type { RequirePrinterContext } from './printer.ts'
 export { getCircularNames, getEnumNames, memoName, namedFile, resolveOperationName } from './resolver.ts'
+export { getSchemaOptions } from './schemaOptions.ts'
 export {
   defaultLiteral,
   formatDefault,
