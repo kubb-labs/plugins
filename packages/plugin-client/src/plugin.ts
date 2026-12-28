@@ -1,4 +1,4 @@
-import { addMacro, addTemplate, defineExtension, setOptions, setResolver } from '@kubb/kit'
+import { defineExtension, type PluginParts } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { createClientTemplates } from './templates/client.tsx'
@@ -25,17 +25,16 @@ export const pluginClient = defineExtension<PluginClient>({
   kind: 'plugin',
   meta: { name: pluginClientName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: clientDependencies,
-  setup(options) {
+  setup(options): PluginParts<PluginClient> {
     // The shared defaults, except that a client module the application owns returns the body by default.
     const resolved = resolveClientOptions({ ...options, returnType: options.returnType ?? 'plain' })
 
-    setResolver(resolved.resolver)
-    addMacro(...defaultMacros, ...(options.macros ?? []))
-    for (const template of createClientTemplates<PluginClient>()) {
-      addTemplate(template)
+    return {
+      options: { ...resolved, importPath: options.importPath },
+      resolver: resolved.resolver,
+      macros: [...defaultMacros, ...(options.macros ?? [])],
+      templates: createClientTemplates<PluginClient>(),
     }
-
-    setOptions<PluginClient>({ ...resolved, importPath: options.importPath })
   },
 })
 

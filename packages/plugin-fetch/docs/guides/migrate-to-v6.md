@@ -59,7 +59,7 @@ Use [What to change](#what-to-change), then check the [behavior changes](#behavi
 | `clients/payment/` for tag `payment` with `parent: store`                        | `clients/store/payment/`. To keep one folder per tag, pass `group: { type: 'tag', name: ({ group }) => group }`.                                                                                                                         |
 | `types/Point.ts` for operation `point` next to schema `Point`                    | `types/PointOperation.ts`, whenever a schema file has the same name, in any case.                                                                                                                                                        |
 | `new pet(config)` with `sdk` and `group: { type: 'tag' }`                        | `new PetClient(config)`. Files and root class fields, such as `pet`, stay the same.                                                                                                                                                      |
-| `clientGenerator` from `@kubb/plugin-fetch`                                      | Removed. Build on `setupClient` and `clientDependencies` from `@kubb/plugin-client`.                                                                                                                                                     |
+| `clientGenerator` from `@kubb/plugin-fetch`                                      | Removed. Build on `clientParts` and `clientDependencies` from `@kubb/plugin-client`.                                                                                                                                                     |
 
 ## Media types
 

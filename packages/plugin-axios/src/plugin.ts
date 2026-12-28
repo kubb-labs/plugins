@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url'
-import { defineExtension, setOptions } from '@kubb/kit'
-import { clientDependencies, resolveClientOptions, setupClient } from '@kubb/plugin-client'
+import { defineExtension, type PluginParts } from '@kubb/kit'
+import { clientDependencies, clientParts, resolveClientOptions } from '@kubb/plugin-client'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import type { PluginAxios } from './types.ts'
@@ -37,10 +37,13 @@ export const pluginAxios = defineExtension<PluginAxios>({
   kind: 'plugin',
   meta: { name: pluginAxiosName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: clientDependencies,
-  setup(options) {
-    const resolved = resolveClientOptions(options)
-    setupClient({ resolved, macros: options.macros, client: fileURLToPath(new URL('../templates/client.ts', import.meta.url)) })
-    setOptions<PluginAxios>(resolved)
+  setup(options, { config }): PluginParts<PluginAxios> {
+    return clientParts({
+      config,
+      resolved: resolveClientOptions(options),
+      macros: options.macros,
+      client: fileURLToPath(new URL('../templates/client.ts', import.meta.url)),
+    })
   },
 })
 
