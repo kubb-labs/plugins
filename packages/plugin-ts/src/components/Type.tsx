@@ -30,13 +30,19 @@ export function Type({ name, node, printer, enum: enumOptions, resolver, inline 
       .with({ name: undefined })
       .print(withoutEnums)
       ?.replace(/\/\*\*[\s\S]*?\*\/\s*/g, '')
+    const imports = printer.drainImports()
     if (!expression) return
 
     // The operation file is `inline`, so it is never written and importers take this body in place of the name.
     return (
-      <TypeDeclaration export name={name}>
-        {expression}
-      </TypeDeclaration>
+      <>
+        {imports.map((imp) => (
+          <File.Import key={[name, imp.path].join('-')} names={ast.file.getNames(imp)} path={imp.path} root={imp.root} />
+        ))}
+        <TypeDeclaration export name={name}>
+          {expression}
+        </TypeDeclaration>
+      </>
     )
   }
 

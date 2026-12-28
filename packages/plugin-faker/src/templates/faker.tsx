@@ -1,7 +1,7 @@
 import { ast } from '@internals/ast'
-import { getPerContentTypeName, requirePrinter, resolveContentTypeVariants, toResponseContent } from '@internals/shared'
+import { getPerContentTypeName, requirePrinter, resolveContentTypeVariants, toResponseContent, withMissingImports } from '@internals/shared'
 import { jsDocEscape } from '@internals/utils'
-import { createImportAliases, filterUsedImports } from '../utils/imports.ts'
+import { createImportAliases } from '../utils/imports.ts'
 import { defineTemplate } from '@kubb/kit'
 import { buildParams, enumTypeName, pluginTsName } from '@kubb/plugin-ts'
 import { File, Function, Raw } from '@kubb/renderer-jsx'
@@ -15,7 +15,6 @@ type RenderUnit = {
   typeName: string
   description?: string
   keysToOmit?: Array<string> | null
-  skipImportNames?: Array<string>
   /** Factories a union unit picks one of. */
   factories?: Array<RenderUnit>
 }
@@ -29,7 +28,7 @@ type RenderUnit = {
 export const fakerSchema = defineTemplate<PluginFaker>({
   kind: ast.node.kinds.schema,
   render(node, ctx) {
-    const { output, group, dateParser, regexGenerator, seed, locale, typeMode } = ctx.options
+    const { dateParser, regexGenerator, seed, locale, typeMode } = ctx.options
     const printer = requirePrinter(ctx)
 
     if (!node.name) {
@@ -48,8 +47,13 @@ export const fakerSchema = defineTemplate<PluginFaker>({
       typeName: schemaTypeName,
     } as const
     const canOverride = canOverrideSchema(node)
-    const printerInstance = printer.with({ schemaName, typeName: meta.typeName })
-    const fakerText = printerInstance.print(node) ?? 'undefined'
+    const printerInstance = withMissingImports({
+      ctx,
+      node,
+      printer: printer.with({ schemaName, typeName: meta.typeName }),
+      toNames: (name) => [ctx.resolver.name(name)],
+      filePath: meta.file.path,
+    })
     const typeReference = resolveTypeReference({
       node,
       canOverride,
@@ -57,9 +61,6 @@ export const fakerSchema = defineTemplate<PluginFaker>({
       type: types.ref(node, meta.typeName),
       filePath: meta.file.path,
     })
-
-    const imports = ctx.resolver.imports({ node, root: ctx.root, output, group: group ?? undefined, checks: true })
-    const usedImports = filterUsedImports(imports, fakerText)
 
     return (
       <File {...meta.file}>
@@ -70,9 +71,6 @@ export const fakerSchema = defineTemplate<PluginFaker>({
         {regexGenerator === 'randexp' && <File.Import names={[{ name: 'default', alias: 'RandExp', space: 'value' }]} path={'randexp'} />}
         {dateParser !== 'faker' && <File.Import names={[{ name: 'default', alias: dateParserName(dateParser), space: 'value' }]} path={dateParser} />}
         {typeReference.import && <File.Import names={ast.imports.asType(typeReference.import)} root={meta.file.path} path={typeReference.import.path} />}
-        {usedImports.map((imp, index) => (
-          <File.Import key={index} names={ast.file.getNames(imp)} root={meta.file.path} path={imp.path} />
-        ))}
         {seed !== undefined ? <Raw name="faker-seed">{`faker.seed(${JSON.stringify(seed)})`}</Raw> : undefined}
         <Faker
           name={meta.name}
@@ -91,7 +89,7 @@ export const fakerSchema = defineTemplate<PluginFaker>({
 export const fakerOperation = defineTemplate<PluginFaker>({
   kind: ast.node.kinds.operation,
   render(node, ctx) {
-    const { output, group, dateParser, regexGenerator, seed, locale, typeMode } = ctx.options
+    const { dateParser, regexGenerator, seed, locale, typeMode } = ctx.options
     ctx.requirePlugin(pluginTsName)
     const printer = requirePrinter(ctx)
 
@@ -180,13 +178,7 @@ export const fakerOperation = defineTemplate<PluginFaker>({
       file: ctx.file(node),
     } as const
 
-    function resolveMockImports(schema: ast.SchemaNode) {
-      return ctx.resolver
-        .imports({ node: schema, root: ctx.root, output, group: group ?? undefined, checks: true })
-        .filter((entry) => entry.path !== meta.file.path)
-    }
-
-    function renderEntry({ schema, name, typeName, description, keysToOmit, skipImportNames = [], factories }: RenderUnit) {
+    function renderEntry({ schema, name, typeName, description, keysToOmit, factories }: RenderUnit) {
       if (!schema) {
         return null
       }
@@ -200,11 +192,16 @@ export const fakerOperation = defineTemplate<PluginFaker>({
       }
 
       const canOverride = canOverrideSchema(schema)
-      const printerInstance = printer.with({ schemaName: name, typeName, nestedInObject: !!keysToOmit?.length })
+      const printerInstance = withMissingImports({
+        ctx,
+        node: schema,
+        printer: printer.with({ schemaName: name, typeName, nestedInObject: !!keysToOmit?.length, localNames: localHelperNames }),
+        toNames: (schemaName) => [ctx.resolver.name(schemaName)],
+        filePath: meta.file.path,
+      })
       const fakerText = printerInstance.print(schema) ?? 'undefined'
-      const usedImports = filterUsedImports(resolveMockImports(schema), fakerText, skipImportNames)
-      const importAliases = createImportAliases({ imports: usedImports, reservedNames: localHelperNames })
-      const { imports } = importAliases
+      // The printer gives its own imports an alias. This renames the ones that a `printer.nodes` handler leaves out.
+      const importAliases = createImportAliases({ imports: printerInstance.drainImports(), reservedNames: localHelperNames })
       const rewrittenFakerText = importAliases.rewrite(fakerText)
       const typeReference = resolveTypeReference({
         node: schema,
@@ -217,15 +214,12 @@ export const fakerOperation = defineTemplate<PluginFaker>({
       return (
         <>
           {typeReference.import && <File.Import names={ast.imports.asType(typeReference.import)} root={meta.file.path} path={typeReference.import.path} />}
-          {imports.map((imp, index) => (
-            <File.Import key={index} names={ast.file.getNames(imp)} root={meta.file.path} path={imp.path} />
-          ))}
           <Faker
             name={name}
             typeName={typeReference.typeName}
             description={description}
             node={schema}
-            printer={{ ...printerInstance, print: () => rewrittenFakerText }}
+            printer={{ ...printerInstance, print: () => rewrittenFakerText, drainImports: () => importAliases.imports }}
             canOverride={canOverride}
             typeMode={typeMode}
             keysToOmit={keysToOmit}
@@ -293,7 +287,6 @@ export const fakerOperation = defineTemplate<PluginFaker>({
           schema: responseUnionSchema,
           name: responseName,
           typeName: tsResolver.response.response(node),
-          skipImportNames: responseUnits.map((unit) => unit.name),
           factories: statusMembers.length && statusUnits.length === statusMembers.length ? statusUnits : undefined,
         })}
       </File>

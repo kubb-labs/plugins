@@ -4,32 +4,6 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
-function getImportNames(entry: ast.ImportNode): Array<string> {
-  return ast.file.getNames(entry).map((item) => item.alias ?? item.name)
-}
-
-/**
- * Keeps the imports whose names `text` calls, as `name(` or `name<`, minus `skipImportNames`.
- */
-export function filterUsedImports(imports: Array<ast.ImportNode>, text: string, skipImportNames: Array<string> = []): Array<ast.ImportNode> {
-  const skip = new Set(skipImportNames)
-  // One scan of `text` instead of a new RegExp per import name. Generated helpers can use explicit
-  // type arguments, such as `createPet<object>()`.
-  const called = new Set(text.match(/\b\w+(?=\s*[<(])/g))
-
-  return imports.filter((entry) => {
-    const names = getImportNames(entry)
-
-    return names.some((name) => {
-      if (skip.has(name)) {
-        return false
-      }
-
-      return /^\w+$/.test(name) ? called.has(name) : new RegExp(`\\b${escapeRegExp(name)}\\b(?=\\s*[<(])`).test(text)
-    })
-  })
-}
-
 export type ImportAliasesOptions = {
   imports: Array<ast.ImportNode>
   reservedNames: Iterable<string>

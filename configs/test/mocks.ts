@@ -189,7 +189,7 @@ function withPrinter<TOptions extends PluginType>(ctx: PrinterContext<TOptions>,
 
 function createMockedPluginContext<TOptions extends PluginType>(opts: RenderTemplateOptions<TOptions>): Omit<TemplateContext<TOptions>, 'options' | 'printer'> {
   // A real build registers the plugin under test, so it can look itself up by name.
-  const getPlugin = (name: string) => opts.driver.getPlugin(name) ?? (name === opts.plugin.name ? opts.plugin : undefined)
+  const getPlugin = (name: string) => (name === opts.plugin.name ? opts.plugin : opts.driver.getPlugin(name))
   return {
     config: opts.config,
     root: resolve(opts.config.root, opts.config.output.path),
@@ -197,7 +197,7 @@ function createMockedPluginContext<TOptions extends PluginType>(opts: RenderTemp
     resolver: opts.resolver,
     plugin: opts.plugin,
     getPlugin,
-    getResolver: (name: string) => opts.driver.getResolver(name) ?? (name === opts.plugin.name ? opts.resolver : undefined),
+    getResolver: (name: string) => (name === opts.plugin.name ? opts.resolver : opts.driver.getResolver(name)),
     requirePlugin: (pluginName: string) => {
       const plugin = getPlugin(pluginName)
       if (!plugin) throw pluginNotFoundError({ pluginName, requiredBy: opts.plugin.name })
@@ -232,7 +232,9 @@ export async function renderTemplate<TOptions extends PluginType>(
   const transformed = Array.isArray(node) ? ast.factory.createOperations({ operations: node.map(apply) }) : apply(node)
   const render = template.render as (node: unknown, ctx: TemplateContext<TOptions>) => unknown
   const result = await render(transformed, ctx)
-  await opts.driver.fileManager.dispatch({ result, renderer: isKubbElement(result) ? jsxRenderer : null })
+  // The files that `ctx.from` named, under kit's memo key.
+  const generatedPaths = opts.driver.memo.get('kit:from:paths') as ReadonlySet<string> | undefined
+  await opts.driver.fileManager.dispatch({ result, renderer: isKubbElement(result) ? () => jsxRenderer({ generatedPaths }) : null })
 }
 
 async function matchFilesBase(

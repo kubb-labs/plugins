@@ -1,7 +1,7 @@
 import { ast } from '@internals/ast'
 import { createRequire } from 'node:module'
-import { getEnumNames } from '@internals/shared'
-import { definePrinter, Diagnostics, type PrinterFactory } from '@kubb/kit'
+import { getEnumNames, hasCustomImports } from '@internals/shared'
+import { definePrinter, Diagnostics, type From, type PrinterFactory } from '@kubb/kit'
 import * as factory from '../factory.ts'
 import type { GetEnumOptions, PluginTs, ResolvedEnumOptions, ResolverTs } from '../types.ts'
 import { buildPropertyJSDocComments, enumTypeName, findDiscriminantEnum, isInlineConstEnum } from '../utils.ts'
@@ -110,6 +110,10 @@ export type PrinterTsOptions = {
    */
   resolver: ResolverTs
   /**
+   * Names a schema with its import, for the `ref` handler. Pass `ctx.from()` in the plugin's `printer` factory. Without it, the printer adds no imports.
+   */
+  from?: From<ResolverTs>
+  /**
    * Schema names that represent enums for suffixed key references.
    */
   enumSchemaNames?: ReadonlySet<string>
@@ -148,6 +152,15 @@ function findPrintableDiscriminant({
 }
 
 /**
+ * The import of the type that `schemaName` is referenced by. A schema's file can export it under another name, such as `StatusKey`.
+ */
+function toTypeImport({ schemaName, typeName, from }: { schemaName: string; typeName: string; from: From<ResolverTs> | undefined }): ast.ImportNode | null {
+  const path = from?.resolver.name(schemaName).import?.path
+
+  return path ? ast.factory.createImport({ names: [{ name: typeName, space: 'type' }], path }) : null
+}
+
+/**
  * Prints the discriminant member of a discriminated union intersection, such as `Cat & { petType: 'cat' }`, with enum
  * members (`{ petType: PetType.cat }`) when a sibling declares that property as a TypeScript `enum`. A string literal
  * intersected with an enum is `never`, an enum member is not.
@@ -158,10 +171,12 @@ function printDiscriminantAsEnumMember({
   member,
   siblings,
   options,
+  addImport,
 }: {
   member: ast.SchemaNode
   siblings: ReadonlyArray<ast.SchemaNode>
   options: PrinterTsOptions
+  addImport: (node: ast.ImportNode) => void
 }): factory.TsNode | null {
   const found = findPrintableDiscriminant({ member, siblings, options })
   if (!found) return null
@@ -173,6 +188,8 @@ function printDiscriminantAsEnumMember({
     ),
   })
   if (!type) return null
+  const typeImport = toTypeImport({ schemaName: found.refName, typeName, from: options.from })
+  if (typeImport) addImport(typeImport)
 
   const propertyNode = factory.createPropertySignature({
     questionToken: false,
@@ -338,6 +355,8 @@ export const printerTs = definePrinter<PrinterTsFactory>((options) => {
               isEnum: !!this.options.enumSchemaNames?.has(refName),
             })
           : refName
+        const typeImport = node.ref ? toTypeImport({ schemaName: refName, typeName: name, from: this.options.from }) : null
+        if (typeImport) this.import(typeImport)
 
         return factory.createTypeReferenceNode(name)
       },
@@ -391,7 +410,8 @@ export const printerTs = definePrinter<PrinterTsFactory>((options) => {
       },
       intersection(node) {
         const members = node.members ?? []
-        const print = (member: ast.SchemaNode) => printDiscriminantAsEnumMember({ member, siblings: members, options: this.options }) ?? this.transform(member)
+        const print = (member: ast.SchemaNode) =>
+          printDiscriminantAsEnumMember({ member, siblings: members, options: this.options, addImport: this.import }) ?? this.transform(member)
 
         return factory.createIntersectionDeclaration({ nodes: factory.buildMemberNodes(members, print) })
       },
@@ -490,6 +510,7 @@ export const createPrinterTs: PrinterFactory<PluginTs> = (ctx) => {
     enum: enumOptions,
     syntaxType,
     resolver: ctx.resolver,
+    from: hasCustomImports(ctx.resolver) ? undefined : ctx.from(),
     enumSchemaNames: getEnumNames({ ctx, macros: ctx.options.macros }),
     nodes: printer?.nodes,
   })

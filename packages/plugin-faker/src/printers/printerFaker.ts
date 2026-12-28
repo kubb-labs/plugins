@@ -1,7 +1,7 @@
 import { ast } from '@internals/ast'
 import { buildObject, objectKey, toRegExpString } from '@internals/utils'
-import { getCircularNames } from '@internals/shared'
-import { definePrinter, Diagnostics, type PrinterFactory, text } from '@kubb/kit'
+import { getCircularNames, hasCustomImports } from '@internals/shared'
+import { definePrinter, Diagnostics, type From, type PrinterFactory, text } from '@kubb/kit'
 import type { PluginFaker, ResolverFaker } from '../types.ts'
 import { canOverrideSchema, dateParserName, isObjectSchema } from '../utils.ts'
 
@@ -36,6 +36,14 @@ export type PrinterFakerOptions = {
   dateParser?: PluginFaker['resolvedOptions']['dateParser']
   regexGenerator?: PluginFaker['resolvedOptions']['regexGenerator']
   resolver: ResolverFaker
+  /**
+   * Names a schema with its import, for the `ref` handler. Pass `ctx.from()` in the plugin's `printer` factory. Without it, the printer adds no imports.
+   */
+  from?: From<ResolverFaker>
+  /**
+   * The factories of the file itself. An imported factory with one of these names is imported and called as `${name}Schema`.
+   */
+  localNames?: ReadonlySet<string>
   typeName?: string
   schemaName?: string
   nestedInObject?: boolean
@@ -71,6 +79,27 @@ const integerFormats: ReadonlySet<string> = new Set(['int32', 'int64', 'uint64']
 const maxInt32 = 2_147_483_647
 // The largest value of a 32-bit format, which faker's default `max` exceeds.
 const maxValueByFormat: Record<string, number> = { int32: maxInt32, uint32: 4_294_967_295 }
+
+/**
+ * The name to call the factory of a schema by, with its import added.
+ */
+function resolveImportedName({
+  refName,
+  options,
+  addImport,
+}: {
+  refName: string
+  options: PrinterFakerOptions
+  addImport: (node: ast.ImportNode) => void
+}): string {
+  const target = options.from?.resolver.name(refName)
+  if (!target?.import) return options.resolver.name(refName)
+
+  const alias = options.localNames?.has(target.name) ? `${target.name}Schema` : undefined
+  addImport(ast.factory.createImport({ names: [{ name: target.name, alias, space: 'value' }], path: target.import.path }))
+
+  return alias ?? target.name
+}
 
 // A ref back into its own cycle is left empty, so a mock of a recursive schema is finite and can be serialized.
 function isCyclicRef(node: ast.SchemaNode, { schemaName, cyclicSchemas }: PrinterFakerOptions): boolean {
@@ -350,7 +379,7 @@ export const printerFaker: (options: PrinterFakerOptions) => ast.Printer<Printer
 
         // Internal helper refs (for generated response/data helpers) are already
         // emitted with resolver output and should not be transformed twice.
-        const resolvedName = node.ref ? this.options.resolver.name(refName) : refName
+        const resolvedName = node.ref ? resolveImportedName({ refName, options: this.options, addImport: this.import }) : refName
 
         if (!this.options.nestedInObject && canOverrideSchema(ast.ref.getSchema(node))) {
           return `${resolvedName}(data)`
@@ -526,5 +555,12 @@ export const printerFaker: (options: PrinterFakerOptions) => ast.Printer<Printer
  */
 export const createPrinterFaker: PrinterFactory<PluginFaker> = (ctx) => {
   const { dateParser, regexGenerator, printer } = ctx.options
-  return printerFaker({ resolver: ctx.resolver, dateParser, regexGenerator, nodes: printer?.nodes, cyclicSchemas: getCircularNames(ctx) })
+  return printerFaker({
+    resolver: ctx.resolver,
+    from: hasCustomImports(ctx.resolver) ? undefined : ctx.from(),
+    dateParser,
+    regexGenerator,
+    nodes: printer?.nodes,
+    cyclicSchemas: getCircularNames(ctx),
+  })
 }

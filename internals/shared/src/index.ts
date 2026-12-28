@@ -3,7 +3,7 @@ export type { ConditionExpressionOptions, ContainsCount, TypeGuards } from './ch
 export { createSchemaResolver } from './schemaResolver.ts'
 export { createInferredTypeResolver } from './inferredTypeResolver.ts'
 export type { InferredSchemaResolver } from './inferredTypeResolver.ts'
-export { collectDirectionalRefNames, containsDirectionalNode, variesByDirection } from './direction.ts'
+export { containsDirectionalNode, variesByDirection } from './direction.ts'
 export {
   buildClientOptionType,
   buildContentTypeEntries,
@@ -29,6 +29,8 @@ export {
   toResponseContent,
 } from './operation.ts'
 export type { ResponseStream } from './operation.ts'
+export { hasCustomImports, withMissingImports } from './missingImports.ts'
+export type { WithMissingImportsOptions } from './missingImports.ts'
 export { requirePrinter } from './printer.ts'
 export type { RequirePrinterContext } from './printer.ts'
 export { getCircularNames, getEnumNames, memoName, namedFile, resolveOperationName } from './resolver.ts'
