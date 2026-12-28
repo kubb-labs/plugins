@@ -30,7 +30,6 @@ export const fakerSchema = defineTemplate<PluginFaker>({
   kind: ast.node.kinds.schema,
   render(node, ctx) {
     const { output, group, dateParser, regexGenerator, seed, locale, typeMode } = ctx.options
-    const pluginTs = ctx.requirePlugin(pluginTsName)
     const printer = requirePrinter(ctx)
 
     if (!node.name) {
@@ -41,8 +40,8 @@ export const fakerSchema = defineTemplate<PluginFaker>({
 
     const schemaName = node.name
     const isEnumSchema = !!ast.schema.narrow(node, ast.schema.types.enum)
-    const schemaTypeName = enumTypeName({ resolver: tsResolver, name: schemaName, enumOptions: pluginTs.options?.enum, isEnum: isEnumSchema })
     const types = ctx.from(pluginTsName)
+    const schemaTypeName = enumTypeName({ resolver: tsResolver, name: schemaName, enumOptions: types.options(schemaName)?.enum, isEnum: isEnumSchema })
     const meta = {
       name: ctx.resolver.name(schemaName),
       file: ctx.file(node),

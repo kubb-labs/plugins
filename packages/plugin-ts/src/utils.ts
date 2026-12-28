@@ -2,7 +2,7 @@ import { ast } from '@internals/ast'
 import { jsDocEscape } from '@internals/utils'
 import { text } from '@kubb/kit'
 import { resolveEnumNames } from './components/Enum.tsx'
-import type { ResolvedEnumOptions, ResolverTs } from './types.ts'
+import type { GetEnumOptions, ResolvedEnumOptions, ResolverTs } from './types.ts'
 
 /**
  * Renames inline enum declarations and their uses together.
@@ -199,6 +199,8 @@ export type DiscriminantEnum = {
   enumRef: ast.RefSchemaNode
   /** The enum key of each discriminant value, in order. */
   keys: Array<string>
+  /** The settings the referenced enum is written with. */
+  enumOptions: ResolvedEnumOptions
 }
 
 /**
@@ -245,6 +247,10 @@ function toEnumRef(schema: ast.SchemaNode, enumSchemaNames?: ReadonlySet<string>
   return { enumRef, enumNode }
 }
 
+function isTypeScriptEnum({ type }: ResolvedEnumOptions): boolean {
+  return type === 'enum' || type === 'constEnum'
+}
+
 /**
  * Finds the discriminant in `member`, one member of an intersection, when a sibling declares the discriminant's property
  * as a referenced enum that TypeScript prints as an `enum`. A string literal intersected with such an enum is `never`,
@@ -258,13 +264,15 @@ export function findDiscriminantEnum({
   siblings,
   enumOptions,
   enumSchemaNames,
+  getEnumOptions,
 }: {
   member: ast.SchemaNode
   siblings: ReadonlyArray<ast.SchemaNode>
   enumOptions: ResolvedEnumOptions
   enumSchemaNames?: ReadonlySet<string>
+  getEnumOptions?: GetEnumOptions
 }): DiscriminantEnum | undefined {
-  if (enumOptions.type !== 'enum' && enumOptions.type !== 'constEnum') return undefined
+  if (!getEnumOptions && !isTypeScriptEnum(enumOptions)) return undefined
 
   const objectNode = ast.schema.narrow(member, 'object')
   const property = objectNode?.properties.length === 1 ? objectNode.properties[0] : undefined
@@ -275,7 +283,9 @@ export function findDiscriminantEnum({
   const found = siblings
     .filter((sibling) => sibling !== member)
     .map((sibling) => findEnumPropertyRef({ schema: sibling, propertyName: property.name, enumSchemaNames }))
-    .find(Boolean)
+    .filter((ref) => !!ref)
+    .map((ref) => ({ ...ref, enumOptions: getEnumOptions?.(ast.ref.getName(ref.enumRef) ?? '') ?? enumOptions }))
+    .find((ref) => isTypeScriptEnum(ref.enumOptions))
   if (!found) return undefined
 
   const namedValues = found.enumNode.namedEnumValues?.map((value) => ({ key: value.name, value: value.value }))
@@ -286,7 +296,7 @@ export function findDiscriminantEnum({
   })
   if (!keys.length || !keys.every((key): key is string => key !== undefined)) return undefined
 
-  return { property, enumRef: found.enumRef, keys }
+  return { property, enumRef: found.enumRef, keys, enumOptions: found.enumOptions }
 }
 
 /**
@@ -296,18 +306,22 @@ export function collectDiscriminantEnumRefs({
   node,
   enumOptions,
   enumSchemaNames,
+  getEnumOptions,
 }: {
   node: ast.SchemaNode
   enumOptions: ResolvedEnumOptions
   enumSchemaNames?: ReadonlySet<string>
+  getEnumOptions?: GetEnumOptions
 }): Array<ast.RefSchemaNode> {
-  if (enumOptions.type !== 'enum' && enumOptions.type !== 'constEnum') return []
+  if (!getEnumOptions && !isTypeScriptEnum(enumOptions)) return []
 
   return ast.node
     .collect<Array<ast.RefSchemaNode>>(node, {
       schema(child) {
         const members = ast.schema.narrow(child, 'intersection')?.members ?? []
-        const refs = members.map((member) => findDiscriminantEnum({ member, siblings: members, enumOptions, enumSchemaNames })?.enumRef).filter((ref) => !!ref)
+        const refs = members
+          .map((member) => findDiscriminantEnum({ member, siblings: members, enumOptions, enumSchemaNames, getEnumOptions })?.enumRef)
+          .filter((ref) => !!ref)
 
         return refs.length ? refs : undefined
       },
