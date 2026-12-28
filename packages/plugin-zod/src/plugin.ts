@@ -1,5 +1,5 @@
 import { createInferredTypeResolver } from '@internals/shared'
-import { defineExtension, getResolver, Resolver } from '@kubb/kit'
+import { defineExtension, Resolver } from '@kubb/kit'
 import type { ResolverTs } from '@kubb/plugin-ts'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
@@ -96,7 +96,7 @@ export const pluginZod = defineExtension<PluginZod>({
       provides: {
         // Codec types carry the domain value, so they win over plugin-ts. Plain inferred types are the fallback without plugin-ts.
         types: resolvedInferred && {
-          resolver: () => createInferredTypeResolver<ResolverTs>(getResolver(pluginZodName)),
+          resolver: (resolver) => createInferredTypeResolver<ResolverTs>(resolver),
           priority: resolvedInferred === 'codec' ? 1 : -1,
         },
       },
