@@ -148,8 +148,7 @@ const operationsTemplate = defineTemplate({
 export const pluginZodOperations = defineExtension({
   kind: 'plugin',
   meta: { name: 'plugin-zod-operations' },
-  setup(options) {
+  setup() {
     addTemplate(operationsTemplate)
-    return options
   },
 })

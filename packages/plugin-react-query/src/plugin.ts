@@ -1,4 +1,4 @@
-import { addMacro, addTemplate, defineExtension, injectFile, Resolver, setResolver, useConfig } from '@kubb/kit'
+import { addMacro, addTemplate, defineExtension, injectFile, Resolver, setOptions, setResolver, useConfig } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { resolveContractClient } from '@internals/client'
@@ -89,7 +89,7 @@ export const pluginReactQuery = defineExtension<PluginReactQuery>({
       injectFile({ baseName: 'withQueryKey.ts', path: withQueryKeyPath(useConfig()), copy: withQueryKeyTemplate })
     }
 
-    return {
+    setOptions<PluginReactQuery>({
       output,
       client: resolveContractClient({ plugin: pluginReactQueryName, client, plugins: useConfig().plugins }),
       returnType,
@@ -106,7 +106,7 @@ export const pluginReactQuery = defineExtension<PluginReactQuery>({
       include,
       override,
       resolver,
-    }
+    })
   },
 })
 

@@ -1,4 +1,4 @@
-import { addMacro, addTemplate, defineExtension, injectFile, Resolver, setResolver, useConfig } from '@kubb/kit'
+import { addMacro, addTemplate, defineExtension, injectFile, Resolver, setOptions, setResolver, useConfig } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { pluginFakerName } from '@kubb/plugin-faker'
@@ -70,7 +70,7 @@ export const pluginMsw = defineExtension<PluginMsw>({
       addTemplate(handlersOperations)
     }
 
-    return {
+    setOptions<PluginMsw>({
       output,
       parser,
       baseURL,
@@ -79,7 +79,7 @@ export const pluginMsw = defineExtension<PluginMsw>({
       include,
       override,
       handlers,
-    }
+    })
   },
 })
 

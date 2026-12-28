@@ -1,6 +1,6 @@
 import { ast } from '@internals/ast'
 import path from 'node:path'
-import { defineExtension, Diagnostics, injectFile, useConfig } from '@kubb/kit'
+import { defineExtension, Diagnostics, injectFile, setOptions, useConfig } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { getPageHTML, isOpenApiDocument } from './redoc.ts'
@@ -66,7 +66,7 @@ export const pluginRedoc = defineExtension<PluginRedoc>({
       ],
     })
 
-    return { output }
+    setOptions<PluginRedoc>({ output })
   },
 })
 

@@ -1,4 +1,4 @@
-import { addMacro, addTemplate, defineExtension, Resolver, setResolver, useConfig } from '@kubb/kit'
+import { addMacro, addTemplate, defineExtension, Resolver, setOptions, setResolver, useConfig } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { pluginTsName } from '@kubb/plugin-ts'
@@ -70,7 +70,7 @@ export const pluginVueQuery = defineExtension<PluginVueQuery>({
     addTemplate(infiniteQueryOperation)
     addTemplate(mutationOperation)
 
-    return {
+    setOptions<PluginVueQuery>({
       output,
       client: resolveContractClient({ plugin: pluginVueQueryName, client, plugins: useConfig().plugins }),
       returnType,
@@ -85,7 +85,7 @@ export const pluginVueQuery = defineExtension<PluginVueQuery>({
       include,
       override,
       resolver,
-    }
+    })
   },
 })
 
