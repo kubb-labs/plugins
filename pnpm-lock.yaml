@@ -1214,9 +1214,6 @@ importers:
       '@kubb/kit':
         specifier: link:../../../kubb/packages/kit
         version: link:../../../kubb/packages/kit
-      '@kubb/parser-ts':
-        specifier: link:../../../kubb/packages/parser-ts
-        version: link:../../../kubb/packages/parser-ts
       '@kubb/renderer-jsx':
         specifier: link:../../../kubb/packages/renderer-jsx
         version: link:../../../kubb/packages/renderer-jsx
@@ -1236,6 +1233,9 @@ importers:
       '@internals/utils':
         specifier: workspace:*
         version: link:../../internals/utils
+      '@kubb/parser-ts':
+        specifier: link:../../../kubb/packages/parser-ts
+        version: link:../../../kubb/packages/parser-ts
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
