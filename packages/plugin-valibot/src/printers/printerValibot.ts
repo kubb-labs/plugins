@@ -81,7 +81,7 @@ export type PrinterValibotOptions = {
    */
   resolver?: ResolverValibot
   /**
-   * Caches the directional-node lookups of `containsDirectionalNode`. The `setPrinter` factory creates
+   * Caches the directional-node lookups of `containsDirectionalNode`. The plugin's `printer` factory creates
    * one per printer, so the cache lives as long as that printer. Without it, nothing is cached.
    */
   directionalCache?: WeakMap<ast.SchemaNode, ast.SchemaNode | null>

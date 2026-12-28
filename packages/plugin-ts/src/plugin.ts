@@ -1,4 +1,4 @@
-import { addMacro, addTemplate, defineExtension, getResolver, provide, Resolver, setOptions, setPrinter, setResolver } from '@kubb/kit'
+import { defineExtension, getResolver, type PluginParts, Resolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { typeOperation, typeSchema } from './templates/type.tsx'
@@ -55,7 +55,7 @@ function resolveOverride(entry: NonNullable<PluginTsOptions['override']>[number]
 export const pluginTs = defineExtension<PluginTs>({
   kind: 'plugin',
   meta: { name: pluginTsName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
-  setup(options) {
+  setup(options): PluginParts<PluginTs> {
     const {
       output = { path: 'types', barrel: { type: 'named' } },
       group,
@@ -72,27 +72,27 @@ export const pluginTs = defineExtension<PluginTs>({
       macros: userMacros,
     } = options
 
-    setResolver(userResolver ? Resolver.merge(resolverTs, ...[userResolver].flat()) : resolverTs)
-    provide('types', () => getResolver(pluginTsName))
-    addMacro(...(userMacros ?? []))
-    setPrinter(createPrinterTs)
-    addTemplate(typeSchema)
-    addTemplate(typeOperation)
-
-    setOptions<PluginTs>({
-      output,
-      exclude,
-      include,
-      override: override.map(resolveOverride),
-      optionalType,
-      group: group ?? null,
-      arrayType,
-      enum: resolveEnum(enumOptions),
-      syntaxType,
-      operations,
-      printer,
+    return {
+      options: {
+        output,
+        exclude,
+        include,
+        override: override.map(resolveOverride),
+        optionalType,
+        group: group ?? null,
+        arrayType,
+        enum: resolveEnum(enumOptions),
+        syntaxType,
+        operations,
+        printer,
+        macros: userMacros,
+      },
+      resolver: Resolver.merge(resolverTs, userResolver),
       macros: userMacros,
-    })
+      printer: createPrinterTs,
+      templates: [typeSchema, typeOperation],
+      provides: { types: { resolver: () => getResolver(pluginTsName) } },
+    }
   },
 })
 

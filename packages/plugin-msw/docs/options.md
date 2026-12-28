@@ -67,7 +67,7 @@ Each handler file also exports a response helper per documented status code exce
 
 ## Resolver members
 
-`resolver` takes one patch or an array of patches, merged over `resolverMsw` from left to right. Next to the shared `name`, `file`, and `imports` [members](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverMsw` has these:
+`resolver` takes one patch, merged over `resolverMsw`. Next to the shared `name`, `file`, and `imports` [members](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverMsw` has these:
 
 ```typescript [Partial override]
 type ResolverMswPatch = {

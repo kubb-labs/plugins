@@ -1,4 +1,4 @@
-import { addMacro, addTemplate, defineExtension, injectFile, Resolver, setOptions, setResolver, useConfig } from '@kubb/kit'
+import { defineExtension, type PluginParts, Resolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { resolveContractClient } from '@internals/client'
@@ -14,7 +14,7 @@ import {
   suspenseQueryOperation,
 } from './templates'
 import { resolverReactQuery } from './resolvers/resolverReactQuery.ts'
-import type { PluginReactQuery, ResolverReactQuery } from './types.ts'
+import type { PluginReactQuery } from './types.ts'
 import { withQueryKeyPath, withQueryKeyTemplate } from './withQueryKey.ts'
 
 /**
@@ -52,7 +52,7 @@ export const pluginReactQuery = defineExtension<PluginReactQuery>({
   kind: 'plugin',
   meta: { name: pluginReactQueryName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: { [pluginTsName]: { optional: true } },
-  setup(options) {
+  setup(options, { config }): PluginParts<PluginReactQuery> {
     const {
       output = { path: 'hooks', barrel: { type: 'named' } },
       group,
@@ -73,40 +73,41 @@ export const pluginReactQuery = defineExtension<PluginReactQuery>({
       macros: userMacros,
     } = options
 
-    const resolver = userResolver ? Resolver.merge<ResolverReactQuery>(resolverReactQuery, ...[userResolver].flat()) : resolverReactQuery
+    const resolver = Resolver.merge(resolverReactQuery, userResolver)
+    const writesHooks = hooks || override.some((entry) => entry.options.hooks === true)
 
-    setResolver(resolver)
-    addMacro(...(userMacros ?? []))
-
-    addTemplate(queryOperation)
-    addTemplate(suspenseQueryOperation)
-    addTemplate(infiniteQueryOperation)
-    addTemplate(suspenseInfiniteQueryOperation)
-    addTemplate(mutationOperation)
-    addTemplate(hookOptionsOperations)
-    addTemplate(customHookOptionsFileOperations)
-    if (hooks || override.some((entry) => entry.options.hooks === true)) {
-      injectFile({ baseName: 'withQueryKey.ts', path: withQueryKeyPath(useConfig()), copy: withQueryKeyTemplate })
-    }
-
-    setOptions<PluginReactQuery>({
-      output,
-      client: resolveContractClient({ plugin: pluginReactQueryName, client, plugins: useConfig().plugins }),
-      returnType,
-      queryKey,
-      query: resolveQueryConfig(query, { importPath: '@tanstack/react-query' }),
-      mutationKey,
-      mutation: resolveMutationConfig(mutation, { importPath: '@tanstack/react-query' }),
-      infinite: resolveInfiniteConfig(infinite),
-      suspense,
-      customOptions: customOptions ? { name: 'useCustomHookOptions', ...customOptions } : null,
-      hooks,
-      group: group ?? null,
-      exclude,
-      include,
-      override,
+    return {
+      options: {
+        output,
+        client: resolveContractClient({ plugin: pluginReactQueryName, client, plugins: config.plugins }),
+        returnType,
+        queryKey,
+        query: resolveQueryConfig(query, { importPath: '@tanstack/react-query' }),
+        mutationKey,
+        mutation: resolveMutationConfig(mutation, { importPath: '@tanstack/react-query' }),
+        infinite: resolveInfiniteConfig(infinite),
+        suspense,
+        customOptions: customOptions ? { name: 'useCustomHookOptions', ...customOptions } : null,
+        hooks,
+        group: group ?? null,
+        exclude,
+        include,
+        override,
+        resolver,
+      },
       resolver,
-    })
+      macros: userMacros,
+      templates: [
+        queryOperation,
+        suspenseQueryOperation,
+        infiniteQueryOperation,
+        suspenseInfiniteQueryOperation,
+        mutationOperation,
+        hookOptionsOperations,
+        customHookOptionsFileOperations,
+      ],
+      files: [writesHooks && { baseName: 'withQueryKey.ts', path: withQueryKeyPath(config), copy: withQueryKeyTemplate }],
+    }
   },
 })
 

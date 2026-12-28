@@ -213,7 +213,7 @@ With `const api = new PetStore(config)`, call `api.pet.getPetById(...)`. Interce
 
 ### resolver
 
-Adds three members to the shared [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver). Members you leave out keep `resolverClient`, and an array merges several patches over it, left to right.
+Adds three members to the shared [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver). Members you leave out keep `resolverClient`.
 
 |          |                                 |
 | -------- | ------------------------------- |

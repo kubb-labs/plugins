@@ -287,7 +287,7 @@ Deprecated: use `nextParam` and `previousParam`. A top-level response field (not
 
 ### resolver
 
-Members you leave out keep `resolverVueQuery`. An array merges its patches over it from left to right. [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) lists the shared members.
+Members you leave out keep `resolverVueQuery`. [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) lists the shared members.
 
 |          |                                   |
 | -------- | --------------------------------- |

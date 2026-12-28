@@ -337,7 +337,7 @@ Exported name of your function.
 
 ### resolver
 
-Members you leave out keep `resolverReactQuery`. An array merges its patches over it from left to right. [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) lists the shared members.
+Members you leave out keep `resolverReactQuery`. [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) lists the shared members.
 
 |          |                                     |
 | -------- | ----------------------------------- |

@@ -138,7 +138,7 @@ Replaces the handler for a schema type such as `'date'`. Each handler returns th
 
 ## Resolver members
 
-`resolver` takes one patch or an array of patches, merged over `resolverValibot` from left to right. Besides the shared members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverValibot` has these:
+`resolver` takes one patch, merged over `resolverValibot`. Besides the shared members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverValibot` has these:
 
 ```text
 type ResolverValibotPatch = {

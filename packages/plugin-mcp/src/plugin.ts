@@ -1,5 +1,5 @@
 import { resolveContractClient } from '@internals/client'
-import { addMacro, addTemplate, defineExtension, Resolver, setOptions, setResolver, useConfig } from '@kubb/kit'
+import { defineExtension, type PluginParts, Resolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { pluginTsName } from '@kubb/plugin-ts'
@@ -7,7 +7,7 @@ import { pluginZodName } from '@kubb/plugin-zod'
 import { mcpOperation } from './templates/mcp.tsx'
 import { serverOperations } from './templates/server.tsx'
 import { resolverMcp } from './resolvers/resolverMcp.ts'
-import type { PluginMcp, ResolverMcp } from './types.ts'
+import type { PluginMcp } from './types.ts'
 
 /**
  * Canonical plugin name for `@kubb/plugin-mcp`. Used for driver lookups and
@@ -47,7 +47,7 @@ export const pluginMcp = defineExtension<PluginMcp>({
   kind: 'plugin',
   meta: { name: pluginMcpName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: { [pluginTsName]: { optional: true }, [pluginZodName]: {} },
-  setup(options) {
+  setup(options, { config }): PluginParts<PluginMcp> {
     const {
       output = { path: 'mcp', barrel: { type: 'named' } },
       group,
@@ -59,22 +59,22 @@ export const pluginMcp = defineExtension<PluginMcp>({
       macros: userMacros,
     } = options
 
-    const resolver = userResolver ? Resolver.merge<ResolverMcp>(resolverMcp, ...[userResolver].flat()) : resolverMcp
+    const resolver = Resolver.merge(resolverMcp, userResolver)
 
-    setResolver(resolver)
-    addMacro(...(userMacros ?? []))
-    addTemplate(mcpOperation)
-    addTemplate(serverOperations)
-
-    setOptions<PluginMcp>({
-      output,
-      exclude,
-      include,
-      override,
-      group: group ?? null,
-      client: resolveContractClient({ plugin: pluginMcpName, client, plugins: useConfig().plugins }),
+    return {
+      options: {
+        output,
+        exclude,
+        include,
+        override,
+        group: group ?? null,
+        client: resolveContractClient({ plugin: pluginMcpName, client, plugins: config.plugins }),
+        resolver,
+      },
       resolver,
-    })
+      macros: userMacros,
+      templates: [mcpOperation, serverOperations],
+    }
   },
 })
 

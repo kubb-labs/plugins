@@ -1,6 +1,6 @@
 import { ast } from '@internals/ast'
 import path from 'node:path'
-import { defineExtension, Diagnostics, injectFile, setOptions, useConfig } from '@kubb/kit'
+import { defineExtension, Diagnostics, type PluginParts } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { getPageHTML, isOpenApiDocument } from './redoc.ts'
@@ -34,8 +34,7 @@ export const pluginRedocName = 'plugin-redoc' satisfies PluginRedoc['name']
 export const pluginRedoc = defineExtension<PluginRedoc>({
   kind: 'plugin',
   meta: { name: pluginRedocName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
-  async setup(options, { document }) {
-    const config = useConfig()
+  async setup(options, { config, document }): Promise<PluginParts<PluginRedoc>> {
     const { output = { path: 'docs.html' } } = options
     const { adapter } = config
 
@@ -55,18 +54,16 @@ export const pluginRedoc = defineExtension<PluginRedoc>({
     const filePath = path.resolve(config.root, config.output.path, output.path || './docs.html')
     const baseName = path.basename(filePath) as `${string}.${string}`
 
-    injectFile({
-      baseName,
-      path: filePath,
-      sources: [
-        ast.factory.createSource({
-          name: baseName,
-          nodes: [ast.factory.createText(pageHTML)],
-        }),
+    return {
+      options: { output },
+      files: [
+        {
+          baseName,
+          path: filePath,
+          sources: [ast.factory.createSource({ name: baseName, nodes: [ast.factory.createText(pageHTML)] })],
+        },
       ],
-    })
-
-    setOptions<PluginRedoc>({ output })
+    }
   },
 })
 

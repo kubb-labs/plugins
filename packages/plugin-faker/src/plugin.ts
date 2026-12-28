@@ -1,4 +1,4 @@
-import { addMacro, addTemplate, defineExtension, Resolver, setOptions, setPrinter, setResolver } from '@kubb/kit'
+import { defineExtension, type PluginParts, Resolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { pluginTsName } from '@kubb/plugin-ts'
@@ -41,7 +41,7 @@ export const pluginFaker = defineExtension<PluginFaker>({
   kind: 'plugin',
   meta: { name: pluginFakerName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: { [pluginTsName]: {} },
-  setup(options) {
+  setup(options): PluginParts<PluginFaker> {
     const {
       output = { path: 'mocks', barrel: { type: 'named' } },
       seed,
@@ -58,25 +58,13 @@ export const pluginFaker = defineExtension<PluginFaker>({
       macros: userMacros,
     } = options
 
-    setResolver(userResolver ? Resolver.merge(resolverFaker, ...[userResolver].flat()) : resolverFaker)
-    addMacro(...(userMacros ?? []))
-    setPrinter(createPrinterFaker)
-    addTemplate(fakerSchema)
-    addTemplate(fakerOperation)
-
-    setOptions<PluginFaker>({
-      output,
-      seed,
-      locale,
-      exclude,
-      include,
-      override,
-      typeMode,
-      group: group ?? null,
-      dateParser,
-      regexGenerator,
-      printer,
-    })
+    return {
+      options: { output, seed, locale, exclude, include, override, typeMode, group: group ?? null, dateParser, regexGenerator, printer },
+      resolver: Resolver.merge(resolverFaker, userResolver),
+      macros: userMacros,
+      printer: createPrinterFaker,
+      templates: [fakerSchema, fakerOperation],
+    }
   },
 })
 

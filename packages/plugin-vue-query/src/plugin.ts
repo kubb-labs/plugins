@@ -1,4 +1,4 @@
-import { addMacro, addTemplate, defineExtension, Resolver, setOptions, setResolver, useConfig } from '@kubb/kit'
+import { defineExtension, type PluginParts, Resolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { pluginTsName } from '@kubb/plugin-ts'
@@ -6,7 +6,7 @@ import { mutationKeyTransformer, queryKeyTransformer, resolveInfiniteConfig, res
 import { resolveContractClient } from '@internals/client'
 import { infiniteQueryOperation, mutationOperation, queryOperation } from './templates'
 import { resolverVueQuery } from './resolvers/resolverVueQuery.ts'
-import type { PluginVueQuery, ResolverVueQuery } from './types.ts'
+import type { PluginVueQuery } from './types.ts'
 
 /**
  * Canonical plugin name for `@kubb/plugin-vue-query`. Used for driver lookups
@@ -42,7 +42,7 @@ export const pluginVueQuery = defineExtension<PluginVueQuery>({
   kind: 'plugin',
   meta: { name: pluginVueQueryName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: { [pluginTsName]: { optional: true } },
-  setup(options) {
+  setup(options, { config }): PluginParts<PluginVueQuery> {
     const {
       output = { path: 'hooks', barrel: { type: 'named' } },
       group,
@@ -61,31 +61,29 @@ export const pluginVueQuery = defineExtension<PluginVueQuery>({
       macros: userMacros,
     } = options
 
-    const resolver = userResolver ? Resolver.merge<ResolverVueQuery>(resolverVueQuery, ...[userResolver].flat()) : resolverVueQuery
+    const resolver = Resolver.merge(resolverVueQuery, userResolver)
 
-    setResolver(resolver)
-    addMacro(...(userMacros ?? []))
-
-    addTemplate(queryOperation)
-    addTemplate(infiniteQueryOperation)
-    addTemplate(mutationOperation)
-
-    setOptions<PluginVueQuery>({
-      output,
-      client: resolveContractClient({ plugin: pluginVueQueryName, client, plugins: useConfig().plugins }),
-      returnType,
-      queryKey,
-      query: resolveQueryConfig(query, { importPath: '@tanstack/vue-query' }),
-      mutationKey,
-      mutation: resolveMutationConfig(mutation, { importPath: '@tanstack/vue-query' }),
-      infinite: resolveInfiniteConfig(infinite),
-      hooks,
-      group: group ?? null,
-      exclude,
-      include,
-      override,
+    return {
+      options: {
+        output,
+        client: resolveContractClient({ plugin: pluginVueQueryName, client, plugins: config.plugins }),
+        returnType,
+        queryKey,
+        query: resolveQueryConfig(query, { importPath: '@tanstack/vue-query' }),
+        mutationKey,
+        mutation: resolveMutationConfig(mutation, { importPath: '@tanstack/vue-query' }),
+        infinite: resolveInfiniteConfig(infinite),
+        hooks,
+        group: group ?? null,
+        exclude,
+        include,
+        override,
+        resolver,
+      },
       resolver,
-    })
+      macros: userMacros,
+      templates: [queryOperation, infiniteQueryOperation, mutationOperation],
+    }
   },
 })
 

@@ -1,4 +1,4 @@
-import { addMacro, addTemplate, defineExtension, injectFile, Resolver, setOptions, setResolver, useConfig } from '@kubb/kit'
+import { defineExtension, type PluginParts, Resolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { pluginFakerName } from '@kubb/plugin-faker'
@@ -7,7 +7,7 @@ import { handlersOperations } from './templates/handlers.ts'
 import { mswOperation } from './templates/msw.tsx'
 import { resolverMsw } from './resolvers/resolverMsw.ts'
 import { mswBodyPath, mswBodyTemplate } from './utils.ts'
-import type { PluginMsw, ResolverMsw } from './types.ts'
+import type { PluginMsw } from './types.ts'
 
 /**
  * Canonical plugin name for `@kubb/plugin-msw`. Used for driver lookups and
@@ -45,7 +45,7 @@ export const pluginMsw = defineExtension<PluginMsw>({
   kind: 'plugin',
   meta: { name: pluginMswName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
   dependencies: (options) => ({ [pluginTsName]: {}, ...(options.parser === 'faker' ? { [pluginFakerName]: {} } : {}) }),
-  setup(options) {
+  setup(options, { config }): PluginParts<PluginMsw> {
     const {
       output = { path: 'handlers', barrel: { type: 'named' } },
       group,
@@ -59,27 +59,13 @@ export const pluginMsw = defineExtension<PluginMsw>({
       macros: userMacros,
     } = options
 
-    const resolver = userResolver ? Resolver.merge<ResolverMsw>(resolverMsw, ...[userResolver].flat()) : resolverMsw
-
-    setResolver(resolver)
-    addMacro(...(userMacros ?? []))
-
-    addTemplate(mswOperation)
-    injectFile({ baseName: 'mswBody.ts', path: mswBodyPath(useConfig()), copy: mswBodyTemplate })
-    if (handlers) {
-      addTemplate(handlersOperations)
+    return {
+      options: { output, parser, baseURL, group: group ?? null, exclude, include, override, handlers },
+      resolver: Resolver.merge(resolverMsw, userResolver),
+      macros: userMacros,
+      templates: [mswOperation, handlers && handlersOperations],
+      files: [{ baseName: 'mswBody.ts', path: mswBodyPath(config), copy: mswBodyTemplate }],
     }
-
-    setOptions<PluginMsw>({
-      output,
-      parser,
-      baseURL,
-      group: group ?? null,
-      exclude,
-      include,
-      override,
-      handlers,
-    })
   },
 })
 

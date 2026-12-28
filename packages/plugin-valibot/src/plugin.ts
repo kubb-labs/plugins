@@ -1,5 +1,5 @@
 import { createInferredTypeResolver } from '@internals/shared'
-import { addMacro, addTemplate, defineExtension, getResolver, provide, Resolver, setOptions, setPrinter, setResolver } from '@kubb/kit'
+import { defineExtension, getResolver, type PluginParts, Resolver } from '@kubb/kit'
 import type { ResolverTs } from '@kubb/plugin-ts'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
@@ -38,7 +38,7 @@ export const pluginValibotName = 'plugin-valibot' satisfies PluginValibot['name'
 export const pluginValibot = defineExtension<PluginValibot>({
   kind: 'plugin',
   meta: { name: pluginValibotName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
-  setup(options) {
+  setup(options): PluginParts<PluginValibot> {
     const {
       output = { path: 'valibot', barrel: { type: 'named' } },
       group,
@@ -56,30 +56,17 @@ export const pluginValibot = defineExtension<PluginValibot>({
       macros: userMacros,
     } = options
 
-    setResolver(userResolver ? Resolver.merge(resolverValibot, ...[userResolver].flat()) : resolverValibot)
-    // Inferred types are the fallback source of operation types when plugin-ts is not in the pipeline.
-    if (inferred) {
-      provide('types', () => createInferredTypeResolver<ResolverTs>(getResolver(pluginValibotName)), { priority: -1 })
+    return {
+      options: { output, exclude, include, override, group: group ?? null, importPath, inferred, regexType, oneOfType, coercion, typeGuards, printer },
+      resolver: Resolver.merge(resolverValibot, userResolver),
+      macros: userMacros,
+      printer: createPrinterValibot,
+      templates: [valibotSchema, valibotOperation],
+      provides: {
+        // Inferred types are the fallback source of operation types when plugin-ts is not in the pipeline.
+        types: inferred && { resolver: () => createInferredTypeResolver<ResolverTs>(getResolver(pluginValibotName)), priority: -1 },
+      },
     }
-    addMacro(...(userMacros ?? []))
-    setPrinter(createPrinterValibot)
-    addTemplate(valibotSchema)
-    addTemplate(valibotOperation)
-
-    setOptions<PluginValibot>({
-      output,
-      exclude,
-      include,
-      override,
-      group: group ?? null,
-      importPath,
-      inferred,
-      regexType,
-      oneOfType,
-      coercion,
-      typeGuards,
-      printer,
-    })
   },
 })
 

@@ -1,4 +1,4 @@
-import { addTemplate, ast, defineExtension, defineTemplate } from 'kubb/kit'
+import { ast, defineExtension, defineTemplate } from 'kubb/kit'
 import { pluginZodName, type ResolverZod } from '@kubb/plugin-zod'
 
 const operationSchemaType = `{
@@ -148,7 +148,5 @@ const operationsTemplate = defineTemplate({
 export const pluginZodOperations = defineExtension({
   kind: 'plugin',
   meta: { name: 'plugin-zod-operations' },
-  setup() {
-    addTemplate(operationsTemplate)
-  },
+  setup: () => ({ templates: [operationsTemplate] }),
 })
