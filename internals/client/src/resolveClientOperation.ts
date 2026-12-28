@@ -1,7 +1,7 @@
 import type { ast } from '@internals/ast'
 import path from 'node:path'
 import { operationKey, useKubb } from '@kubb/kit'
-import type { Exclude, TemplateContext, Include, Override } from '@kubb/kit'
+import type { Filter, Override, TemplateContext } from '@kubb/kit'
 import { pluginClientName } from './resolveClient.ts'
 
 /**
@@ -44,8 +44,8 @@ export type ClientOperation = {
 type ClientPluginOptions = {
   returnType?: ReturnTypeOption
   importPath?: string
-  exclude?: Array<Exclude>
-  include?: Array<Include>
+  exclude?: Array<Filter>
+  include?: Array<Filter>
   override?: Array<Override<Omit<ClientPluginOptions, 'override'>>>
 }
 

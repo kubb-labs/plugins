@@ -1,4 +1,4 @@
-import type { Exclude, Group, Include, Output, OutputOptions, Override } from '@kubb/kit'
+import type { Filter, Group, Output, OutputOptions, Override } from '@kubb/kit'
 
 /**
  * The options every plugin accepts: `output`, `group`, and the `exclude`, `include`, and `override` filters.
@@ -8,11 +8,11 @@ export type PluginOptions<TResolvedOptions> = OutputOptions & {
   /**
    * Skip operations matching at least one entry in the list.
    */
-  exclude?: Array<Exclude>
+  exclude?: Array<Filter>
   /**
    * Restrict generation to operations matching at least one entry in the list.
    */
-  include?: Array<Include>
+  include?: Array<Filter>
   /**
    * Apply a different options object to operations matching a pattern.
    */
@@ -24,8 +24,8 @@ export type PluginOptions<TResolvedOptions> = OutputOptions & {
  */
 export interface ResolvedPluginOptions<TResolvedOptions> {
   output: Output
-  exclude: Array<Exclude>
-  include: Array<Include> | undefined
+  exclude: Array<Filter>
+  include: Array<Filter> | undefined
   override: Array<Override<TResolvedOptions>>
   group: Group | null
 }
