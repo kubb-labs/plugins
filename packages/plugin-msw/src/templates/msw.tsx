@@ -30,15 +30,15 @@ export const mswOperation = defineTemplate<PluginMsw>({
 
     const pluginTs = ctx.requirePlugin(pluginTsName)
     const tsResolver = ctx.getResolver(pluginTsName)
-    const typeRefs = ctx.from(pluginTsName).resolver
+    const tsPlugin = ctx.from(pluginTsName)
+    const typeRefs = tsPlugin.resolver
     const responseType = typeRefs.response.response(node)
 
     const successResponses = ast.http.responses.filterSuccess(node)
     const referencedNames = ast.http.responses.getImportedNames(node.responses)
-    const enumOptions = pluginTs.options?.enum
     const enumNames = getEnumNames(pluginTs.options?.macros)
     const hasResponseNameCollision = referencedNames.some((name) => {
-      return enumTypeName({ resolver: tsResolver, name, enumOptions, isEnum: enumNames.has(name) }) === responseType.name
+      return enumTypeName({ resolver: tsResolver, name, enumOptions: tsPlugin.options(name)?.enum, isEnum: enumNames.has(name) }) === responseType.name
     })
     // One helper per documented status, a range such as `4xx` included. `default` has no status to mock,
     // and the Fetch `Response` constructor rejects a `1xx` status.

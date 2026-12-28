@@ -335,6 +335,11 @@ export type PluginTsResolvedOptions = ResolvedPluginOptions<PluginTsResolvedOpti
   macros?: PluginTsOptions['macros']
 }
 
+/**
+ * The `enum` options a schema is written with, by schema name.
+ */
+export type GetEnumOptions = (schemaName: string) => ResolvedEnumOptions
+
 export type PluginTs = PluginType<'plugin-ts', PluginTsOptions, PluginTsResolvedOptions, ResolverTs, ast.Printer<PrinterTsFactory>>
 
 declare global {
