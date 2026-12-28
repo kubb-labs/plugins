@@ -1,5 +1,18 @@
 # @kubb/plugin-redoc
 
+## 5.2.23
+
+### Patch Changes
+
+- [#1762](https://github.com/kubb-labs/plugins/pull/1762) [`aa6ee80`](https://github.com/kubb-labs/plugins/commit/aa6ee80992215d5a76020eeb1a9525d1aa559370) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.45.0, which every plugin now requires.
+  
+  - Return everything a plugin registers from `setup`, so none of them warns about an API that v6 removes.
+  - Print Faker, TypeScript, Valibot and Zod output with Kubb's `definePrinter`.
+
+- [#1762](https://github.com/kubb-labs/plugins/pull/1762) [`aa6ee80`](https://github.com/kubb-labs/plugins/commit/aa6ee80992215d5a76020eeb1a9525d1aa559370) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - When a plugin crashes, the error now links to where to report it.
+
+- [#1777](https://github.com/kubb-labs/plugins/pull/1777) [`8d97e18`](https://github.com/kubb-labs/plugins/commit/8d97e18c72b977aafdfd959a78da69b91435b9d3) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Read the OpenAPI document from the plugin's setup context instead of the deprecated `adapter.document`. The plugin now needs Kubb 5.45.0 or later.
+
 ## 5.2.22
 
 ### Patch Changes

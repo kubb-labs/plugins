@@ -1,5 +1,26 @@
 # @kubb/plugin-client
 
+## 6.9.3
+
+### Patch Changes
+
+- [#1790](https://github.com/kubb-labs/plugins/pull/1790) [`ea04d88`](https://github.com/kubb-labs/plugins/commit/ea04d88ed3dadfe3cfba0b4e3fc95ea2a288c45c) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Add `clientParts`, which returns everything a client plugin registers. It replaces `setupClient`, which works until v6.
+  
+  ```diff
+  - setupClient({ resolved, client })
+  - setOptions(resolved)
+  + return clientParts({ config, resolved, client })
+  ```
+
+- [#1762](https://github.com/kubb-labs/plugins/pull/1762) [`aa6ee80`](https://github.com/kubb-labs/plugins/commit/aa6ee80992215d5a76020eeb1a9525d1aa559370) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.45.0, which every plugin now requires.
+  
+  - Return everything a plugin registers from `setup`, so none of them warns about an API that v6 removes.
+  - Print Faker, TypeScript, Valibot and Zod output with Kubb's `definePrinter`.
+
+- [#1762](https://github.com/kubb-labs/plugins/pull/1762) [`aa6ee80`](https://github.com/kubb-labs/plugins/commit/aa6ee80992215d5a76020eeb1a9525d1aa559370) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - When a plugin crashes, the error now links to where to report it.
+- Updated dependencies [[`e9fe00b`](https://github.com/kubb-labs/plugins/commit/e9fe00b4f0e127bd93843856c1797d219aa35523), [`739be0c`](https://github.com/kubb-labs/plugins/commit/739be0ce48ae5dd1660f7b7d4441a0608b4a877b), [`dd29498`](https://github.com/kubb-labs/plugins/commit/dd2949815998b08f62294c7161c8e5756a8bac00), [`aa6ee80`](https://github.com/kubb-labs/plugins/commit/aa6ee80992215d5a76020eeb1a9525d1aa559370), [`aa6ee80`](https://github.com/kubb-labs/plugins/commit/aa6ee80992215d5a76020eeb1a9525d1aa559370), [`d9aa1d2`](https://github.com/kubb-labs/plugins/commit/d9aa1d2905267f52c4605d72c89b73f3a4ef4913)]:
+  - @kubb/plugin-ts@6.0.16
+
 ## 6.9.2
 
 ### Patch Changes

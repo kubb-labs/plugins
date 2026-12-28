@@ -1,5 +1,18 @@
 # @kubb/plugin-fetch
 
+## 6.10.2
+
+### Patch Changes
+
+- [#1762](https://github.com/kubb-labs/plugins/pull/1762) [`aa6ee80`](https://github.com/kubb-labs/plugins/commit/aa6ee80992215d5a76020eeb1a9525d1aa559370) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.45.0, which every plugin now requires.
+  
+  - Return everything a plugin registers from `setup`, so none of them warns about an API that v6 removes.
+  - Print Faker, TypeScript, Valibot and Zod output with Kubb's `definePrinter`.
+
+- [#1762](https://github.com/kubb-labs/plugins/pull/1762) [`aa6ee80`](https://github.com/kubb-labs/plugins/commit/aa6ee80992215d5a76020eeb1a9525d1aa559370) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - When a plugin crashes, the error now links to where to report it.
+- Updated dependencies [[`ea04d88`](https://github.com/kubb-labs/plugins/commit/ea04d88ed3dadfe3cfba0b4e3fc95ea2a288c45c), [`aa6ee80`](https://github.com/kubb-labs/plugins/commit/aa6ee80992215d5a76020eeb1a9525d1aa559370), [`aa6ee80`](https://github.com/kubb-labs/plugins/commit/aa6ee80992215d5a76020eeb1a9525d1aa559370)]:
+  - @kubb/plugin-client@6.9.3
+
 ## 6.10.1
 
 ### Patch Changes
