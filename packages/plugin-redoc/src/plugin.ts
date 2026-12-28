@@ -34,12 +34,10 @@ export const pluginRedocName = 'plugin-redoc' satisfies PluginRedoc['name']
 export const pluginRedoc = defineExtension<PluginRedoc>({
   kind: 'plugin',
   meta: { name: pluginRedocName, version, compatibility, issues: 'https://github.com/kubb-labs/plugins/issues' },
-  async setup(options) {
+  async setup(options, { document }) {
     const config = useConfig()
     const { output = { path: 'docs.html' } } = options
-
-    const adapter = config.adapter
-    const document = adapter?.document
+    const { adapter } = config
 
     if (!isOpenApiDocument(document)) {
       throw new Diagnostics.Error({
