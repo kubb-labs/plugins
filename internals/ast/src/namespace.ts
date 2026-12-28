@@ -21,7 +21,6 @@ export type {
   ExternalDocs,
   FileNode,
   FunctionNode,
-  GenericOperationNode,
   HttpMethod,
   HttpOperationNode,
   ImportNode,

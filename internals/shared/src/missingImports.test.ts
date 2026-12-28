@@ -16,15 +16,18 @@ function setup({
   printed,
   declared,
   resolver = new Resolver({ pluginName: 'plugin-test' }),
+  options = { from: {}, nodes: {} },
 }: {
   printed: string
   declared: Array<string>
   resolver?: Resolver
+  options?: { from?: object; nodes?: object }
 }) {
   const warn = vi.fn()
   const store = new Map<string, boolean>()
   let imports: Array<ast.ImportNode> = []
   const printer = {
+    options,
     print(_: ast.SchemaNode) {
       imports = declared.map((name) => toImport(name))
       return printed
@@ -73,9 +76,25 @@ describe('withMissingImports', () => {
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('in "Pet"'), expect.objectContaining({ code: 'KUBB_DEPRECATED' }))
   })
 
+  it('does not warn about the built-in handlers when a comment names another schema', () => {
+    const { importing, warn } = setup({ printed: '/** Not a Tag. */ Category', declared: ['Category'], options: { from: {} } })
+    importing.print(node)
+    importing.drainImports()
+
+    expect(warn).not.toHaveBeenCalled()
+  })
+
+  it('adds the imports of a printer without `from`, and warns', () => {
+    const { importing, warn } = setup({ printed: 'Category', declared: [], options: {} })
+    importing.print(node)
+
+    expect(importing.drainImports().map((entry) => entry.path)).toStrictEqual(['/gen/Category.ts'])
+    expect(warn).toHaveBeenCalledOnce()
+  })
+
   it('uses the imports of a resolver that replaces `imports`', () => {
     const resolver = Resolver.merge(new Resolver({ pluginName: 'plugin-test' }), { imports: () => [toImport('Category', '/shared.ts')] })
-    const { importing, warn } = setup({ printed: 'Category & Tag', declared: [], resolver })
+    const { importing, warn } = setup({ printed: 'Category & Tag', declared: [], resolver, options: {} })
     importing.print(node)
 
     expect(importing.drainImports().map((entry) => entry.path)).toStrictEqual(['/shared.ts'])

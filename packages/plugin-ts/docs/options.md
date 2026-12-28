@@ -247,7 +247,7 @@ Replaces the handler for a schema type such as `'integer'` or `'date'`. Each han
 
 ## Resolver members
 
-`resolver` takes one patch, merged over `resolverTs`. Next to the shared `name`, `file`, and `imports` [members](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverTs` has these members. Each returns the name as a string. `node` is the `OperationNode`, `param` the `ParameterNode`, and `statusCode` the `StatusCode`. For `enum.keyName`, `node` is `{ name?: string | null }`.
+`resolver` takes one patch, merged over `resolverTs`. Next to the shared `name` and `file` [members](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverTs` has these members. Each returns the name as a string. `node` is the `OperationNode`, `param` the `ParameterNode`, and `statusCode` the `StatusCode`. For `enum.keyName`, `node` is `{ name?: string | null }`.
 
 | Member               | Arguments                 | Example name                 |
 | -------------------- | ------------------------- | ---------------------------- |
