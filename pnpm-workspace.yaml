@@ -35,15 +35,15 @@ catalog:
 
 # Until Kubb 5.45.0 is released, installs use its canary build. Published ranges stay ^5.45.0. Drop this block with the release.
 overrides:
-  '@kubb/adapter-oas': 0.0.0-canary-20261228123739
-  '@kubb/ast': 0.0.0-canary-20261228123739
-  '@kubb/build': 0.0.0-canary-20261228123739
-  '@kubb/core': 0.0.0-canary-20261228123739
-  '@kubb/kit': 0.0.0-canary-20261228123739
-  '@kubb/parser-ts': 0.0.0-canary-20261228123739
-  '@kubb/plugin-barrel': 0.0.0-canary-20261228123739
-  '@kubb/renderer-jsx': 0.0.0-canary-20261228123739
-  kubb: 0.0.0-canary-20261228123739
+  '@kubb/adapter-oas': 0.0.0-canary-20261228154537
+  '@kubb/ast': 0.0.0-canary-20261228154537
+  '@kubb/build': 0.0.0-canary-20261228154537
+  '@kubb/core': 0.0.0-canary-20261228154537
+  '@kubb/kit': 0.0.0-canary-20261228154537
+  '@kubb/parser-ts': 0.0.0-canary-20261228154537
+  '@kubb/plugin-barrel': 0.0.0-canary-20261228154537
+  '@kubb/renderer-jsx': 0.0.0-canary-20261228154537
+  kubb: 0.0.0-canary-20261228154537
 
 #overrides:
 #  '@kubb/adapter-oas': link:../kubb/packages/adapter-oas
