@@ -1,6 +1,6 @@
 import type { ast } from '@internals/ast'
 import type { ResolvedPluginOptions } from '@internals/shared/types'
-import type { Exclude, Include, OutputOptions, Override, PluginType, Resolver, ResolverInput } from '@kubb/kit'
+import type { Filter, OutputOptions, Override, PluginType, Resolver, ResolverInput } from '@kubb/kit'
 import type { PrinterValibotFactory, PrinterValibotNodes } from './printers/printerValibot.ts'
 import type { CoercionOptions, TypeGuardsOptions } from '@internals/shared/types'
 
@@ -88,11 +88,11 @@ export type PluginValibotOptions = OutputOptions & {
   /**
    * Skip any operation, tag, path, or schema that matches one of these patterns.
    */
-  exclude?: Array<Exclude>
+  exclude?: Array<Filter>
   /**
    * Generate only the operations, tags, paths, or schemas that match one of these patterns.
    */
-  include?: Array<Include>
+  include?: Array<Filter>
   /**
    * Apply different plugin options to the operations or schemas that match a pattern.
    */

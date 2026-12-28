@@ -1,7 +1,7 @@
 import type { ast } from '@internals/ast'
 import type { ReturnTypeOption } from '@internals/client'
 import type { PluginOptions } from '@internals/shared/types'
-import type { Exclude, Group, Include, Output, Override, PluginType, Resolver, ResolverInput } from '@kubb/kit'
+import type { Filter, Group, Output, Override, PluginType, Resolver, ResolverInput } from '@kubb/kit'
 
 /**
  * The schema library a validator reads its schemas from: `@kubb/plugin-zod` or `@kubb/plugin-valibot`.
@@ -187,8 +187,8 @@ export type ClientOptions = PluginOptions<Omit<ClientResolvedOptions, 'throwOnEr
  */
 export type ClientResolvedOptions = {
   output: Output
-  exclude: Array<Exclude>
-  include: Array<Include> | undefined
+  exclude: Array<Filter>
+  include: Array<Filter> | undefined
   override: Array<Override<Omit<ClientResolvedOptions, 'throwOnErrorDefault'>>>
   group: Group | null
   baseURL: ClientOptions['baseURL']

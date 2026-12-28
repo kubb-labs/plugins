@@ -1,9 +1,9 @@
 import path, { resolve } from 'node:path'
-import { KubbDriver } from '@kubb/core'
+import { Driver } from '@kubb/core'
 import { parserTs } from '@kubb/parser-ts'
 import type {
   Adapter,
-  AdapterFactoryOptions,
+  AdapterType,
   Config,
   TemplateContext,
   PrinterContext,
@@ -48,7 +48,7 @@ export type MockedPlugin<TOptions extends PluginType = PluginType> = NormalizedP
 /**
  * A driver for template tests, with a `getResolver` the test can replace.
  */
-export type MockedPluginDriver = KubbDriver & { getResolver: (pluginName: string) => unknown }
+export type MockedPluginDriver = Driver & { getResolver: (pluginName: string) => unknown }
 
 function pluginNotFoundError({ pluginName, requiredBy }: { pluginName: string; requiredBy?: string }) {
   const by = requiredBy ? ` by "${requiredBy}"` : ''
@@ -72,7 +72,7 @@ export type MockedPluginDriverOptions = { name?: string; plugin?: MockedPlugin; 
 
 export function createMockedPluginDriver(options: MockedPluginDriverOptions = {}): MockedPluginDriver {
   const config = options.config ?? ({ root: '.', output: { path: './path' } } as Config)
-  const { fileManager } = new KubbDriver(config, { hooks: new Hookable<KubbHooks>() })
+  const { fileManager } = new Driver(config, { hooks: new Hookable<KubbHooks>() })
 
   return {
     config,
@@ -131,15 +131,13 @@ export function registeredTemplates(ctx: MockedSetupContext): Array<Template> {
 /**
  * Creates an adapter whose `parse` returns `{ node }` with an empty `InputNode` unless `options.parse` is set.
  */
-export type MockedAdapterOptions<TOptions extends AdapterFactoryOptions = AdapterFactoryOptions> = {
+export type MockedAdapterOptions<TOptions extends AdapterType = AdapterType> = {
   name?: TOptions['name']
   resolvedOptions?: TOptions['resolvedOptions']
   parse?: Adapter<TOptions>['parse']
 }
 
-export function createMockedAdapter<TOptions extends AdapterFactoryOptions = AdapterFactoryOptions>(
-  options: MockedAdapterOptions<TOptions> = {},
-): Adapter<TOptions> {
+export function createMockedAdapter<TOptions extends AdapterType = AdapterType>(options: MockedAdapterOptions<TOptions> = {}): Adapter<TOptions> {
   return {
     name: (options.name ?? 'oas') as TOptions['name'],
     options: (options.resolvedOptions ?? {}) as TOptions['resolvedOptions'],
