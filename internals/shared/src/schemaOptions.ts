@@ -2,7 +2,7 @@ import { ast } from '@internals/ast'
 import { memo, useKubb } from '@kubb/kit'
 import type { Filter, Override, PrinterContext, Resolver } from '@kubb/kit'
 
-type FilterOptions = {
+export type FilterOptions = {
   exclude?: Array<Filter>
   include?: Array<Filter>
   override?: Array<Override<unknown>>
@@ -13,6 +13,8 @@ type SchemaWriter<TOptions extends FilterOptions> = {
   resolver: Resolver
   options: TOptions
 }
+
+type WrittenSchemas<TOptions> = Map<string, { schema: ast.SchemaNode; options: TOptions }>
 
 function isSchemaFilter({ type }: Filter): boolean {
   return type === 'schemaName'
@@ -41,26 +43,32 @@ function getUnusedNames({ resolver, options }: SchemaWriter<FilterOptions>): Rea
   return new Set(schemas.flatMap(({ name }) => (name && isUnused(name) ? [name] : [])))
 }
 
-function resolveSchemaOptions<TOptions extends FilterOptions>({ resolver, options }: SchemaWriter<TOptions>): ReadonlyMap<string, TOptions> {
-  const { exclude, include, macros = [] } = options
-  const rules = { options, exclude, override: options.override as Array<Override<TOptions>> }
+// By the name before the macros, as kit looks up a reference. A schema that a macro renames inherits nothing there either.
+function getKeptSchemas({ resolver, options }: SchemaWriter<FilterOptions>): ReadonlyMap<string, ast.SchemaNode> {
   const unused = getUnusedNames({ resolver, options })
-
-  // By the name before the macros, as kit looks up a reference. A schema that a macro renames inherits nothing there either.
-  const schemas = new Map<string, ast.SchemaNode>()
+  const kept = new Map<string, ast.SchemaNode>()
   for (const node of useKubb<PrinterContext>().schemas) {
-    const schema = ast.macro.apply(node, macros)
-    if (node.name && !unused.has(schema.name ?? '')) schemas.set(node.name, schema)
+    const schema = ast.macro.apply(node, options.macros ?? [])
+    if (node.name && !unused.has(schema.name ?? '')) kept.set(node.name, schema)
   }
 
-  const written = new Map<string, { schema: ast.SchemaNode; options: TOptions }>()
+  return kept
+}
+
+function getWrittenSchemas<TOptions extends FilterOptions>({ resolver, options }: SchemaWriter<TOptions>): WrittenSchemas<TOptions> {
+  const { exclude, include } = options
+  const rules = { options, exclude, override: options.override as Array<Override<TOptions>> }
+  const schemas = getKeptSchemas({ resolver, options })
+
+  const written: WrittenSchemas<TOptions> = new Map()
   for (const [name, schema] of schemas) {
     const resolved = resolver.default.options(schema, { ...rules, include })
     if (resolved) written.set(name, { schema, options: resolved })
   }
+  if (!include?.some(isSchemaFilter)) return written
 
   // A `schemaName` include also writes the schemas its matches reference. The loop visits the entries it adds.
-  for (const from of include?.some(isSchemaFilter) ? written.values() : []) {
+  for (const from of written.values()) {
     for (const name of ast.graph.getRefNames(from.schema)) {
       const schema = written.has(name) ? undefined : schemas.get(name)
       const resolved = schema && resolver.default.options(schema, rules)
@@ -68,6 +76,11 @@ function resolveSchemaOptions<TOptions extends FilterOptions>({ resolver, option
     }
   }
 
+  return written
+}
+
+// A schema without its own override gets the one of a schema that references it. The loop visits the entries it adds.
+function inheritOverrides<TOptions extends FilterOptions>({ written, options }: { written: WrittenSchemas<TOptions>; options: TOptions }): void {
   const overridden = [...written.values()].filter((entry) => entry.options !== options)
   for (const from of overridden) {
     for (const name of ast.graph.getRefNames(from.schema)) {
@@ -77,6 +90,11 @@ function resolveSchemaOptions<TOptions extends FilterOptions>({ resolver, option
       overridden.push(target)
     }
   }
+}
+
+function resolveSchemaOptions<TOptions extends FilterOptions>({ resolver, options }: SchemaWriter<TOptions>): ReadonlyMap<string, TOptions> {
+  const written = getWrittenSchemas({ resolver, options })
+  inheritOverrides({ written, options })
 
   return new Map([...written.values()].map(({ schema, options }) => [schema.name ?? '', options]))
 }
