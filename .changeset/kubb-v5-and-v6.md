@@ -1,27 +1,25 @@
 ---
-'@kubb/plugin-axios': minor
-'@kubb/plugin-client': minor
-'@kubb/plugin-cypress': minor
-'@kubb/plugin-faker': minor
-'@kubb/plugin-fetch': minor
-'@kubb/plugin-ky': minor
-'@kubb/plugin-mcp': minor
-'@kubb/plugin-msw': minor
-'@kubb/plugin-react-query': minor
-'@kubb/plugin-redoc': minor
-'@kubb/plugin-swr': minor
-'@kubb/plugin-ts': minor
-'@kubb/plugin-valibot': minor
-'@kubb/plugin-vue-query': minor
-'@kubb/plugin-zod': minor
+'@kubb/plugin-axios': patch
+'@kubb/plugin-client': patch
+'@kubb/plugin-cypress': patch
+'@kubb/plugin-faker': patch
+'@kubb/plugin-fetch': patch
+'@kubb/plugin-ky': patch
+'@kubb/plugin-mcp': patch
+'@kubb/plugin-msw': patch
+'@kubb/plugin-react-query': patch
+'@kubb/plugin-redoc': patch
+'@kubb/plugin-swr': patch
+'@kubb/plugin-ts': patch
+'@kubb/plugin-valibot': patch
+'@kubb/plugin-vue-query': patch
+'@kubb/plugin-zod': patch
 ---
 
-Run on Kubb v5 and the Kubb v6 betas.
+Use Kubb 5.45.2, and try the plugins on Kubb v6 with the npm tag `beta`.
 
-- Uses the `kubb` your project installs, so a project never mixes two Kubb versions.
-- To upgrade a project that only installs `@kubb/core`, add `kubb`.
+- The generated code is the same.
 
-```diff [package.json]
-- "dependencies": { "@kubb/kit": "^5.45.0" }
-+ "peerDependencies": { "kubb": "^5.45.0 || ^6.0.0-beta.0" }
+```bash
+npm install kubb@beta @kubb/plugin-ts@beta
 ```
