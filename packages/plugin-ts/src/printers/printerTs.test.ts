@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { format } from '#mocks'
 import { resolverTs } from '../resolvers/resolverTs.ts'
 import { print, type TsNode } from '../factory.ts'
-import { loadParserTs, printerTs } from './printerTs.ts'
+import { loadParserTs, printTsNode, printerTs } from './printerTs.ts'
 
 function moduleNotFound(message: string): NodeJS.ErrnoException {
   const error: NodeJS.ErrnoException = new Error(message)
@@ -1328,5 +1328,17 @@ describe('loadParserTs', () => {
         throw broken
       }),
     ).toThrow(broken)
+  })
+})
+
+describe('printTsNode', () => {
+  it('asks for a string when the parser cannot print compiler nodes, as on Kubb v6', () => {
+    const parserTs = (() => ({ parse: () => '' })) as never
+
+    expect(() => printTsNode({ kind: 163 }, { parserTs })).toThrow(
+      expect.objectContaining({
+        diagnostic: expect.objectContaining({ code: Diagnostics.code.invalidPluginOptions, help: expect.stringContaining('string') }),
+      }),
+    )
   })
 })

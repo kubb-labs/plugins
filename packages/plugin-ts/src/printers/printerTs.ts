@@ -24,10 +24,25 @@ export function loadParserTs(load = () => requireModule('@kubb/parser-ts') as ty
       code: Diagnostics.code.missingDependency,
       severity: 'error',
       message: 'Missing dependency: @kubb/parser-ts. A `printer.nodes` handler returned a TypeScript compiler node, and printing it needs @kubb/parser-ts.',
-      help: 'Run `npm i -D @kubb/parser-ts` in the project, or return a string from the handler.',
+      help: 'Return a string from the handler. On Kubb v5, you can also run `npm i -D @kubb/parser-ts` in the project.',
       plugin: 'plugin-ts',
     })
   }
+}
+
+/** Prints a compiler node from a deprecated `printer.nodes` handler. Only the `@kubb/parser-ts` of Kubb v5 has the `print` it needs. */
+export function printTsNode(node: DeprecatedTsNode, { parserTs }: Pick<typeof import('@kubb/parser-ts'), 'parserTs'> = loadParserTs()): string {
+  const parser: { parse: unknown; print?: (node: never) => string } = parserTs()
+  if (!parser.print) {
+    throw new Diagnostics.Error({
+      code: Diagnostics.code.invalidPluginOptions,
+      severity: 'error',
+      message: 'A `printer.nodes` handler returned a TypeScript compiler node, which Kubb v6 cannot print.',
+      help: "Return the type as a string from the handler, such as `'Date'`.",
+      plugin: 'plugin-ts',
+    })
+  }
+  return parser.print(node as never).trimEnd()
 }
 
 /**
@@ -217,7 +232,7 @@ function printNullable(node: ast.SchemaNode, print: (node: ast.SchemaNode) => fa
 
 /**
  * Adapts user overrides, which work in strings, to the node-based printer: `this.transform` hands them printed
- * strings and their result is wrapped back into a node. A deprecated compiler node prints through `@kubb/parser-ts`.
+ * strings and their result is wrapped back into a node.
  */
 function toNodeHandlers(nodes: PrinterTsNodes | undefined): ast.PrinterPartial<factory.TsNode, PrinterTsOptions> {
   return Object.fromEntries(
@@ -237,14 +252,7 @@ function toNodeHandlers(nodes: PrinterTsNodes | undefined): ast.PrinterPartial<f
           node,
         )
         if (result === null || result === undefined) return result
-        return factory.createRaw(
-          typeof result === 'string'
-            ? result
-            : loadParserTs()
-                .parserTs()
-                .print(result as never)
-                .trimEnd(),
-        )
+        return factory.createRaw(typeof result === 'string' ? result : printTsNode(result))
       },
     ]),
   )
