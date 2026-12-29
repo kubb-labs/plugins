@@ -1,4 +1,4 @@
-import { ast } from '@internals/ast'
+import { ast } from 'kubb/kit'
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

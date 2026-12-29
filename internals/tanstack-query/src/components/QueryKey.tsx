@@ -1,5 +1,5 @@
-import { ast } from '@internals/ast'
-import { text, Url } from 'kubb/kit'
+import { http } from '@internals/ast'
+import { type ast, text, Url } from 'kubb/kit'
 import type { ResolverTs } from '@kubb/plugin-ts'
 import { functionPrinter } from '@kubb/plugin-ts'
 import { Function, Type } from 'kubb/jsx'
@@ -41,7 +41,7 @@ const declarationPrinter = functionPrinter({ mode: 'declaration' })
  */
 export const queryKeyTransformer: KeyTransformer = ({ node, variant }) => {
   if (!node.path) return []
-  const { path, query } = ast.http.groupParameters(node)
+  const { path, query } = http.groupParameters(node)
   // Embedding `infinite: true` inside the URL segment separates infinite queries in the cache
   // while preserving TanStack Query partial matching for base URL invalidation.
   const isInfinite = variant === 'infiniteQuery' || variant === 'suspenseInfiniteQuery'
@@ -53,7 +53,7 @@ export const queryKeyTransformer: KeyTransformer = ({ node, variant }) => {
   const result = [`{ ${urlFields.join(', ')} }`]
   if (query.length > 0) result.push('...(query ? [query] : [])')
   // A falsy body (`''`, `0`, `false`, `null`) is still an input, so only an absent one is left out.
-  if (ast.http.requestBody.getSchema(node)) result.push('...(body !== undefined ? [body] : [])')
+  if (http.requestBody.getSchema(node)) result.push('...(body !== undefined ? [body] : [])')
 
   return result
 }

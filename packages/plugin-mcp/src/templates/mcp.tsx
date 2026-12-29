@@ -1,7 +1,7 @@
-import { ast } from '@internals/ast'
+import { asType } from '@internals/ast'
 import { resolveClientOperation, resolveOperationTypes } from '@internals/client'
 import { getStream } from '@internals/shared'
-import { defineTemplate } from 'kubb/kit'
+import { ast, defineTemplate } from 'kubb/kit'
 import { File } from 'kubb/jsx'
 import { McpHandler } from '../components/McpHandler.tsx'
 import type { PluginMcp } from '../types.ts'
@@ -40,7 +40,7 @@ export const mcpOperation = defineTemplate<PluginMcp>({
 
     return (
       <File {...meta.file}>
-        {options && <File.Import names={ast.imports.asType(options)} root={meta.file.path} path={options.path} />}
+        {options && <File.Import names={asType(options)} root={meta.file.path} path={options.path} />}
         <File.Import
           names={[
             { name: 'CallToolResult', space: 'type' },

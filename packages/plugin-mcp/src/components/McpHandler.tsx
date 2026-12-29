@@ -1,4 +1,5 @@
-import { ast } from '@internals/ast'
+import { http } from '@internals/ast'
+import type { ast } from 'kubb/kit'
 import { buildOperationComments, buildRequestParamsSignature, castToClientOptions } from '@internals/shared'
 import type { ResolverTs } from '@kubb/plugin-ts'
 import { Function } from 'kubb/jsx'
@@ -35,7 +36,7 @@ export function McpHandler({ name, clientName, node, resolver, returnType = 'ful
   // pins the result shape, since `throwOnErrorDefault: false` would otherwise resolve to the full result.
   const callConfig = `{ ${[...callArgs, 'signal: ctx.mcpReq.signal', 'throwOnError: true'].join(', ')} }`
   // Tool arguments carry no media type, so the call takes the client's default one.
-  const callArg = ast.http.getRequestGroups(node).hasContentTypeChoice ? castToClientOptions(callConfig, clientName, returnType) : callConfig
+  const callArg = http.getRequestGroups(node).hasContentTypeChoice ? castToClientOptions(callConfig, clientName, returnType) : callConfig
   const body = returnType === 'data' ? 'res' : 'res.data'
 
   const callToolResult = `return {

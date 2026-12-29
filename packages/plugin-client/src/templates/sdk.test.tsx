@@ -1,5 +1,4 @@
-import { ast } from '@internals/ast'
-import type { Config, PluginType } from 'kubb/kit'
+import { ast, type Config, type PluginType } from 'kubb/kit'
 import { Diagnostics, memoryStorage } from 'kubb/kit'
 import type { PluginTs } from '@kubb/plugin-ts'
 import { resolverTs } from '@kubb/plugin-ts'

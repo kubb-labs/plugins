@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import type { AuthScheme } from './core.ts'
 import { getRequirements } from './auth.ts'
+import type { ast } from 'kubb/kit'
 
-const schemes: Array<AuthScheme> = [
+const schemes: Array<ast.AuthScheme> = [
   { name: 'bearer', credential: { type: 'http', scheme: 'bearer' } },
   { name: 'key', credential: { type: 'apiKey', in: 'header', name: 'X-Key' } },
 ]
 
-describe('auth.getRequirements', () => {
+describe('getRequirements', () => {
   it('joins requirements with their schemes', () => {
     expect(getRequirements({ auth: [[{ scheme: 'bearer', scopes: ['read'] }, { scheme: 'key' }]], schemes })).toEqual([
       [

@@ -1,26 +1,24 @@
-import type { HttpOperationNode, InputServer, ParameterNode } from '../core.ts'
-import { ast, memo } from 'kubb/kit'
+import { type ast, memo } from 'kubb/kit'
 
-export const isOperation = ast.http.isOperation
 export * as requestBody from './requestBody.ts'
 export * as responses from './responses.ts'
 export * as status from './status.ts'
 
 /** The server's URL when it is absolute and has no template variables, else `undefined`. */
-export function getBaseURL(server: InputServer | undefined): string | undefined {
+export function getBaseURL(server: ast.InputServer | undefined): string | undefined {
   if (!server || server.variables || server.url.includes('{') || !server.url.includes('://')) return undefined
   return URL.canParse(server.url) ? server.url : undefined
 }
 
-export type ParameterGroups = Record<'path' | 'query' | 'header' | 'cookie', Array<ParameterNode>>
+export type ParameterGroups = Record<'path' | 'query' | 'header' | 'cookie', Array<ast.ParameterNode>>
 
 // Every plugin's generator visits the same node, so the groups are built once per node.
-const parametersByNode = new WeakMap<Pick<HttpOperationNode, 'parameters'>, ParameterGroups>()
+const parametersByNode = new WeakMap<Pick<ast.HttpOperationNode, 'parameters'>, ParameterGroups>()
 
 /** The operation's parameters by location, with a `querystring` parameter in `query`. A repeated name keeps its first parameter. */
-export function groupParameters(node: Pick<HttpOperationNode, 'parameters'>): ParameterGroups {
+export function groupParameters(node: Pick<ast.HttpOperationNode, 'parameters'>): ParameterGroups {
   return memo(parametersByNode, node, () => {
-    const group = (...locations: Array<ParameterNode['in']>) => {
+    const group = (...locations: Array<ast.ParameterNode['in']>) => {
       const seen = new Set<string>()
       return locations.flatMap((location) =>
         node.parameters.filter((param) => {
@@ -50,10 +48,10 @@ export type RequestGroups = {
   hasContentTypeChoice: boolean
 }
 
-const requestGroupsByNode = new WeakMap<Pick<HttpOperationNode, 'parameters' | 'requestBody'>, RequestGroups>()
+const requestGroupsByNode = new WeakMap<Pick<ast.HttpOperationNode, 'parameters' | 'requestBody'>, RequestGroups>()
 
 /** Which request groups are present, which hold a required member, and the body's media types. Built once per operation. */
-export function getRequestGroups(node: Pick<HttpOperationNode, 'parameters' | 'requestBody'>): RequestGroups {
+export function getRequestGroups(node: Pick<ast.HttpOperationNode, 'parameters' | 'requestBody'>): RequestGroups {
   return memo(requestGroupsByNode, node, () => {
     const { path, query, header, cookie } = groupParameters(node)
     const content = node.requestBody?.content ?? []

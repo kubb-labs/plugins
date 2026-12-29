@@ -1,6 +1,6 @@
-import { ast } from '@internals/ast'
+import { http } from '@internals/ast'
 import { getContentTypeInfo, getResponseContentTypeInfo, getStream } from '@internals/shared'
-import { text } from 'kubb/kit'
+import { ast, text } from 'kubb/kit'
 
 /**
  * Builds the `contentType` entry baked into the call config. It holds the request default when the operation has a body
@@ -12,7 +12,7 @@ import { text } from 'kubb/kit'
  */
 export function buildContentType({ node }: { node: ast.HttpOperationNode }): { literal: string | null; merge: boolean } {
   const { defaultContentType } = getContentTypeInfo(node)
-  const hasRequestBody = Boolean(ast.http.requestBody.getSchema(node))
+  const hasRequestBody = Boolean(http.requestBody.getSchema(node))
   // The first declared type is the default; the caller overrides it on `contentType`.
   const requestContentType = hasRequestBody ? defaultContentType : null
   // A stream asks for its own media type, and a response that offers events next to JSON asks for the events, so a client whose

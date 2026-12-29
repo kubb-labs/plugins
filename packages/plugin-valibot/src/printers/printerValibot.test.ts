@@ -1,4 +1,4 @@
-import { ast } from '@internals/ast'
+import { ast } from 'kubb/kit'
 import { adapterOas } from '@kubb/adapter-oas'
 import * as v from 'valibot'
 import { describe, expect, test } from 'vitest'

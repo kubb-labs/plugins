@@ -1,6 +1,5 @@
-import { ast } from '@internals/ast'
 import { jsDocEscape } from '@internals/utils'
-import { text } from 'kubb/kit'
+import { ast, text } from 'kubb/kit'
 import type { CoercionOptions } from './types.ts'
 
 /**

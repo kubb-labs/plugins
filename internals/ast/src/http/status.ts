@@ -1,6 +1,6 @@
-import type { ResponseNode, StatusCode } from '../core.ts'
+import type { ast } from 'kubb/kit'
 
-export type StatusInput = StatusCode | number | (string & {}) | Pick<ResponseNode, 'statusCode'>
+export type StatusInput = ast.StatusCode | number | (string & {}) | Pick<ast.ResponseNode, 'statusCode'>
 
 const classByRange = new Map([
   ['1xx', 1],

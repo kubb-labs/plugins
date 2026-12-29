@@ -1,6 +1,5 @@
-import type { ast } from '@internals/ast'
 import { ensureValidVarName } from '@internals/utils'
-import { casing, operationKey } from 'kubb/kit'
+import { type ast, casing, operationKey } from 'kubb/kit'
 import type { Resolver } from 'kubb/kit'
 
 /**

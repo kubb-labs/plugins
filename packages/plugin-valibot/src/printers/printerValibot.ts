@@ -1,4 +1,4 @@
-import { ast } from '@internals/ast'
+import { getNumberBounds } from '@internals/ast'
 import {
   containsDirectionalNode as containsDirectional,
   getChecks,
@@ -16,7 +16,7 @@ import {
   withFormatRange,
 } from '@internals/shared'
 import { buildList, buildObject } from '@internals/utils'
-import { definePrinter, type From, text } from 'kubb/kit'
+import { ast, definePrinter, type From, text } from 'kubb/kit'
 import {
   applyModifiers,
   buildEnum,
@@ -274,7 +274,7 @@ export const printerValibot = definePrinter<PrinterValibotFactory>((options) => 
       // JSON carries a 64-bit integer as a number or a string, so both convert.
       return pipe('v.union([v.bigint(), v.number(), v.string()])', [
         'v.toBigint()',
-        ...numberActions(withFormatRange({ ...ast.schema.getNumberBounds(node), format: node.format }, 'bigint'), true),
+        ...numberActions(withFormatRange({ ...getNumberBounds(node), format: node.format }, 'bigint'), true),
       ])
     },
     ...directionalNodes,

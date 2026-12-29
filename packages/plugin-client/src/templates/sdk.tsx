@@ -1,9 +1,9 @@
-import { ast } from '@internals/ast'
+import { asType } from '@internals/ast'
 import path from 'node:path'
 import { getStream, namedFile } from '@internals/shared'
 import { type OperationTypeSource, resolveOperationTypes, resultTypeName } from '@internals/client'
 import { ensureValidVarName } from '@internals/utils'
-import { code, defineTemplate, Diagnostics } from 'kubb/kit'
+import { ast, code, defineTemplate, Diagnostics } from 'kubb/kit'
 import type { FileTarget, Template, TemplateContext } from 'kubb/kit'
 import { File } from 'kubb/jsx'
 import { type OperationData, resolveOperationData } from '../builders/operationData.ts'
@@ -133,7 +133,7 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
             )}
 
             {typeImports.map((imp) => (
-              <File.Import key={imp.path} names={ast.imports.asType(imp)} root={file.path} path={imp.path} />
+              <File.Import key={imp.path} names={asType(imp)} root={file.path} path={imp.path} />
             ))}
 
             {schemaImports.map((imp) => (

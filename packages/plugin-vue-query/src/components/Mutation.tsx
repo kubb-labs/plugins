@@ -1,4 +1,4 @@
-import type { ast } from '@internals/ast'
+import type { ast } from 'kubb/kit'
 import type { FunctionParametersNode, ResolverTs } from '@kubb/plugin-ts'
 import { createFunctionParameters, functionPrinter } from '@kubb/plugin-ts'
 import { Function } from 'kubb/jsx'

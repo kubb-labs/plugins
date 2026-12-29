@@ -1,23 +1,22 @@
 import { ast } from 'kubb/kit'
-import type { HttpOperationNode, OperationNode, ResponseNode, SchemaNode } from '../core.ts'
 import { isError, isSuccess } from './status.ts'
 
 /** The `4xx` and `5xx` responses, ranges included. */
-export function filterError(node: Pick<HttpOperationNode, 'responses'>): Array<ResponseNode> {
+export function filterError(node: Pick<ast.HttpOperationNode, 'responses'>): Array<ast.ResponseNode> {
   return node.responses.filter((response) => isError(response.statusCode))
 }
 
 /** The ref names the response bodies import, in order, with repeats. */
-export function getImportedNames(responses: ReadonlyArray<ResponseNode>): Array<string> {
+export function getImportedNames(responses: ReadonlyArray<ast.ResponseNode>): Array<string> {
   return responses.flatMap((response) => (response.content ?? []).flatMap((entry) => (entry.schema ? ast.graph.getImportedNames(entry.schema) : [])))
 }
 
-export function filterSuccess(node: Pick<HttpOperationNode, 'responses'>): Array<ResponseNode> {
+export function filterSuccess(node: Pick<ast.HttpOperationNode, 'responses'>): Array<ast.ResponseNode> {
   return node.responses.filter((response) => isSuccess(response.statusCode))
 }
 
 /** The success response a client returns: one with a body first, then an exact code over a `2xx` range. */
-export function findPrimary(node: Pick<HttpOperationNode, 'responses'>): ResponseNode | null {
+export function findPrimary(node: Pick<ast.HttpOperationNode, 'responses'>): ast.ResponseNode | null {
   const responses = filterSuccess(node)
   const withBody = responses.filter((response) => response.content?.some((entry) => entry.contentType))
   const candidates = withBody.length ? withBody : responses
@@ -25,10 +24,10 @@ export function findPrimary(node: Pick<HttpOperationNode, 'responses'>): Respons
 }
 
 /** A union of refs to the success responses with a body, else every response with a body, else `null`. */
-export function getUnion<TNode extends Pick<OperationNode, 'responses'>>(
+export function getUnion<TNode extends Pick<ast.OperationNode, 'responses'>>(
   node: TNode,
-  resolver: { response: { status(node: TNode, statusCode: ResponseNode['statusCode']): string } },
-): SchemaNode | null {
+  resolver: { response: { status(node: TNode, statusCode: ast.ResponseNode['statusCode']): string } },
+): ast.SchemaNode | null {
   const withSchema = node.responses.filter((response) => response.content?.some((entry) => entry.schema))
   const success = withSchema.filter((response) => isSuccess(response.statusCode))
   const responses = success.length > 0 ? success : withSchema

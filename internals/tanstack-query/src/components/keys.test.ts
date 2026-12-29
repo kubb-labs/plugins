@@ -1,4 +1,4 @@
-import { ast } from '@internals/ast'
+import { ast } from 'kubb/kit'
 import { describe, expect, test } from 'vitest'
 import type { KeyVariant } from '../types.ts'
 import { mutationKeyTransformer } from './MutationKey.tsx'

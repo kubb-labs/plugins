@@ -1,16 +1,16 @@
-import { ast } from '@internals/ast'
+import { groupServersByName } from '@internals/ast'
 import { objectKey } from '@internals/utils'
 import { getStream } from '@internals/shared'
 import path from 'node:path'
 
-import { text } from 'kubb/kit'
+import { ast, text } from 'kubb/kit'
 import { Code, File } from 'kubb/jsx'
 import { buildSecuritySchemes } from '../builders/security.ts'
 import { hasQueryStyles } from '../builders/styles.ts'
 import type { KubbReactNode } from 'kubb/jsx'
 
 function buildServersExport(servers: Array<ast.InputServer> | undefined): string | null {
-  const named = ast.server.groupByName(servers)
+  const named = groupServersByName(servers)
   if (!named.size) return null
   const entries = [...named].map(([name, { url }]) => `${objectKey(name)}: ${text.quote(url)}`)
   return `/**\n * The servers from the spec by name, for \`baseURL\`.\n */\nexport const servers = { ${entries.join(', ')} } as const`

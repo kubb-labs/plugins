@@ -36,18 +36,6 @@ export default defineConfig({
     'typescript/prefer-function-type': 'error',
     'react/self-closing-comp': 'error',
     'react/no-array-index-key': 'warn',
-    'no-restricted-imports': [
-      'error',
-      {
-        paths: [
-          {
-            name: '@kubb/kit',
-            importNames: ['ast'],
-            message: "Import `ast` from '@internals/ast', which adds the plugin-only helpers.",
-          },
-        ],
-      },
-    ],
   },
   overrides: [
     {
@@ -66,11 +54,6 @@ export default defineConfig({
         'typescript/consistent-type-assertions': 'off',
         'typescript/no-explicit-any': 'off',
       },
-    },
-    {
-      // The test helpers run without a build, where the workspace package `@internals/ast` has no entry to resolve.
-      files: ['configs/test/mocks.ts'],
-      rules: { 'no-restricted-imports': 'off' },
     },
   ],
 })

@@ -1,7 +1,7 @@
-import { ast } from '@internals/ast'
+import { asType } from '@internals/ast'
 import { getResponseHeadersTypeNames, resolveOperationTypes } from '@internals/client'
 import { resolveOperationTypeNames } from '@internals/shared'
-import { code, Diagnostics, type FileTarget, type TemplateContext } from 'kubb/kit'
+import { type ast, code, Diagnostics, type FileTarget, type TemplateContext } from 'kubb/kit'
 import type { ResolverTs } from '@kubb/plugin-ts'
 import { File } from 'kubb/jsx'
 import { type HookFileVariant, hookFileName } from '../resolver.ts'
@@ -119,7 +119,7 @@ export function HookFile({ hook, imports, children }: HookFileProps): KubbReactN
 
       {imports}
       {typeImports.map((imp) => (
-        <File.Import key={imp.path} names={ast.imports.asType(imp)} root={file.path} path={imp.path} />
+        <File.Import key={imp.path} names={asType(imp)} root={file.path} path={imp.path} />
       ))}
 
       {children}

@@ -1,4 +1,5 @@
-import { ast } from '@internals/ast'
+import { http } from '@internals/ast'
+import type { ast } from 'kubb/kit'
 import { Function } from 'kubb/jsx'
 import type { KubbReactNode } from 'kubb/jsx'
 import { responseReturn } from '../utils.ts'
@@ -17,7 +18,7 @@ export function Response({ name, typeName, response }: ResponseProps): KubbReact
   return (
     <Function name={name} export params={params}>
       {`
-    ${responseReturn('data', ast.http.status.toCode(response), response)}`}
+    ${responseReturn('data', http.status.toCode(response), response)}`}
     </Function>
   )
 }

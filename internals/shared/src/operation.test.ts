@@ -1,5 +1,5 @@
-import { ast } from '@internals/ast'
-import { createResolver } from 'kubb/kit'
+import { http } from '@internals/ast'
+import { ast, createResolver } from 'kubb/kit'
 import type { PluginType, Resolver } from 'kubb/kit'
 import { describe, expect, test } from 'vitest'
 import {
@@ -120,7 +120,7 @@ describe('buildOptionsSchema with several request content types', () => {
       { required: false, body: 'ref' },
       { required: true, body: 'ref' },
     ])
-    expect(ast.http.getRequestGroups(node).hasContentTypeChoice).toBe(true)
+    expect(http.getRequestGroups(node).hasContentTypeChoice).toBe(true)
   })
 
   test('keeps the plain object without the flag', () => {
@@ -273,7 +273,7 @@ describe('buildOptionsSchema', () => {
 
     expect(schema.properties?.find((property) => property.name === 'body')?.required).toBe(expected)
     // With no required parameter, the whole options argument follows the body.
-    expect(ast.http.getRequestGroups(node).isOptional).toBe(!expected)
+    expect(http.getRequestGroups(node).isOptional).toBe(!expected)
   })
 })
 

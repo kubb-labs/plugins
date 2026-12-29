@@ -1,4 +1,4 @@
-import { ast } from '@internals/ast'
+import { ast } from 'kubb/kit'
 import { File, Origin, Type as TypeDeclaration } from 'kubb/jsx'
 import type { KubbReactNode } from 'kubb/jsx'
 import * as factory from '../factory.ts'

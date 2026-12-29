@@ -78,7 +78,6 @@
     "@kubb/plugin-ts": "workspace:^"
   },
   "devDependencies": {
-    "@internals/ast": "workspace:*",
     "@internals/client": "workspace:*",
     "@internals/shared": "workspace:*",
     "@internals/tanstack-query": "workspace:*",

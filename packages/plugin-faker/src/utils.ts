@@ -1,8 +1,8 @@
-import { ast } from '@internals/ast'
+import { http } from '@internals/ast'
 import { posix } from 'node:path'
 import { toResponseContent } from '@internals/shared'
 import { ensureValidVarName, getRelativePath } from '@internals/utils'
-import { casing, text, type RefName } from 'kubb/kit'
+import { ast, casing, text, type RefName } from 'kubb/kit'
 import type { ResolverFaker } from './types.ts'
 
 /** The identifier a `dateParser` module is imported and called under: `my-date-lib` becomes `myDateLib`. */
@@ -83,7 +83,7 @@ export function buildResponseMockSchema(node: ast.OperationNode, resolver: Resol
   const withSchema = node.responses
     .map((response) => ({ ...response, content: response.content?.map((entry, _, content) => toResponseContent(entry, content)) }))
     .filter((response) => response.content?.[0]?.schema)
-  const success = withSchema.filter((response) => ast.http.status.isSuccess(response))
+  const success = withSchema.filter((response) => http.status.isSuccess(response))
   const responses = success.length > 0 ? success : withSchema
 
   if (!responses.length) {

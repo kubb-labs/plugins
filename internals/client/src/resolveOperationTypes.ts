@@ -1,5 +1,4 @@
-import type { ast } from '@internals/ast'
-import { Diagnostics, operationKey, type TemplateContext, text } from 'kubb/kit'
+import { type ast, Diagnostics, operationKey, type TemplateContext, text } from 'kubb/kit'
 import { pluginTsName, type ResolverTs } from '@kubb/plugin-ts'
 import type { PluginValibot } from '@kubb/plugin-valibot'
 import type { PluginZod } from '@kubb/plugin-zod'

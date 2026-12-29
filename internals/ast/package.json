@@ -2,7 +2,7 @@
   "name": "@internals/ast",
   "version": "0.0.0",
   "private": true,
-  "description": "The `ast` namespace for the plugins of Kubb: the `ast` of `kubb/kit`, plus helpers only plugins need. Not intended for direct use.",
+  "description": "AST helpers only the plugins of Kubb need, next to the `ast` of `kubb/kit`. Not intended for direct use.",
   "keywords": [
     "ast",
     "internal",

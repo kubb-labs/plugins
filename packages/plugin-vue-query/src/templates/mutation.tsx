@@ -1,8 +1,8 @@
-import { ast } from '@internals/ast'
+import { http } from '@internals/ast'
 import { requestGroupOrder } from '@internals/shared'
 import { resolveClientOperation } from '@internals/client'
 import { classifyOperation, HookFile, MutationKey, resolveHookFile } from '@internals/tanstack-query'
-import { defineTemplate } from 'kubb/kit'
+import { ast, defineTemplate } from 'kubb/kit'
 import { File } from 'kubb/jsx'
 import { Mutation } from '../components/Mutation.tsx'
 import type { PluginVueQuery } from '../types'
@@ -34,7 +34,7 @@ export const mutationOperation = defineTemplate<PluginVueQuery>({
     const hook = resolveHookFile({ ctx, node, variant: 'mutation', contractOp, returnType: ctx.options.returnType })
 
     // The contract body unwraps each request group with `toValue()`, so it needs the runtime import.
-    const groups = ast.http.getRequestGroups(node)
+    const groups = http.getRequestGroups(node)
     const hasRequestGroups = requestGroupOrder.some((key) => groups[key])
 
     return (

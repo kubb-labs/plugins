@@ -1,7 +1,6 @@
-import { ast } from '@internals/ast'
 import path from 'node:path'
 import { createTemplateContext } from '#mocks'
-import { createResolver, Diagnostics } from 'kubb/kit'
+import { ast, createResolver, Diagnostics } from 'kubb/kit'
 import type { Memo, Resolver } from 'kubb/kit'
 import { describe, expect, test } from 'vitest'
 import { resolveClientOperation } from './resolveClientOperation.ts'

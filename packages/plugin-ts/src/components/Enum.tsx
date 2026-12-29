@@ -1,6 +1,5 @@
-import type { ast } from '@internals/ast'
 import { ensureValidVarName } from '@internals/utils'
-import { casing, text } from 'kubb/kit'
+import { type ast, casing, text } from 'kubb/kit'
 import { Code, Origin, Type } from 'kubb/jsx'
 import type { KubbReactNode } from 'kubb/jsx'
 import * as factory from '../factory.ts'

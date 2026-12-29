@@ -1,8 +1,8 @@
-import { ast } from '@internals/ast'
+import { asType, http } from '@internals/ast'
 import { getPerContentTypeName, requirePrinter, resolveContentTypeVariants, toResponseContent, withMissingImports } from '@internals/shared'
 import { jsDocEscape } from '@internals/utils'
 import { createImportAliases } from '../utils/imports.ts'
-import { defineTemplate } from 'kubb/kit'
+import { ast, defineTemplate } from 'kubb/kit'
 import { buildParams, enumTypeName, pluginTsName } from '@kubb/plugin-ts'
 import { File, Function, Raw } from 'kubb/jsx'
 import { Faker } from '../components/Faker.tsx'
@@ -70,7 +70,7 @@ export const fakerSchema = defineTemplate<PluginFaker>({
         />
         {regexGenerator === 'randexp' && <File.Import names={[{ name: 'default', alias: 'RandExp', space: 'value' }]} path={'randexp'} />}
         {dateParser !== 'faker' && <File.Import names={[{ name: 'default', alias: dateParserName(dateParser), space: 'value' }]} path={dateParser} />}
-        {typeReference.import && <File.Import names={ast.imports.asType(typeReference.import)} root={meta.file.path} path={typeReference.import.path} />}
+        {typeReference.import && <File.Import names={asType(typeReference.import)} root={meta.file.path} path={typeReference.import.path} />}
         {seed !== undefined ? <Raw name="faker-seed">{`faker.seed(${JSON.stringify(seed)})`}</Raw> : undefined}
         <Faker
           name={meta.name}
@@ -95,7 +95,7 @@ export const fakerOperation = defineTemplate<PluginFaker>({
 
     const tsResolver = ctx.getResolver(pluginTsName)
 
-    const { path: pathParams, query: queryParams, header: headerParams, cookie: cookieParams } = ast.http.groupParameters(node)
+    const { path: pathParams, query: queryParams, header: headerParams, cookie: cookieParams } = http.groupParameters(node)
     const paramGroups = (
       [
         { params: pathParams, name: ctx.resolver.param.path, typeName: tsResolver.param.path },
@@ -164,7 +164,7 @@ export const fakerOperation = defineTemplate<PluginFaker>({
       (schema) => ({ ...schema, description: node.requestBody?.description ?? schema.description }),
     )
     const responseName = ctx.resolver.response.response(node)
-    const importedResponseNames = new Set(ast.http.responses.getImportedNames(node.responses).map((name) => ctx.resolver.name(name)))
+    const importedResponseNames = new Set(http.responses.getImportedNames(node.responses).map((name) => ctx.resolver.name(name)))
     const hasResponseNameCollision = importedResponseNames.has(responseName)
     const localHelperNames = new Set([
       ...paramGroups.map((group) => group.name),
@@ -213,7 +213,7 @@ export const fakerOperation = defineTemplate<PluginFaker>({
 
       return (
         <>
-          {typeReference.import && <File.Import names={ast.imports.asType(typeReference.import)} root={meta.file.path} path={typeReference.import.path} />}
+          {typeReference.import && <File.Import names={asType(typeReference.import)} root={meta.file.path} path={typeReference.import.path} />}
           <Faker
             name={name}
             typeName={typeReference.typeName}
@@ -252,7 +252,7 @@ export const fakerOperation = defineTemplate<PluginFaker>({
 
       return (
         <>
-          {typeReference.import && <File.Import names={ast.imports.asType(typeReference.import)} root={meta.file.path} path={typeReference.import.path} />}
+          {typeReference.import && <File.Import names={asType(typeReference.import)} root={meta.file.path} path={typeReference.import.path} />}
           <Function
             export
             name={name}

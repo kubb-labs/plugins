@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { get, groupByName } from './server.ts'
+import { getServer, groupServersByName } from './server.ts'
 
 const servers = [
   { url: 'https://a.example.com', name: 'a' },
@@ -10,13 +10,13 @@ const servers = [
 
 describe('server', () => {
   it('selects by index and falls back to the first', () => {
-    expect(get({ servers, index: 1 })?.url).toBe('https://b.example.com')
-    expect(get({ servers, index: 9 })?.url).toBe('https://a.example.com')
-    expect(get({ servers: undefined })).toBeUndefined()
+    expect(getServer({ servers, index: 1 })?.url).toBe('https://b.example.com')
+    expect(getServer({ servers, index: 9 })?.url).toBe('https://a.example.com')
+    expect(getServer({ servers: undefined })).toBeUndefined()
   })
 
   it('maps named servers, first name wins', () => {
-    const named = groupByName(servers)
+    const named = groupServersByName(servers)
     expect([...named.keys()]).toEqual(['a', 'b'])
     expect(named.get('a')?.url).toBe('https://a.example.com')
   })

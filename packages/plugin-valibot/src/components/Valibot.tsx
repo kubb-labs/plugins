@@ -1,4 +1,4 @@
-import type { ast } from '@internals/ast'
+import type { ast } from 'kubb/kit'
 import { resolveTypeGuards } from '@internals/shared'
 import { Const, Function, Schema, Type } from 'kubb/jsx'
 import type { KubbReactNode } from 'kubb/jsx'

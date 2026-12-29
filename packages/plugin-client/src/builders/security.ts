@@ -1,6 +1,6 @@
-import { ast } from '@internals/ast'
+import { getRequirements } from '@internals/ast'
 import { isValidVarName, objectKey, toLiteral } from '@internals/utils'
-import { text } from 'kubb/kit'
+import { type ast, text } from 'kubb/kit'
 
 /**
  * A resolved security scheme. The runtime calls the configured `auth` resolver with this object and places the
@@ -89,7 +89,7 @@ export function getOperationSecurity({
   schemes: Array<ast.AuthScheme> | undefined
   hoist?: boolean
 }): Array<SecurityRequirement> | undefined {
-  const security = ast.auth.getRequirements({ auth, schemes }).flatMap((requirement): Array<SecurityRequirement> => {
+  const security = getRequirements({ auth, schemes }).flatMap((requirement): Array<SecurityRequirement> => {
     const resolved = requirement.flatMap(({ name, credential, scopes }): Array<OperationAuth> => {
       const entry = resolveCredential(credential)
       return entry ? [{ ...entry, ...(scopes.length ? { scopes } : {}), ...(hoist ? { ref: name } : {}) }] : []
@@ -103,7 +103,7 @@ export function getOperationSecurity({
 
 /** True when every requirement has a scheme that needs a token. `security: [{}]` and `mutualTLS` alone need none. */
 export function isAuthRequired({ auth, schemes }: { auth: Array<ast.AuthRequirement> | undefined; schemes: Array<ast.AuthScheme> | undefined }): boolean {
-  const requirements = ast.auth.getRequirements({ auth, schemes })
+  const requirements = getRequirements({ auth, schemes })
   return requirements.length > 0 && requirements.every((requirement) => requirement.some(({ credential }) => resolveCredential(credential) !== null))
 }
 

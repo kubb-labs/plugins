@@ -1,4 +1,4 @@
-import { ast } from '@internals/ast'
+import { ast } from 'kubb/kit'
 import { describe, expect, it } from 'vitest'
 import { resolveTypeReference } from './utils.ts'
 

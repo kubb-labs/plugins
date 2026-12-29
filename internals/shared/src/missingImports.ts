@@ -1,5 +1,5 @@
-import { ast } from '@internals/ast'
-import type { FileTarget, Group, Output, RefName, Resolver } from 'kubb/kit'
+import { asType } from '@internals/ast'
+import { ast, type FileTarget, type Group, type Output, type RefName, type Resolver } from 'kubb/kit'
 
 // Kubb v5 has `resolver.imports` and v6 does not, so its type is written out here.
 type CustomImports = {
@@ -141,7 +141,7 @@ export function withMissingImports<TPrinter extends ImportingPrinter>({
       }
 
       const imports = missing.map((entry) =>
-        ast.factory.createImport({ names: space === 'type' ? ast.imports.asType(entry) : ast.file.getNames(entry), path: entry.path, root: filePath }),
+        ast.factory.createImport({ names: space === 'type' ? asType(entry) : ast.file.getNames(entry), path: entry.path, root: filePath }),
       )
       return [...declared, ...imports]
     },

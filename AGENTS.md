@@ -49,7 +49,7 @@ Each plugin in the `packages/` directory follows a consistent structure:
 
 The `internals/` directory provides shared utilities:
 
-- `ast` holds the `ast` namespace plugins import (`import { ast } from '@internals/ast'`): the `ast` of `kubb/kit`, plus helpers only plugins need. A new core type is listed by name in `core.ts`
+- `ast` holds the AST helpers only plugins need, such as `http.getRequestGroups`. Import `ast` itself from `kubb/kit`
 - `shared` holds the operation, schema and resolver builders several plugins use
 - `client` holds the helpers that let the query and MCP plugins find the registered client plugin
 - `tanstack-query` holds shared TanStack Query utilities

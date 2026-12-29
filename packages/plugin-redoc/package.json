@@ -73,7 +73,6 @@
     "typecheck": "tsc"
   },
   "devDependencies": {
-    "@internals/ast": "workspace:*",
     "kubb": "catalog:"
   },
   "peerDependencies": {

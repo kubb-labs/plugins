@@ -1,14 +1,13 @@
 import { describe, expect, it, test } from 'vitest'
 import { ast } from 'kubb/kit'
-import type { HttpOperationNode, ParameterNode, ResponseNode, StatusCode } from '../core.ts'
-import { getKind } from '../mediaType.ts'
+import { getMediaKind } from '../mediaType.ts'
 import { getBaseURL, getRequestGroups, groupParameters, requestBody, responses, status } from './index.ts'
 
 const { createContent, createRequestBody, createResponse, createSchema } = ast.factory
 
 // Like the adapter, a body-less response keeps one entry with an empty `contentType`.
-function response(statusCode: StatusCode, withBody = false): ResponseNode {
-  return { kind: 'Response', statusCode, content: [{ kind: 'Content', contentType: withBody ? 'application/json' : '' }] } as ResponseNode
+function response(statusCode: ast.StatusCode, withBody = false): ast.ResponseNode {
+  return { kind: 'Response', statusCode, content: [{ kind: 'Content', contentType: withBody ? 'application/json' : '' }] } as ast.ResponseNode
 }
 
 describe('http.status', () => {
@@ -51,7 +50,7 @@ describe('http.responses', () => {
   it('collects the ref names the response bodies import', () => {
     const pet = createSchema({ type: 'ref', name: 'Pet', ref: '#/components/schemas/Pet' })
     const error = createSchema({ type: 'ref', name: 'Error', ref: '#/components/schemas/Error' })
-    const withSchema = (statusCode: StatusCode, schema: ReturnType<typeof createSchema>) =>
+    const withSchema = (statusCode: ast.StatusCode, schema: ReturnType<typeof createSchema>) =>
       createResponse({ statusCode, content: [createContent({ contentType: 'application/json', schema })] })
 
     expect(responses.getImportedNames([withSchema('200', pet), response('204'), withSchema('404', error)])).toEqual(['Pet', 'Error'])
@@ -91,7 +90,7 @@ describe('http.status.toCode', () => {
 
 describe('http.groupParameters', () => {
   it('groups by location and keeps the first of a repeated name', () => {
-    const param = (name: string, location: ParameterNode['in']) => ({ kind: 'Parameter', name, in: location }) as ParameterNode
+    const param = (name: string, location: ast.ParameterNode['in']) => ({ kind: 'Parameter', name, in: location }) as ast.ParameterNode
     const groups = groupParameters({ parameters: [param('id', 'path'), param('q', 'query'), param('q', 'query'), param('x', 'header'), param('s', 'cookie')] })
     expect(Object.fromEntries(Object.entries(groups).map(([key, list]) => [key, list.map((p) => p.name)]))).toEqual({
       path: ['id'],
@@ -102,14 +101,14 @@ describe('http.groupParameters', () => {
   })
 
   it('builds the groups once per node', () => {
-    const node = { parameters: [{ kind: 'Parameter', name: 'id', in: 'path' } as ParameterNode] }
+    const node = { parameters: [{ kind: 'Parameter', name: 'id', in: 'path' } as ast.ParameterNode] }
     expect(groupParameters(node)).toBe(groupParameters(node))
   })
 })
 
 describe('http.groupParameters querystring', () => {
   it('puts a whole querystring parameter in the query group after the query parameters', () => {
-    const param = (name: string, location: ParameterNode['in']) => ({ kind: 'Parameter', name, in: location }) as ParameterNode
+    const param = (name: string, location: ast.ParameterNode['in']) => ({ kind: 'Parameter', name, in: location }) as ast.ParameterNode
     expect(
       groupParameters({ parameters: [param('filter', 'querystring'), param('page', 'query'), param('page', 'querystring')] }).query.map((p) => p.name),
     ).toEqual(['page', 'filter'])
@@ -125,8 +124,8 @@ describe('http.status with a response', () => {
 })
 
 describe('http.getRequestGroups', () => {
-  const param = (name: string, location: ParameterNode['in'], required = false) =>
-    ({ kind: 'Parameter', name, in: location, required, schema: createSchema({ type: 'string' }) }) as ParameterNode
+  const param = (name: string, location: ast.ParameterNode['in'], required = false) =>
+    ({ kind: 'Parameter', name, in: location, required, schema: createSchema({ type: 'string' }) }) as ast.ParameterNode
   const schema = createSchema({ type: 'string' })
 
   it('summarizes the groups, required members and body media types', () => {
@@ -158,10 +157,10 @@ describe('http.getRequestGroups', () => {
 })
 
 describe('http.responses.getUnion', () => {
-  const resolver = { response: { status: (_: unknown, statusCode: StatusCode) => `Status${statusCode}` } }
-  const node = (...items: Array<ResponseNode>) =>
-    ({ operationId: 'x', method: 'GET', path: '/', protocol: 'http', responses: items }) as unknown as HttpOperationNode
-  const withSchema = (statusCode: StatusCode) =>
+  const resolver = { response: { status: (_: unknown, statusCode: ast.StatusCode) => `Status${statusCode}` } }
+  const node = (...items: Array<ast.ResponseNode>) =>
+    ({ operationId: 'x', method: 'GET', path: '/', protocol: 'http', responses: items }) as unknown as ast.HttpOperationNode
+  const withSchema = (statusCode: ast.StatusCode) =>
     createResponse({ statusCode, content: [createContent({ contentType: 'application/json', schema: createSchema({ type: 'string' }) })] })
 
   it('unions the success responses with a body', () => {
@@ -174,13 +173,13 @@ describe('http.responses.getUnion', () => {
     expect(responses.getUnion(node(response('204')), resolver)).toBeNull()
   })
 })
-describe('mediaType.getKind on stream entries', () => {
+describe('getMediaKind on stream entries', () => {
   test.each([
     ['text/event-stream without framing', { contentType: 'text/event-stream; charset=utf-8' }, 'eventStream'],
     ['JSON Lines without framing', { contentType: 'application/jsonl', stream: {} }, 'lineStream'],
     ['multipart/mixed with an item schema', { contentType: 'multipart/mixed', stream: {} }, null],
     ['plain JSON', { contentType: 'application/json' }, 'json'],
   ] as const)('%s', (_, entry, expected) => {
-    expect(getKind(entry)).toBe(expected)
+    expect(getMediaKind(entry)).toBe(expected)
   })
 })

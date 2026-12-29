@@ -1,4 +1,5 @@
-import { ast } from '@internals/ast'
+import { containsCircular } from '@internals/ast'
+import { ast } from 'kubb/kit'
 import { jsDocEscape, objectKey } from '@internals/utils'
 import { File, Function } from 'kubb/jsx'
 import type { KubbReactNode } from 'kubb/jsx'
@@ -90,7 +91,7 @@ export function Faker({ node, description, name, typeName, printer, canOverride,
   const hasGetters =
     node.type === 'object' &&
     !!cyclicSchemas &&
-    (node.properties ?? []).some((p) => ast.graph.containsCircular(p.schema, { circularSchemas: cyclicSchemas, excludeName: schemaName }))
+    (node.properties ?? []).some((p) => containsCircular(p.schema, { circularSchemas: cyclicSchemas, excludeName: schemaName }))
 
   // A non-object root (such as an `allOf` with a `oneOf` member) or an object padded up to `minProperties` gives
   // `defaultFakeData` a type TypeScript does not relate to the `Omit` of it.

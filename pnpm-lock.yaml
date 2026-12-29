@@ -840,9 +840,6 @@ importers:
 
   internals/client:
     dependencies:
-      '@internals/ast':
-        specifier: workspace:*
-        version: link:../ast
       '@kubb/plugin-ts':
         specifier: workspace:*
         version: link:../../packages/plugin-ts
@@ -1096,9 +1093,6 @@ importers:
         specifier: workspace:^
         version: link:../plugin-ts
     devDependencies:
-      '@internals/ast':
-        specifier: workspace:*
-        version: link:../../internals/ast
       '@internals/client':
         specifier: workspace:*
         version: link:../../internals/client
@@ -1120,9 +1114,6 @@ importers:
 
   packages/plugin-redoc:
     devDependencies:
-      '@internals/ast':
-        specifier: workspace:*
-        version: link:../../internals/ast
       kubb:
         specifier: 'catalog:'
         version: 5.45.0(@kubb/build@5.45.0)(@scalar/openapi-types@0.9.10)(rolldown@1.5.1)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
@@ -1133,9 +1124,6 @@ importers:
         specifier: workspace:^
         version: link:../plugin-ts
     devDependencies:
-      '@internals/ast':
-        specifier: workspace:*
-        version: link:../../internals/ast
       '@internals/client':
         specifier: workspace:*
         version: link:../../internals/client

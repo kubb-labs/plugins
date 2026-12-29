@@ -1,4 +1,4 @@
-import { ast } from '@internals/ast'
+import { getNumberBounds } from '@internals/ast'
 import {
   conditionExpression,
   defaultLiteral,
@@ -10,7 +10,7 @@ import {
   numericLiteral,
 } from '@internals/shared'
 import { objectKey, toRegExpString } from '@internals/utils'
-import { text } from 'kubb/kit'
+import { ast, text } from 'kubb/kit'
 import type { PrinterValibotNodes, PrinterValibotOptions } from './printers/printerValibot.ts'
 
 export type LengthConstraints = { min?: number; max?: number; pattern?: string }
@@ -88,7 +88,7 @@ export function memberActions({
   if (member.primitive === 'number' || member.primitive === 'integer') {
     const numeric = ast.schema.narrow(member, 'number') ?? ast.schema.narrow(member, 'integer') ?? {}
     // The base decides the value the bounds compare with: a bigint base takes bigint bounds.
-    if (base.type === ast.schema.types.bigint) return numberActions(ast.schema.getNumberBounds({ ...numeric, format: undefined, integer: true }), true)
+    if (base.type === ast.schema.types.bigint) return numberActions(getNumberBounds({ ...numeric, format: undefined, integer: true }), true)
 
     return [...(member.primitive === 'integer' && base.type !== ast.schema.types.integer ? ['v.integer()'] : []), ...numberActions(numeric)]
   }

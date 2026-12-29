@@ -1,6 +1,5 @@
-import { ast } from '@internals/ast'
 import { namedFile } from '@internals/shared'
-import { casing, code, defineTemplate } from 'kubb/kit'
+import { ast, casing, code, defineTemplate } from 'kubb/kit'
 import type { PluginMsw } from '../types'
 
 /**

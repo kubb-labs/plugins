@@ -1,7 +1,6 @@
-import type { ast } from '@internals/ast'
 import type { FunctionParametersNode, ResolverTs } from '@kubb/plugin-ts'
 import { functionPrinter } from '@kubb/plugin-ts'
-import { text } from 'kubb/kit'
+import { type ast, text } from 'kubb/kit'
 import { Function } from 'kubb/jsx'
 import type { KubbReactNode } from 'kubb/jsx'
 import { buildHookParams, buildResponseTypes, resolveMutationRequestType } from '@internals/tanstack-query'

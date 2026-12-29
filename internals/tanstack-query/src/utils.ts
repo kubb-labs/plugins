@@ -1,5 +1,5 @@
-import { ast } from '@internals/ast'
-import { text } from 'kubb/kit'
+import { http } from '@internals/ast'
+import { ast, text } from 'kubb/kit'
 import { getResponseContentTypeInfo, resolveErrorNames, resolveSuccessNames, buildClientOptionType, requestGroupOrder, getStream } from '@internals/shared'
 import { createFunctionParameter, createFunctionParameters, createObjectBindingPattern, createTypeLiteral } from '@kubb/plugin-ts'
 import type { FunctionParameterNode, FunctionParametersNode, ResolverTs } from '@kubb/plugin-ts'
@@ -51,7 +51,7 @@ export type BuildGroupedRequestParamOptions = {
  */
 export function buildGroupedRequestParam(node: ast.OperationNode, options: BuildGroupedRequestParamOptions): FunctionParameterNode | null {
   const { resolver, keys = requestGroupOrder, memberTypeWrapper, optionalHeaders = false, withContentType = false } = options
-  const groups = ast.http.getRequestGroups(node)
+  const groups = http.getRequestGroups(node)
   const names = keys.filter((key) => groups[key])
 
   if (names.length === 0) {
@@ -155,7 +155,7 @@ export type BuildClientCallOptions = {
  */
 export function buildClientCall(node: ast.OperationNode, options: BuildClientCallOptions): string {
   const { clientName, signal = false, unwrapName, withContentType = false, pageParam } = options
-  const groups = ast.http.getRequestGroups(node)
+  const groups = http.getRequestGroups(node)
   const names = requestGroupOrder.filter((key) => groups[key])
   const member = (name: RequestGroupKey) => {
     const value = unwrapName ? unwrapName(name) : name
@@ -263,7 +263,7 @@ function resolveFallbackPageParamType(initialPageParam: InfiniteConfig['initialP
  * so callers can reuse it when rewriting the paginated request.
  */
 export function resolvePageParamType(node: ast.OperationNode, { resolver, initialPageParam, queryParam }: ResolvePageParamTypeOptions): PageParamType {
-  const firstQueryParam = ast.http.groupParameters(node).query[0]
+  const firstQueryParam = http.groupParameters(node).query[0]
   const groupName = firstQueryParam ? resolver.param.query(node, firstQueryParam) : null
   const individualName = firstQueryParam ? resolver.param.name(node, firstQueryParam) : null
   const queryParamsTypeName = groupName !== individualName ? groupName : null
@@ -382,7 +382,7 @@ export function resolveInfiniteConfig(infinite: Partial<InfiniteConfig> | false)
 export function matchesInfinite(node: ast.OperationNode, infinite: InfiniteConfig): boolean {
   if (!infinite.queryParam) return false
   // Strip trailing '?' which OpenAPI specs sometimes append to parameter names to denote optionality
-  return ast.http.groupParameters(node).query.some((param) => param.name.replace(/\?$/, '') === infinite.queryParam)
+  return http.groupParameters(node).query.some((param) => param.name.replace(/\?$/, '') === infinite.queryParam)
 }
 
 /**
@@ -398,7 +398,7 @@ export function getDefaultPageParamsWarning(node: ast.OperationNode, infinite: I
     !infinite.cursorParam
   if (!usesDefault) return null
 
-  const content = ast.http.responses.findPrimary(node)?.content
+  const content = http.responses.findPrimary(node)?.content
   const jsonContent = content?.find((item) => ast.mediaType.isJson(item)) ?? content?.[0]
   const schema = jsonContent?.schema
 
@@ -422,7 +422,7 @@ export const queryKeyGroupOrder = ['path', 'query', 'body', 'headers'] as const
  * only when one is accepted.
  */
 export function hasQueryKeyParams(node: ast.OperationNode): boolean {
-  const groups = ast.http.getRequestGroups(node)
+  const groups = http.getRequestGroups(node)
   return queryKeyGroupOrder.some((key) => groups[key])
 }
 
@@ -462,7 +462,7 @@ export function resolveMutationRequestType(node: ast.OperationNode, resolver: Re
 
   const optionsName = resolver.response.options(node)
   const response = getResponseContentTypeInfo(node)
-  if (!ast.http.getRequestGroups(node).hasContentTypeChoice || !response.isMultipleContentTypes) return optionsName
+  if (!http.getRequestGroups(node).hasContentTypeChoice || !response.isMultipleContentTypes) return optionsName
 
   // An inline options type is a union, so it needs parentheses. `string` keeps its bare request media type form assignable.
   const base = /^[\w$]+$/.test(optionsName) ? optionsName : `(${optionsName})`
@@ -473,7 +473,7 @@ export function resolveMutationRequestType(node: ast.OperationNode, resolver: Re
  * Builds the object literal that unwraps each request group's getter before it reaches `queryKey`/`queryOptions`; `null` without a request group.
  */
 export function buildResolvedRequestParams(node: ast.OperationNode): string | null {
-  const groups = ast.http.getRequestGroups(node)
+  const groups = http.getRequestGroups(node)
   const names = requestGroupOrder.filter((key) => groups[key])
   if (names.length === 0) return null
   return `{ ${names.map((name) => `${name}: typeof ${name} === 'function' ? ${name}() : ${name}`).join(', ')} }`

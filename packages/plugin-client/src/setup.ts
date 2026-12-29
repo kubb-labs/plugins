@@ -1,7 +1,6 @@
-import { ast } from '@internals/ast'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { type Config, Resolver, type Template } from 'kubb/kit'
+import { ast, type Config, Resolver, type Template } from 'kubb/kit'
 import { pluginTsName } from '@kubb/plugin-ts'
 import { pluginValibotName, pluginZodName, resolveValidatorLibrary } from './builders/validatorLibrary.ts'
 import { createClientTemplates } from './templates/client.tsx'
