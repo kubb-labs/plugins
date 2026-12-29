@@ -28,8 +28,11 @@ import { expect, type Mock, vi } from 'vitest'
 // Only Kubb v5 has it. Read from the namespace, since a named import of it fails to load on v6.
 const { memoryStorage } = kit as unknown as { memoryStorage?: () => unknown }
 
-// `storage` is a key of `Config` on Kubb v5 only, so this is `{ storage }` there and `{}` on v6.
-type InMemory<TConfig> = TConfig & Pick<Config, Extract<keyof Config, 'storage'>>
+/**
+ * `TConfig` with what {@link inMemory} adds. `storage` is a key of `Config` on Kubb v5 only, so that
+ * is `{ storage }` there and nothing on v6.
+ */
+export type InMemory<TConfig> = TConfig & Pick<Config, Extract<keyof Config, 'storage'>>
 
 /**
  * Makes a build keep its output in memory: `memoryStorage()` on Kubb v5, `output.write: false` on v6.
