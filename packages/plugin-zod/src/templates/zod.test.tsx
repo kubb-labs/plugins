@@ -1265,6 +1265,13 @@ describe('zodGenerator — inferred aliases', () => {
     expect(source).toContain('export type BookSlotOptionsSchemaType = z.infer<typeof bookSlotOptionsSchema>')
   })
 
+  test('inferred: true writes a response type for an operation without responses', async () => {
+    const node = ast.factory.createOperation({ operationId: 'listPets', method: 'GET', path: '/pets', tags: ['pets'], responses: [] })
+
+    expect(await renderOperation(node, resolveOptions(true))).toContain('export type ListPetsResponseSchemaType = z.infer<typeof listPetsResponseSchema>')
+    expect(await renderOperation(node, resolveOptions(false))).not.toContain('listPetsResponseSchema')
+  })
+
   test("inferred: 'codec' reads request schemas from their input and response schemas from their output", async () => {
     const source = await renderOperation(bookSlot, resolveOptions('codec'))
     expect(source).toContain('export type BookSlotBodySchemaType = z.input<typeof bookSlotBodySchema>')

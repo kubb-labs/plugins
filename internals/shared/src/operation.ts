@@ -657,7 +657,8 @@ export type BuildOperationSchemaEntriesOptions = {
 /**
  * The schemas a validator plugin writes into the file of an operation, in file order: every parameter, every response
  * and its headers, the success and error unions, the request body, and the parameter groups. `inferred` adds the
- * options object and the per-status record, for callers that take their types from the plugin.
+ * options object, the per-status record, and the success union of an operation without responses, for callers that take
+ * their types from the plugin.
  * A request-direction entry has `direction: 'encode'`. An entry without a schema is one the caller skips.
  */
 export function buildOperationSchemaEntries({ node, resolver, inferred }: BuildOperationSchemaEntriesOptions): Array<OperationSchemaEntry> {
@@ -688,7 +689,8 @@ export function buildOperationSchemaEntries({ node, resolver, inferred }: BuildO
   const success = withSchema.filter((res) => ast.http.status.isSuccess(res))
   const errors = withSchema.filter((res) => !ast.http.status.isSuccess(res))
   const unions = [
-    ...(withSchema.length > 0 ? [responseUnion(success, resolver.response.response(node), true)] : []),
+    // The hooks name the inferred type of every operation, also of one that declares no responses.
+    ...(inferred || withSchema.length > 0 ? [responseUnion(success, resolver.response.response(node), true)] : []),
     ...(errors.length > 0 ? [responseUnion(errors, resolver.response.error(node), false)] : []),
   ]
 

@@ -56,7 +56,7 @@ export function buildValidatorHooks({ node, validator, schemaResolver }: BuildVa
   const parsesResponse = schemaResolver && resolveResponseValidator(validator)
 
   // Success responses validate with the success-only `<operation>ResponseSchema`; error bodies with the schema of their status.
-  // The schema plugins emit that schema only for an operation with a response body schema.
+  // Without `inferred`, the schema plugins emit that schema only for an operation with a response body schema.
   const hasResponseSchema = node.responses.some((res) => res.content?.some((entry) => entry.schema))
   const response = parsesResponse && hasResponseSchema ? schemaResolver.response.response(node) || null : null
   const errorParse = parsesResponse ? buildErrorParse(node, schemaResolver) : null
