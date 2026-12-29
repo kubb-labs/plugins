@@ -1,5 +1,19 @@
 # @kubb/plugin-axios
 
+## 6.10.3
+
+### Patch Changes
+
+- [#1799](https://github.com/kubb-labs/plugins/pull/1799) [`e8f26e1`](https://github.com/kubb-labs/plugins/commit/e8f26e1dc8996c28385b23d595e8089e0acfd226) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.45.2, and try the plugins on Kubb v6 with the npm tag `beta`.
+  
+  - The generated code is the same.
+  
+  ```bash
+  npm install kubb@beta @kubb/plugin-ts@beta
+  ```
+- Updated dependencies [[`e8f26e1`](https://github.com/kubb-labs/plugins/commit/e8f26e1dc8996c28385b23d595e8089e0acfd226)]:
+  - @kubb/plugin-client@6.9.4
+
 ## 6.10.2
 
 ### Patch Changes

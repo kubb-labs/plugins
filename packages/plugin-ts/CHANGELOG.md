@@ -1,5 +1,19 @@
 # @kubb/plugin-ts
 
+## 6.0.17
+
+### Patch Changes
+
+- [#1799](https://github.com/kubb-labs/plugins/pull/1799) [`e8f26e1`](https://github.com/kubb-labs/plugins/commit/e8f26e1dc8996c28385b23d595e8089e0acfd226) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.45.2, and try the plugins on Kubb v6 with the npm tag `beta`.
+  
+  - The generated code is the same.
+  
+  ```bash
+  npm install kubb@beta @kubb/plugin-ts@beta
+  ```
+
+- [#1797](https://github.com/kubb-labs/plugins/pull/1797) [`6b2e1b3`](https://github.com/kubb-labs/plugins/commit/6b2e1b343675cba9784853c40d594fd4aa780125) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - A `printer.nodes` handler that returns a TypeScript compiler node now prints through `print` from `@kubb/kit`, so `@kubb/plugin-ts` no longer needs `@kubb/parser-ts`. Kubb removed parsers and prints TypeScript itself. Remove `@kubb/parser-ts` from your project and set `output.extension` in place of `parserTs({ extension })`.
+
 ## 6.0.16
 
 ### Patch Changes

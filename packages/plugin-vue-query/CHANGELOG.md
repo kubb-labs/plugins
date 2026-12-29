@@ -1,5 +1,19 @@
 # @kubb/plugin-vue-query
 
+## 5.14.16
+
+### Patch Changes
+
+- [#1799](https://github.com/kubb-labs/plugins/pull/1799) [`e8f26e1`](https://github.com/kubb-labs/plugins/commit/e8f26e1dc8996c28385b23d595e8089e0acfd226) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.45.2, and try the plugins on Kubb v6 with the npm tag `beta`.
+  
+  - The generated code is the same.
+  
+  ```bash
+  npm install kubb@beta @kubb/plugin-ts@beta
+  ```
+- Updated dependencies [[`e8f26e1`](https://github.com/kubb-labs/plugins/commit/e8f26e1dc8996c28385b23d595e8089e0acfd226), [`6b2e1b3`](https://github.com/kubb-labs/plugins/commit/6b2e1b343675cba9784853c40d594fd4aa780125)]:
+  - @kubb/plugin-ts@6.0.17
+
 ## 5.14.15
 
 ### Patch Changes
