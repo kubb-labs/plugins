@@ -97,7 +97,7 @@ export function createMockedSetupContext<TFactory extends PluginType = PluginTyp
   plugins = [],
   options = {} as TFactory['options'],
 }: MockedSetupContextOptions<TFactory> = {}): MockedSetupContext<TFactory> {
-  const registered = plugins.map((name) => ({ name }) as unknown as Plugin)
+  const registered = plugins.map((name) => ({ name, meta: { name } }) as unknown as Plugin)
   const ctx = {
     config: { root: '.', output: { path: './gen' }, plugins: registered } as unknown as Config,
     options,
@@ -131,8 +131,11 @@ export type MockedAdapterOptions<TOptions extends AdapterType = AdapterType> = {
 }
 
 export function createMockedAdapter<TOptions extends AdapterType = AdapterType>(options: MockedAdapterOptions<TOptions> = {}): Adapter<TOptions> {
+  const name = (options.name ?? 'oas') as TOptions['name']
+
   return {
-    name: (options.name ?? 'oas') as TOptions['name'],
+    name,
+    meta: { name },
     options: (options.resolvedOptions ?? {}) as TOptions['resolvedOptions'],
     parse: options.parse ?? (async () => ({ node: ast.factory.createInput(), document: null })),
     validate: async () => {},
