@@ -1,5 +1,5 @@
 import path, { resolve } from 'node:path'
-import { Driver, printFile } from '@kubb/core'
+import { createFilePrinter, Driver } from '@kubb/core'
 import type {
   Adapter,
   AdapterType,
@@ -258,7 +258,14 @@ async function matchFilesBase(
   return processed
 }
 
-export { printFile }
+const printer = createFilePrinter()
+
+/**
+ * Prints a generated file the way Kubb writes it.
+ */
+export function printFile(file: ast.FileNode): string {
+  return printer.print(file)
+}
 
 const formatOptions: Options = {
   tabWidth: 2,
