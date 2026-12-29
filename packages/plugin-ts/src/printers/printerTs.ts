@@ -214,9 +214,7 @@ function toNodeHandlers(nodes: PrinterTsNodes | undefined): ast.PrinterPartial<f
           node,
         )
         if (result === null || result === undefined) return result
-        return factory.createRaw(
-          typeof result === 'string' ? result : printTs(result as never).trimEnd(),
-        )
+        return factory.createRaw(typeof result === 'string' ? result : printTs(result as never).trimEnd())
       },
     ]),
   )

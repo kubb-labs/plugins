@@ -6,7 +6,17 @@ import path from 'node:path'
 import { promisify } from 'node:util'
 import { type PluginTs, resolverTs, typeSchema, typeOperation } from '@kubb/plugin-ts'
 import { describe, expect, onTestFinished, test } from 'vitest'
-import { createMockedAdapter, createMockedPlugin, createMockedPluginDriver, format, matchFiles, printFile, rawSources, renderTemplate, testConfig } from '#mocks'
+import {
+  createMockedAdapter,
+  createMockedPlugin,
+  createMockedPluginDriver,
+  format,
+  matchFiles,
+  printFile,
+  rawSources,
+  renderTemplate,
+  testConfig,
+} from '#mocks'
 import type { MockedPlugin } from '#mocks'
 import { createPrinterTs } from '../../../plugin-ts/src/printers/printerTs.ts'
 import { createPrinterFaker } from '../printers/printerFaker.ts'
