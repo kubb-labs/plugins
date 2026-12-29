@@ -19,7 +19,7 @@ import { ast, casing, Diagnostics, file, from, Hookable, memo, memoryStorage, wi
 import type { Options } from 'prettier'
 import { format as prettierFormat } from 'prettier'
 import pluginTypescript from 'prettier/plugins/typescript'
-import { jsxRenderer } from '@kubb/renderer-jsx'
+import { renderJsx } from '@kubb/renderer-jsx'
 import { isKubbElement } from '@kubb/renderer-jsx/jsx-runtime'
 import { expect, vi } from 'vitest'
 
@@ -216,7 +216,7 @@ function createMockedPluginContext<TOptions extends PluginType>(opts: RenderTemp
 
 /**
  * Renders a template for a node, or for every operation with an `'Operations'` template, and collects its files on
- * `opts.driver.fileManager`. The operations reach `render` as one `OperationsNode`, and JSX renders with `jsxRenderer`,
+ * `opts.driver.fileManager`. The operations reach `render` as one `OperationsNode`, and JSX renders with `renderJsx`,
  * like kit's visitor.
  */
 export async function renderTemplate<TOptions extends PluginType>(
@@ -232,7 +232,18 @@ export async function renderTemplate<TOptions extends PluginType>(
   const result = await render(transformed, ctx)
   // The files that `ctx.from` named, under kit's memo key.
   const generatedPaths = opts.driver.memo.get('kit:from:paths') as ReadonlySet<string> | undefined
-  await opts.driver.fileManager.dispatch({ result, renderer: isKubbElement(result) ? () => jsxRenderer({ generatedPaths }) : null })
+  const files = isKubbElement(result) ? renderJsx(result) : result
+  await opts.driver.fileManager.dispatch({ result: files && withImportRoots(Array.isArray(files) ? files : [files], generatedPaths), renderer: null })
+}
+
+/**
+ * Writes an import of a generated file relative to the file that has it, as kit's visitor does in a build.
+ */
+function withImportRoots(files: Array<ast.FileNode>, generatedPaths: ReadonlySet<string> | undefined): Array<ast.FileNode> {
+  return files.map((file) => ({
+    ...file,
+    imports: file.imports?.map((node) => (!node.root && generatedPaths?.has(node.path) ? { ...node, root: file.path } : node)),
+  }))
 }
 
 async function matchFilesBase(
