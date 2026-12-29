@@ -3,14 +3,15 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, createKubb } from '@kubb/core'
-import { type Config, Diagnostics, fsStorage, type KubbHooks } from 'kubb/kit'
+import { Hookable } from '@kubb/core'
+import { type Config, Diagnostics, type KubbHooks } from 'kubb/kit'
 import { pluginCypress } from '@kubb/plugin-cypress'
 import { pluginFaker } from '@kubb/plugin-faker'
 import { pluginFetch } from '@kubb/plugin-fetch'
 import { pluginMsw } from '@kubb/plugin-msw'
 import { pluginReactQuery } from '@kubb/plugin-react-query'
 import { pluginTs } from '@kubb/plugin-ts'
+import { build } from '#mocks'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -18,13 +19,12 @@ const output = path.join(__dirname, `.operation-types-${Date.now()}`)
 
 describe("pluginTs({ operations: 'inline' }) with its consumers", () => {
   beforeAll(async () => {
-    const { diagnostics } = await createKubb(
+    const { diagnostics } = await build(
       {
         root: __dirname,
         input: '../../schemas/3.0.x/petStore.yaml',
         output: { path: output, barrel: false },
         adapter: adapterOas({ validate: false }),
-        storage: fsStorage(),
         plugins: [
           pluginTs({ output: { path: './types', barrel: false }, operations: 'inline' }),
           pluginFetch({ output: { path: './clients', barrel: false } }),
@@ -35,7 +35,7 @@ describe("pluginTs({ operations: 'inline' }) with its consumers", () => {
         ],
       } as Config,
       { hooks: new Hookable<KubbHooks>() },
-    ).safeBuild()
+    )
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
   })
 

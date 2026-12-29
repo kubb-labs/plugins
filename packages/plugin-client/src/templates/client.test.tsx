@@ -1,9 +1,8 @@
 import { ast, type Config, type PluginType } from '@kubb/kit'
-import { memoryStorage } from '@kubb/kit'
 import type { PluginTs } from '@kubb/plugin-ts'
 import { resolverTs } from '@kubb/plugin-ts'
 import { describe, expect, test } from 'vitest'
-import { createMockedAdapter, createMockedPlugin, createMockedPluginDriver, matchFiles, rawSources, renderTemplate } from '#mocks'
+import { createMockedAdapter, createMockedPlugin, createMockedPluginDriver, inMemory, matchFiles, rawSources, renderTemplate } from '#mocks'
 import type { MockedPlugin } from '#mocks'
 import { resolverClient } from '../resolvers/resolverClient.ts'
 import type { ClientOptions, ClientResolvedOptions, ResolverClient } from '../types.ts'
@@ -18,14 +17,13 @@ type PluginClient = PluginType<'plugin-client', ClientOptions, ClientResolvedOpt
 // What `@kubb/plugin-client` registers: a user-owned client module, imported exactly as configured.
 const [, customClientOperation] = createClientTemplates<PluginClient>()
 
-const testConfig: Config = {
+const testConfig: Config = inMemory({
   root: '.',
   input: '',
   output: { path: 'test' },
   plugins: [],
   adapter: createMockedAdapter(),
-  storage: memoryStorage(),
-}
+})
 
 const defaultOptions: PluginFetch['resolvedOptions'] = {
   output: { path: '.', mode: 'directory', banner: '/* eslint-disable no-alert, no-console */' },

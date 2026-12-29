@@ -4,8 +4,8 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, createKubb } from '@kubb/core'
-import { type Config, Diagnostics, fsStorage, type KubbHooks } from 'kubb/kit'
+import { Hookable } from '@kubb/core'
+import { type Config, Diagnostics, type KubbHooks } from 'kubb/kit'
 import { pluginFetch } from '@kubb/plugin-fetch'
 import { pluginMcp } from '@kubb/plugin-mcp'
 import { pluginReactQuery } from '@kubb/plugin-react-query'
@@ -13,6 +13,7 @@ import { pluginSwr } from '@kubb/plugin-swr'
 import { pluginTs } from '@kubb/plugin-ts'
 import { pluginVueQuery } from '@kubb/plugin-vue-query'
 import { type PrinterZodNodes, pluginZod } from '@kubb/plugin-zod'
+import { build } from '#mocks'
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -58,17 +59,16 @@ async function loadClient(
   { adapter = {}, revision = '9007199254740993' }: { adapter?: Parameters<typeof adapterOas>[0]; revision?: unknown } = {},
 ) {
   const output = path.join(__dirname, `.codec-${mode}-${Date.now()}`)
-  const { files, diagnostics } = await createKubb(
+  const { files, diagnostics } = await build(
     {
       root: __dirname,
       input: '../../schemas/3.0.x/codecParams.yaml',
       output: { path: output, barrel: false },
       adapter: adapterOas({ validate: false, ...adapter }),
-      storage: fsStorage(),
       plugins,
     } as Config,
     { hooks: new Hookable<KubbHooks>() },
-  ).safeBuild()
+  )
   expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
   const requests: Array<ResolvedRequest> = []

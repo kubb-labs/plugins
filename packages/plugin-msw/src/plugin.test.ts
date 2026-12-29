@@ -1,14 +1,13 @@
-import { createKubb } from '@kubb/core'
 import { defineExtension } from '@kubb/kit'
-import { createMockedSetupContext, registeredTemplates } from '#mocks'
+import { build, createMockedSetupContext, inMemory, registeredTemplates } from '#mocks'
 import { describe, expect, test } from 'vitest'
 import { pluginMsw } from './plugin.ts'
 import type { PluginMswOptions, PluginMsw } from './types.ts'
 
-function setupKubb(options: PluginMswOptions, pluginNames: Array<string>) {
+function buildWith(options: PluginMswOptions, pluginNames: Array<string>) {
   const plugins = pluginNames.map((name) => defineExtension({ kind: 'plugin', meta: { name } })())
 
-  return createKubb({ input: './petStore.yaml', output: { path: './gen' }, plugins: [...plugins, pluginMsw(options)] }).setup()
+  return build(inMemory({ input: './petStore.yaml', output: { path: './gen' }, plugins: [...plugins, pluginMsw(options)] }))
 }
 
 describe('pluginMsw setup', () => {
@@ -22,8 +21,10 @@ describe('pluginMsw setup', () => {
   })
 
   test("parser: 'faker' fails with KUBB_MISSING_DEPENDENCY when plugin-faker is not registered", async () => {
-    await expect(setupKubb({ parser: 'faker' }, ['plugin-ts'])).rejects.toMatchObject({
-      diagnostic: { code: 'KUBB_MISSING_DEPENDENCY', message: 'Plugin "plugin-faker" is required by "plugin-msw" but not found.' },
-    })
+    const { diagnostics } = await buildWith({ parser: 'faker' }, ['plugin-ts'])
+
+    expect(diagnostics).toContainEqual(
+      expect.objectContaining({ code: 'KUBB_MISSING_DEPENDENCY', message: 'Plugin "plugin-faker" is required by "plugin-msw" but not found.' }),
+    )
   })
 })

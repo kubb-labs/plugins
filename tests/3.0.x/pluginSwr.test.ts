@@ -4,12 +4,13 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, createKubb } from '@kubb/core'
-import { type Config, Diagnostics, fsStorage, type KubbHooks } from 'kubb/kit'
+import { Hookable } from '@kubb/core'
+import { type Config, Diagnostics, type KubbHooks } from 'kubb/kit'
 import { pluginAxios } from '@kubb/plugin-axios'
 import { pluginKy } from '@kubb/plugin-ky'
 import { pluginSwr } from '@kubb/plugin-swr'
 import { pluginTs } from '@kubb/plugin-ts'
+import { build } from '#mocks'
 import { describe, expect, test } from 'vitest'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -142,10 +143,9 @@ describe(`plugin-swr options ${version}`, () => {
   test.each(configs)('config testing with config as $name', async ({ name, config }) => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-swr-${name}-`))
     const output = path.join(tmpDir, name)
-    const { files, diagnostics } = await createKubb(
+    const { files, diagnostics } = await build(
       {
         ...config,
-        storage: fsStorage(),
         output: {
           ...config.output,
           path: output,
@@ -154,7 +154,7 @@ describe(`plugin-swr options ${version}`, () => {
       {
         hooks: new Hookable<KubbHooks>(),
       },
-    ).safeBuild()
+    )
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 

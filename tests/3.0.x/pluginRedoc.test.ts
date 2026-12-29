@@ -4,9 +4,10 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, createKubb } from '@kubb/core'
-import { type Config, Diagnostics, type KubbHooks, fsStorage } from 'kubb/kit'
+import { Hookable } from '@kubb/core'
+import { type Config, Diagnostics, type KubbHooks } from 'kubb/kit'
 import { pluginRedoc } from '@kubb/plugin-redoc'
+import { build } from '#mocks'
 import { describe, expect, test } from 'vitest'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -14,7 +15,7 @@ const __dirname = path.dirname(__filename)
 
 const version = '3.0.x'
 
-type BuildConfig = Omit<Config, 'plugins'> & { plugins: unknown }
+type BuildConfig = Omit<Config, 'plugins' | 'storage'> & { plugins: unknown }
 
 const configs: Array<{ name: string; config: BuildConfig }> = [
   // ─── basic ──────────────────────────────────────────────────────────────
@@ -25,7 +26,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      storage: fsStorage(),
       plugins: [
         pluginRedoc({
           output: { path: './docs.html' },
@@ -39,7 +39,7 @@ describe(`plugin-redoc options ${version}`, () => {
   test.each(configs)('config testing with config as $name', async ({ name, config }) => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-${name}-`))
     const output = path.join(tmpDir, name)
-    const { files, diagnostics } = await createKubb(
+    const { files, diagnostics } = await build(
       {
         ...config,
         output: {
@@ -50,7 +50,7 @@ describe(`plugin-redoc options ${version}`, () => {
       {
         hooks: new Hookable<KubbHooks>(),
       },
-    ).safeBuild()
+    )
 
     expect(files.length).toBeGreaterThan(0)
     expect(Diagnostics.hasError(diagnostics)).toBe(false)

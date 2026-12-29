@@ -1,29 +1,34 @@
 import { readFileSync } from 'node:fs'
-import { createKubb } from '@kubb/core'
-import { defineExtension } from '@kubb/kit'
+import { defineExtension, Diagnostics } from '@kubb/kit'
 import { clientDependencies } from '@kubb/plugin-client'
+import { build, inMemory } from '#mocks'
 import { describe, expect, test } from 'vitest'
 import { pluginFetch } from './plugin.ts'
 import type { PluginFetchOptions } from './types.ts'
 
-function setupKubb(options: PluginFetchOptions, pluginNames: Array<string>) {
+function buildWith(options: PluginFetchOptions, pluginNames: Array<string>) {
   const plugins = pluginNames.map((name) => defineExtension({ kind: 'plugin', meta: { name } })())
 
-  return createKubb({ input: './petStore.yaml', output: { path: './gen' }, plugins: [...plugins, pluginFetch(options)] }).setup()
+  return build(inMemory({ input: './petStore.yaml', output: { path: './gen' }, plugins: [...plugins, pluginFetch(options)] }))
 }
 
 describe('pluginFetch setup', () => {
   test("validator: 'zod' fails with KUBB_MISSING_DEPENDENCY when plugin-zod is not registered", async () => {
-    await expect(setupKubb({ validator: 'zod' }, ['plugin-ts'])).rejects.toMatchObject({
-      diagnostic: { code: 'KUBB_MISSING_DEPENDENCY', message: 'Plugin "plugin-zod" is required by "plugin-fetch" but not found.' },
-    })
+    const { diagnostics } = await buildWith({ validator: 'zod' }, ['plugin-ts'])
+
+    expect(diagnostics).toContainEqual(
+      expect.objectContaining({ code: 'KUBB_MISSING_DEPENDENCY', message: 'Plugin "plugin-zod" is required by "plugin-fetch" but not found.' }),
+    )
   })
 
   test("validator: 'valibot' requires plugin-valibot, and not plugin-zod", async () => {
-    await expect(setupKubb({ validator: 'valibot' }, ['plugin-ts', 'plugin-zod'])).rejects.toMatchObject({
-      diagnostic: { code: 'KUBB_MISSING_DEPENDENCY', message: 'Plugin "plugin-valibot" is required by "plugin-fetch" but not found.' },
-    })
-    await expect(setupKubb({ validator: 'valibot' }, ['plugin-ts', 'plugin-valibot'])).resolves.toBeUndefined()
+    const withoutValibot = await buildWith({ validator: 'valibot' }, ['plugin-ts', 'plugin-zod'])
+    const withValibot = await buildWith({ validator: 'valibot' }, ['plugin-ts', 'plugin-valibot'])
+
+    expect(withoutValibot.diagnostics).toContainEqual(
+      expect.objectContaining({ code: 'KUBB_MISSING_DEPENDENCY', message: 'Plugin "plugin-valibot" is required by "plugin-fetch" but not found.' }),
+    )
+    expect(Diagnostics.hasError(withValibot.diagnostics)).toBe(false)
   })
 
   test("returnType: 'plain' is rejected by the Options type", () => {

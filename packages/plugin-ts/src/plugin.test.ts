@@ -1,4 +1,4 @@
-import { createMockedSetupContext, registeredTemplates } from '#mocks'
+import { createMockedSetupContext, registeredTemplates, runSetup } from '#mocks'
 import { describe, expect, test } from 'vitest'
 import { pluginTs } from './plugin.ts'
 import type { EnumOptions, PluginTs, PluginTsOptions, ResolvedEnumOptions } from './types.ts'
@@ -7,16 +7,16 @@ function setup(options: PluginTsOptions) {
   const plugin = pluginTs(options)
   const ctx = createMockedSetupContext<PluginTs>()
 
-  return { run: () => plugin.setup?.(plugin.options ?? {}, ctx), ctx }
+  return { run: () => runSetup(plugin, ctx), ctx }
 }
 
 describe('pluginTs setup', () => {
   test('accepts the default options and sets them resolved', async () => {
     const { run, ctx } = setup({})
 
-    await run()
+    const { options } = await run()
 
-    expect(ctx.setOptions).toHaveBeenCalledExactlyOnceWith(
+    expect(options).toEqual(
       expect.objectContaining({
         output: expect.objectContaining({ path: 'types' }),
         enum: expect.objectContaining({ type: 'asConst' }),
@@ -34,13 +34,11 @@ describe('pluginTs setup', () => {
     ['keyCasing', { keyCasing: 'pascalCase' }, { type: 'asConst', constCasing: 'camelCase', typeSuffix: 'Key', keyCasing: 'pascalCase' }],
     ['type', { type: 'asConst' }, { type: 'asConst', constCasing: 'camelCase', typeSuffix: 'Key', keyCasing: 'none' }],
   ])('resolves an override that sets only enum.%s like the plugin option', async (_name, enumOptions, expected) => {
-    const { run, ctx } = setup({ enum: enumOptions, override: [{ type: 'tag', pattern: 'pet', options: { enum: enumOptions } }] })
+    const { run } = setup({ enum: enumOptions, override: [{ type: 'tag', pattern: 'pet', options: { enum: enumOptions } }] })
 
-    await run()
+    const { options } = await run()
 
-    expect(ctx.setOptions).toHaveBeenCalledExactlyOnceWith(
-      expect.objectContaining({ enum: expected, override: [{ type: 'tag', pattern: 'pet', options: { enum: expected } }] }),
-    )
+    expect(options).toEqual(expect.objectContaining({ enum: expected, override: [{ type: 'tag', pattern: 'pet', options: { enum: expected } }] }))
   })
 
   test('keeps an override that sets every enum field, or no enum', async () => {
@@ -48,10 +46,10 @@ describe('pluginTs setup', () => {
       { type: 'tag', pattern: 'pet', options: { enum: { type: 'enum', constCasing: 'camelCase', typeSuffix: 'Key', keyCasing: 'none' } } },
       { type: 'tag', pattern: 'store', options: { syntaxType: 'interface' } },
     ]
-    const { run, ctx } = setup({ override })
+    const { run } = setup({ override })
 
-    await run()
+    const { options } = await run()
 
-    expect(ctx.setOptions).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ override }))
+    expect(options).toEqual(expect.objectContaining({ override }))
   })
 })
