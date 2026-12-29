@@ -57,7 +57,7 @@ plugins/
 │   ├── plugin-redoc/        # ReDoc documentation
 │   └── plugin-mcp/          # MCP integration
 ├── internals/               # Shared, non-published helpers
-│   ├── ast/                 # The `ast` namespace: `@kubb/ast` plus helpers only plugins need
+│   ├── ast/                 # Helpers only plugins need, next to the `ast` of `@kubb/kit`
 │   ├── client/              # Client selection helpers for the query and MCP plugins
 │   ├── shared/              # Operation, schema and resolver builders used across packages
 │   ├── tanstack-query/      # Shared TanStack Query utilities

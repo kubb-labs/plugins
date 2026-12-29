@@ -1,7 +1,6 @@
-import { ast } from '@internals/ast'
 import { resolveClientOperation } from '@internals/client'
 import { classifyOperation, HookFile, MutationKey, resolveHookFile } from '@internals/tanstack-query'
-import { defineTemplate } from '@kubb/kit'
+import { ast, defineTemplate } from '@kubb/kit'
 import type { TemplateContext } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { Mutation } from '../components/Mutation.tsx'

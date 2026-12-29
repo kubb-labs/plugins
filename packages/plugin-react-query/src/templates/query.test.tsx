@@ -1,6 +1,5 @@
 /** biome-ignore-all lint/suspicious/noTemplateCurlyInString: for test case */
 
-import { ast } from '@internals/ast'
 import type { PluginTs } from '@kubb/plugin-ts'
 import { resolverTs } from '@kubb/plugin-ts'
 import { resolverClient } from '@kubb/plugin-client'
@@ -8,7 +7,7 @@ import type { ClientResolvedOptions } from '@kubb/plugin-client'
 import { describe, expect, test, vi } from 'vitest'
 import { createMockedAdapter, createMockedPlugin, createMultiPluginDriver, matchFiles, rawSources, renderTemplate, testConfig } from '#mocks'
 import { hookFileName, mutationKeyTransformer, queryKeyTransformer } from '@internals/tanstack-query'
-import { Resolver } from '@kubb/kit'
+import { ast, Resolver } from '@kubb/kit'
 import type { KeyTransformer } from '@internals/tanstack-query'
 import { resolverReactQuery } from '../resolvers/resolverReactQuery.ts'
 import type { PluginReactQuery } from '../types.ts'

@@ -21,8 +21,8 @@ declare global {
   }
 }
 
-/** @deprecated Use `PluginKyOptions`. Removed in v6. */
+/** @deprecated Use `PluginKyOptions`. Removed in the next major. */
 export type Options = PluginKyOptions
 
-/** @deprecated Use `ClientResolvedOptions`. Removed in v6. */
+/** @deprecated Use `ClientResolvedOptions`. Removed in the next major. */
 export type ResolvedOptions = ClientResolvedOptions

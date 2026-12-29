@@ -830,9 +830,6 @@ importers:
 
   internals/ast:
     dependencies:
-      '@kubb/ast':
-        specifier: 'catalog:'
-        version: 5.45.2
       '@kubb/kit':
         specifier: 'catalog:'
         version: 5.45.2
@@ -843,9 +840,6 @@ importers:
 
   internals/client:
     dependencies:
-      '@internals/ast':
-        specifier: workspace:*
-        version: link:../ast
       '@kubb/kit':
         specifier: 'catalog:'
         version: 5.45.2
@@ -1141,9 +1135,6 @@ importers:
         specifier: 'catalog:'
         version: 5.45.2(@kubb/ast@5.45.2)
     devDependencies:
-      '@internals/ast':
-        specifier: workspace:*
-        version: link:../../internals/ast
       '@internals/client':
         specifier: workspace:*
         version: link:../../internals/client
@@ -1162,16 +1153,9 @@ importers:
 
   packages/plugin-redoc:
     dependencies:
-      '@kubb/ast':
-        specifier: 'catalog:'
-        version: 5.45.2
       '@kubb/kit':
         specifier: 'catalog:'
         version: 5.45.2
-    devDependencies:
-      '@internals/ast':
-        specifier: workspace:*
-        version: link:../../internals/ast
 
   packages/plugin-swr:
     dependencies:
@@ -1188,9 +1172,6 @@ importers:
         specifier: 'catalog:'
         version: 5.45.2(@kubb/ast@5.45.2)
     devDependencies:
-      '@internals/ast':
-        specifier: workspace:*
-        version: link:../../internals/ast
       '@internals/client':
         specifier: workspace:*
         version: link:../../internals/client

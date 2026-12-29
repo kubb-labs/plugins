@@ -1,6 +1,6 @@
-import { ast } from '@internals/ast'
+import { getNumberBounds } from '@internals/ast'
 import { lazyGetter, objectKey } from '@internals/utils'
-import { definePrinter } from '@kubb/kit'
+import { type ast, definePrinter } from '@kubb/kit'
 import { shouldCoerce } from '@internals/shared'
 import {
   applyMiniModifiers,
@@ -107,7 +107,7 @@ export const printerZodMini = definePrinter<PrinterZodMiniFactory>((options) => 
     nodes: withInputChecks({
       ...buildZodNodes(miniDialect, options.cyclicSchemas),
       bigint(node) {
-        const checks = numberChecksMini(ast.schema.getNumberBounds(node), true)
+        const checks = numberChecksMini(getNumberBounds(node), true)
         // `z.int64()` carries the range of the format but takes a bigint only, so the JSON value converts first.
         return node.format === 'int64' || node.format === 'uint64' ? `z.pipe(z.coerce.bigint(), z.${node.format}()${checks})` : `z.coerce.bigint()${checks}`
       },

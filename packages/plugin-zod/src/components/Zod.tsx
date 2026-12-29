@@ -1,4 +1,5 @@
-import { ast } from '@internals/ast'
+import { containsCircular } from '@internals/ast'
+import { ast } from '@kubb/kit'
 import { resolveTypeGuards } from '@internals/shared'
 import { Const, Function, Schema, Type } from '@kubb/renderer-jsx'
 import type { KubbReactNode } from '@kubb/renderer-jsx'
@@ -107,7 +108,7 @@ export function Zod({
   // union/array with a top-level `z.lazy(() => self)`) are implicitly `any` and need the annotation.
   const needsAnnotation = cyclic && node.type !== 'object'
   const isAlias = ast.ref.isAlias(node, printer.options.keysToOmit)
-  const isCyclic = Boolean(cyclic || (printer.options.cyclicSchemas && ast.graph.containsCircular(node, { circularSchemas: printer.options.cyclicSchemas })))
+  const isCyclic = Boolean(cyclic || (printer.options.cyclicSchemas && containsCircular(node, { circularSchemas: printer.options.cyclicSchemas })))
   const isStrict = typeof compile === 'object' && Boolean(compile.strict)
   // Strict compilation throws when the module loads, so a schema Zod refuses stays uncompiled.
   const throwsOnCompile =

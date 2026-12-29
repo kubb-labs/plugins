@@ -1,5 +1,4 @@
-import type { ast } from '@internals/ast'
-import type { Resolver } from '@kubb/kit'
+import type { ast, Resolver } from '@kubb/kit'
 
 export type InferredSchemaResolver = Resolver & {
   schema: { type(name: string): string }

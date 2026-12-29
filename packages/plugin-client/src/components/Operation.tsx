@@ -1,4 +1,4 @@
-import { ast } from '@internals/ast'
+import { ast } from '@kubb/kit'
 import { buildResponseHeadersDeclaration, type OperationTypeNames } from '@internals/client'
 import { buildOperationComments } from '@internals/shared'
 import { Function, Type } from '@kubb/renderer-jsx'

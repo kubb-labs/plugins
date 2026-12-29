@@ -1,4 +1,4 @@
-import { ast } from '@internals/ast'
+import { http } from '@internals/ast'
 import {
   buildOptionsSchema,
   buildResponses,
@@ -8,7 +8,7 @@ import {
   toResponseContent,
   withMissingImports,
 } from '@internals/shared'
-import { defineTemplate, type TemplateContext } from '@kubb/kit'
+import { ast, defineTemplate, type TemplateContext } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { Type } from '../components/Type.tsx'
 import * as factory from '../factory.ts'
@@ -166,7 +166,7 @@ export const typeOperation = defineTemplate<PluginTs>({
       )
     }
 
-    const { path, query, header, cookie } = ast.http.groupParameters(node)
+    const { path, query, header, cookie } = http.groupParameters(node)
 
     const paramGroupTypes = (
       [
@@ -253,7 +253,7 @@ export const typeOperation = defineTemplate<PluginTs>({
       const responseName = resolver.response.response(node)
 
       const responsesWithSchema = node.responses.filter(hasSchema)
-      const importedNames = new Set(ast.http.responses.getImportedNames(responsesWithSchema).map(getImportName))
+      const importedNames = new Set(http.responses.getImportedNames(responsesWithSchema).map(getImportName))
 
       if (importedNames.has(responseName)) {
         return null
@@ -261,7 +261,7 @@ export const typeOperation = defineTemplate<PluginTs>({
 
       return renderSchemaType({
         schema: {
-          ...(ast.http.responses.getUnion(node, resolver) ?? ast.factory.createSchema({ type: 'unknown' })),
+          ...(http.responses.getUnion(node, resolver) ?? ast.factory.createSchema({ type: 'unknown' })),
           description: 'Union of all possible responses',
         },
         name: responseName,

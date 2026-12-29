@@ -1,7 +1,6 @@
-import { ast } from '@internals/ast'
 import { resolveClientOperation } from '@internals/client'
 import { classifyOperation, HookFile, QueryKey, resolveHookFile } from '@internals/tanstack-query'
-import { defineTemplate } from '@kubb/kit'
+import { ast, defineTemplate } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { Query } from '../components/Query.tsx'
 import { QueryOptions } from '../components/QueryOptions.tsx'

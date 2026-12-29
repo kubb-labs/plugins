@@ -1,7 +1,7 @@
-import { ast } from '@internals/ast'
+import { asType } from '@internals/ast'
 import { resolveOperationTypes, resultTypeName } from '@internals/client'
 import { getStream } from '@internals/shared'
-import { code, defineTemplate } from '@kubb/kit'
+import { ast, code, defineTemplate } from '@kubb/kit'
 import type { Template } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { resolveOperationData } from '../builders/operationData.ts'
@@ -88,7 +88,7 @@ export function createClientTemplates<TFactory extends ContractClientFactory>({ 
             )}
 
             {code.join(data.typeNames).imports.map((imp) => (
-              <File.Import key={imp.path} names={ast.imports.asType(imp)} root={file.path} path={imp.path} />
+              <File.Import key={imp.path} names={asType(imp)} root={file.path} path={imp.path} />
             ))}
             {code.join(data.schemaNames).imports.map((imp) => (
               <File.Import key={imp.path} names={ast.file.getNames(imp)} root={file.path} path={imp.path} />

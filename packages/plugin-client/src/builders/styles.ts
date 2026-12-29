@@ -1,6 +1,6 @@
-import { ast } from '@internals/ast'
+import { http } from '@internals/ast'
 import { isValidVarName } from '@internals/utils'
-import { text } from '@kubb/kit'
+import { ast, text } from '@kubb/kit'
 
 type StyledLocation = 'path' | 'query' | 'header' | 'cookie'
 
@@ -36,7 +36,7 @@ function serializeParameter(parameter: ast.ParameterNode): string | null {
  * Whether a query parameter of the operation has a style entry, so the call needs the styled query serializer.
  */
 export function hasQueryStyles(node: ast.OperationNode): boolean {
-  return ast.http.isOperation(node) && ast.http.groupParameters(node).query.some((parameter) => serializeParameter(parameter) !== null)
+  return ast.http.isOperation(node) && http.groupParameters(node).query.some((parameter) => serializeParameter(parameter) !== null)
 }
 
 /**
@@ -79,7 +79,7 @@ export function buildStyles({ node, merge }: { node: ast.OperationNode; merge?: 
 
   const groups: Record<StyledLocation | 'body', Array<string>> = { path: [], query: [], header: [], cookie: [], body: serializeBodyEncoding(node) }
 
-  for (const [location, parameters] of Object.entries(ast.http.groupParameters(node)) as Array<[StyledLocation, Array<ast.ParameterNode>]>) {
+  for (const [location, parameters] of Object.entries(http.groupParameters(node)) as Array<[StyledLocation, Array<ast.ParameterNode>]>) {
     for (const parameter of parameters) {
       const literal = serializeParameter(parameter)
       if (literal) groups[location].push(`${toKey(parameter.name)}: ${literal}`)

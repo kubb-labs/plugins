@@ -1,5 +1,5 @@
-import { ast } from '@internals/ast'
-import { text } from '@kubb/kit'
+import { http } from '@internals/ast'
+import { type ast, text } from '@kubb/kit'
 import type { PluginValibot, ResolverValibot } from '@kubb/plugin-valibot'
 import type { PluginZod, ResolverZod } from '@kubb/plugin-zod'
 import type { ValidatorLibrary, ValidatorOptions } from '../types.ts'
@@ -50,7 +50,7 @@ export function resolveResponseValidator(validator: ValidatorOptions | undefined
  */
 export function buildErrorParse(node: ast.OperationNode, schemaResolver: ValidatorResolver): { literal: string; names: Array<string> } | null {
   const entries = node.responses
-    .filter((res) => !ast.http.status.isSuccess(res) && res.content?.some((entry) => entry.schema))
+    .filter((res) => !http.status.isSuccess(res) && res.content?.some((entry) => entry.schema))
     .map((res) => ({ key: String(res.statusCode), name: schemaResolver.response.status(node, res.statusCode) }))
   if (!entries.length) return null
   const literal = entries.map(({ key, name }) => `${/^\d+$/.test(key) ? key : text.quote(key)}: ${name}`).join(', ')

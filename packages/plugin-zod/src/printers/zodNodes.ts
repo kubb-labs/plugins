@@ -1,6 +1,6 @@
-import { ast } from '@internals/ast'
+import { getNumberBounds } from '@internals/ast'
 import { buildList } from '@internals/utils'
-import { type From, text } from '@kubb/kit'
+import { ast, type From, text } from '@kubb/kit'
 import type { PluginZod, ResolverZod } from '../types.ts'
 import {
   conditionExpression,
@@ -474,7 +474,7 @@ export function buildZodNodes<TOptions extends ZodNodeOptions>(
         const numeric = ast.schema.narrow(member, 'number') ?? ast.schema.narrow(member, 'integer')
         // A bigint base can be a pipe, which has no `.min()`, and its bounds are bigints. The member's bounds run as a bigint schema after it.
         if (constraint && numeric && isBigintBase)
-          return dialect.pipe(acc, `z.bigint()${dialect.numbers(ast.schema.getNumberBounds({ ...numeric, format: undefined, integer: true }), true)}`)
+          return dialect.pipe(acc, `z.bigint()${dialect.numbers(getNumberBounds({ ...numeric, format: undefined, integer: true }), true)}`)
         if (constraint) return acc + constraint
         const transformed = transform(member)
         return transformed ? dialect.intersection(acc, transformed) : acc

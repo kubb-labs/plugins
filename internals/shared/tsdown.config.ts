@@ -6,7 +6,7 @@ const shared: Partial<UserConfig> = {
   shims: true,
   fixedExtension: false,
   deps: {
-    neverBundle: [/^@kubb\//, /@internals/],
+    neverBundle: [/^@kubb\//, /^kubb\//, /@internals/],
   },
   outputOptions: {
     keepNames: true,

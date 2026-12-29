@@ -1,6 +1,6 @@
-import { ast } from '@internals/ast'
+import { getMediaKind, http, isStreamMediaType, type MediaKind } from '@internals/ast'
 import { jsDocEscape } from '@internals/utils'
-import { casing, type Resolver } from '@kubb/kit'
+import { ast, casing, type Resolver } from '@kubb/kit'
 import type { Direction } from './types.ts'
 
 export type ContentTypeInfo = {
@@ -78,7 +78,7 @@ function buildContentTypeInfo(contentTypes: Array<string>): ContentTypeInfo {
 }
 
 export function getContentTypeInfo(node: ast.OperationNode): ContentTypeInfo {
-  return buildContentTypeInfo(ast.http.getRequestGroups(node).contentTypes)
+  return buildContentTypeInfo(http.getRequestGroups(node).contentTypes)
 }
 
 /**
@@ -86,7 +86,7 @@ export function getContentTypeInfo(node: ast.OperationNode): ContentTypeInfo {
  * whether several are present, so the client can let a caller pick which one to accept.
  */
 export function getResponseContentTypeInfo(node: ast.OperationNode): ContentTypeInfo {
-  return buildContentTypeInfo(ast.http.responses.findPrimary(node)?.content?.map((e) => e.contentType) ?? [])
+  return buildContentTypeInfo(http.responses.findPrimary(node)?.content?.map((e) => e.contentType) ?? [])
 }
 
 /** How an operation streams its success responses, as {@link getStream} returns it. */
@@ -125,15 +125,15 @@ function getTextEvents(entry: ast.ContentNode, shape: ResponseStream['shape']): 
 
 /** How an operation streams its success responses, or `null` when none offers a stream. */
 export function getStream(node: Pick<ast.HttpOperationNode, 'responses'>): ResponseStream | null {
-  const entries = ast.http.responses.findPrimary(node)?.content ?? []
+  const entries = http.responses.findPrimary(node)?.content ?? []
   const entry = entries.length === 1 ? entries[0] : undefined
-  const kind = entry ? ast.mediaType.getKind(entry) : null
+  const kind = entry ? getMediaKind(entry) : null
   const shape = kind === 'eventStream' ? (entry?.stream?.shape ?? 'data') : kind === 'lineStream' ? 'line' : null
   // Next to another type, a stream without a schema gets no typed variant, so it keeps the plain call.
-  const hasEventStream = entries.some((item) => ast.mediaType.getKind(item) === 'eventStream' && (entries.length === 1 || !!item.schema))
-  const hasVariant = ast.http.responses.filterSuccess(node).some((response) => {
+  const hasEventStream = entries.some((item) => getMediaKind(item) === 'eventStream' && (entries.length === 1 || !!item.schema))
+  const hasVariant = http.responses.filterSuccess(node).some((response) => {
     const variants = (response.content ?? []).filter((item) => item.schema)
-    return variants.length > 1 && variants.some(ast.mediaType.isStream)
+    return variants.length > 1 && variants.some(isStreamMediaType)
   })
   if (!shape && !hasEventStream && !hasVariant) return null
 
@@ -144,7 +144,7 @@ type ResponseType = 'blob' | 'text' | 'stream'
 
 export type ResponseContentEntry = { contentType: string; schema?: ast.SchemaNode | null; stream?: ast.ContentNode['stream'] }
 
-const responseTypes: Partial<Record<ast.mediaType.MediaKind, ResponseType>> = {
+const responseTypes: Partial<Record<MediaKind, ResponseType>> = {
   eventStream: 'stream',
   lineStream: 'stream',
   binary: 'blob',
@@ -193,7 +193,7 @@ export function toResponseContent<T extends ContentVariantInput & ResponseConten
 
   const baseType = ast.mediaType.getBase(contentType)
   const resolved = ast.ref.getSchema(schema)
-  if (ast.mediaType.getKind(baseType) === 'binary') {
+  if (getMediaKind(baseType) === 'binary') {
     return resolved.type === 'blob' ? entry : { ...entry, schema: ast.factory.createSchema({ type: 'blob' }), keysToOmit: null }
   }
   const isPlainMediaType = Boolean(baseType) && !ast.mediaType.isJson(baseType) && !baseType.includes('*')
@@ -204,7 +204,7 @@ export function toResponseContent<T extends ContentVariantInput & ResponseConten
   }
   if (resolved.primitive === 'string') return entry
 
-  const kind = ast.mediaType.getKind(entry)
+  const kind = getMediaKind(entry)
   const responseType = kind ? responseTypes[kind] : undefined
   // A response without a body, such as a 405, has no schema to read. Only `text/*` is always text.
   if (responseType !== 'text' && (resolved.type === 'unknown' || resolved.type === 'any' || resolved.type === 'void')) return entry
@@ -257,7 +257,7 @@ export function buildClientOptionType(options: { omit?: Array<string> } = {}): s
  * generated call.
  */
 export function buildRequestConfigType(node: ast.OperationNode): string {
-  if (ast.http.getRequestGroups(node).hasContentTypeChoice) {
+  if (http.getRequestGroups(node).hasContentTypeChoice) {
     return buildClientOptionType({ omit: ['contentType'] })
   }
 
@@ -293,9 +293,9 @@ export function buildRequestParamsSignature(
   node: ast.OperationNode,
   resolver: RequestOptionsNameResolver,
   options: BuildRequestParamsSignatureOptions = {},
-): { signature: string; groups: ast.http.RequestGroups; names: Array<(typeof requestGroupOrder)[number]> } {
+): { signature: string; groups: http.RequestGroups; names: Array<(typeof requestGroupOrder)[number]> } {
   const { isConfigurable = true } = options
-  const groups = ast.http.getRequestGroups(node)
+  const groups = http.getRequestGroups(node)
 
   const names = requestGroupOrder.filter((key) => groups[key])
 
@@ -349,8 +349,8 @@ export function castToClientOptions(callArg: string, clientName: string, returnT
  * than a record.
  */
 export function buildOptionsSchema(node: ast.OperationNode, resolver: OperationTypeNameResolver, { pairContentTypes = false } = {}): ast.SchemaNode {
-  const { path, query, header, cookie } = ast.http.groupParameters(node)
-  const hasBody = Boolean(ast.http.requestBody.getSchema(node))
+  const { path, query, header, cookie } = http.groupParameters(node)
+  const hasBody = Boolean(http.requestBody.getSchema(node))
   const createNever = () => ast.factory.createSchema({ type: 'never', primitive: undefined, optional: true })
   const groups = [
     { name: 'path', params: path, resolve: resolver.param.path },
@@ -385,7 +385,7 @@ export function buildOptionsSchema(node: ast.OperationNode, resolver: OperationT
     })
 
   const variants =
-    pairContentTypes && ast.http.getRequestGroups(node).hasContentTypeChoice
+    pairContentTypes && http.getRequestGroups(node).hasContentTypeChoice
       ? resolveContentTypeVariants(node.requestBody?.content ?? [], resolver.response.body(node))
       : []
   if (variants.length < 2) {
@@ -456,7 +456,7 @@ function buildResponseRecordEntry(
             name: 'data',
             required: true,
             schema:
-              streamData && ast.http.status.isSuccess(res) && ast.mediaType.isStream(variant)
+              streamData && http.status.isSuccess(res) && isStreamMediaType(variant)
                 ? streamData
                 : ast.factory.createSchema({ type: 'ref', name: variant.name }),
           }),
@@ -496,11 +496,11 @@ export function buildResponses(
 }
 
 export function resolveErrorNames(node: ast.OperationNode, resolver: ResponseStatusNameResolver): Array<string> {
-  return ast.http.responses.filterError(node).map((response) => resolver.response.status(node, response.statusCode))
+  return http.responses.filterError(node).map((response) => resolver.response.status(node, response.statusCode))
 }
 
 export function resolveSuccessNames(node: ast.OperationNode, resolver: ResponseStatusNameResolver): Array<string> {
-  return ast.http.responses.filterSuccess(node).map((response) => resolver.response.status(node, response.statusCode))
+  return http.responses.filterSuccess(node).map((response) => resolver.response.status(node, response.statusCode))
 }
 
 export function resolveStatusCodeNames(node: ast.OperationNode, resolver: ResponseStatusNameResolver): Array<string> {
@@ -518,7 +518,7 @@ export function resolveOperationTypeNames(
 ): Array<string> {
   const key = `${node.operationId}\0${options.order ?? ''}\0${options.responseStatusNames ?? ''}\0${options.includeParams === false ? 'noparams' : ''}\0${(options.exclude ?? []).join(',')}`
   return resolver.memo(`shared:operationTypeNames:${key}`, () => {
-    const { path, query, header, cookie } = ast.http.groupParameters(node)
+    const { path, query, header, cookie } = http.groupParameters(node)
     const responseStatusNames =
       options.responseStatusNames === 'error'
         ? resolveErrorNames(node, resolver)
@@ -535,7 +535,7 @@ export function resolveOperationTypeNames(
             ...header.map((param) => resolver.param.headers(node, param)),
             ...cookie.map((param) => resolver.param.cookies(node, param)),
           ]
-    const bodyAndResponseNames = [ast.http.requestBody.getSchema(node) ? resolver.response.body(node) : null, resolver.response.response(node)]
+    const bodyAndResponseNames = [http.requestBody.getSchema(node) ? resolver.response.body(node) : null, resolver.response.response(node)]
     const names =
       options.order === 'body-response-first'
         ? [...bodyAndResponseNames, ...paramNames, ...responseStatusNames]
@@ -626,7 +626,7 @@ export function buildResponseUnionSchema({
    */
   fallbackUnknown: boolean
 }): ast.SchemaNode | null {
-  const importedNames = new Set(ast.http.responses.getImportedNames(responses).map((refName) => resolver.name(refName)))
+  const importedNames = new Set(http.responses.getImportedNames(responses).map((refName) => resolver.name(refName)))
   if (importedNames.has(name)) return null
 
   const members = responses.map((res) => ast.factory.createSchema({ type: 'ref', name: resolver.response.status(node, res.statusCode) }))
@@ -685,8 +685,8 @@ export function buildOperationSchemaEntries({ node, resolver, inferred }: BuildO
 
   // The response schema covers the success (2xx) bodies, and the error schema every other response, including `default`.
   const withSchema = node.responses.filter((res) => res.content?.some((entry) => entry.schema))
-  const success = withSchema.filter((res) => ast.http.status.isSuccess(res))
-  const errors = withSchema.filter((res) => !ast.http.status.isSuccess(res))
+  const success = withSchema.filter((res) => http.status.isSuccess(res))
+  const errors = withSchema.filter((res) => !http.status.isSuccess(res))
   const unions = [
     ...(withSchema.length > 0 ? [responseUnion(success, resolver.response.response(node), true)] : []),
     ...(errors.length > 0 ? [responseUnion(errors, resolver.response.error(node), false)] : []),
@@ -702,7 +702,7 @@ export function buildOperationSchemaEntries({ node, resolver, inferred }: BuildO
         ? [{ schema: describe(onlyBody.schema), name: resolver.response.body(node), keysToOmit: onlyBody.keysToOmit }]
         : []
 
-  const { path, query, header, cookie } = ast.http.groupParameters(node)
+  const { path, query, header, cookie } = http.groupParameters(node)
   const groups = (
     [
       { kind: 'path', params: path },

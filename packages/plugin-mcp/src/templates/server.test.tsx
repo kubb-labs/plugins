@@ -1,4 +1,4 @@
-import { ast } from '@internals/ast'
+import { ast } from '@kubb/kit'
 import { stripTypeScriptTypes } from 'node:module'
 import type { PluginTs } from '@kubb/plugin-ts'
 import { resolverTs } from '@kubb/plugin-ts'

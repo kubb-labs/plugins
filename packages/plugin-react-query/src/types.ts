@@ -1,8 +1,7 @@
-import type { ast } from '@internals/ast'
 import type { ClientSelector, ResolvedContractClient } from '@internals/client'
 import type { InfiniteConfig, MutationConfig, QueryConfig, KeyTransformer } from '@internals/tanstack-query'
 import type { PluginOptions, ResolvedPluginOptions } from '@internals/shared/types'
-import type { PluginType, Resolver, ResolverInput } from '@kubb/kit'
+import type { ast, PluginType, Resolver, ResolverInput } from '@kubb/kit'
 
 export type { InfiniteConfig, KeyTransformer, Transformer } from '@internals/tanstack-query'
 

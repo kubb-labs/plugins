@@ -1,4 +1,4 @@
-import { ast } from '@internals/ast'
+import { ast } from '@kubb/kit'
 import type { Direction } from './types.ts'
 
 /**

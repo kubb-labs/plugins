@@ -1,9 +1,9 @@
-import { ast } from '@internals/ast'
+import { http } from '@internals/ast'
 import path from 'node:path'
 import { resolveClientOperation } from '@internals/client'
 import { getStream } from '@internals/shared'
 import { getRelativePath } from '@internals/utils'
-import { code, defineTemplate } from '@kubb/kit'
+import { ast, code, defineTemplate } from '@kubb/kit'
 import { pluginZodName } from '@kubb/plugin-zod'
 import { File, Raw } from '@kubb/renderer-jsx'
 import { Server } from '../components/Server.tsx'
@@ -53,11 +53,11 @@ export const serverOperations = defineTemplate<PluginMcp>({
         return !stream?.shape && !stream?.hasVariant && resolveClientOperation({ ctx, node, pluginName: client.pluginName }) !== null
       })
       .map((node) => {
-        const { path: pathParams, query: queryParams, header: headerParams, cookie: cookieParams } = ast.http.groupParameters(node)
+        const { path: pathParams, query: queryParams, header: headerParams, cookie: cookieParams } = http.groupParameters(node)
 
         const handler = handlers.handler.name(node)
-        const request = ast.http.requestBody.getSchema(node) ? schemas.response.body(node) : null
-        const successStatus = ast.http.responses.findPrimary(node)?.statusCode
+        const request = http.requestBody.getSchema(node) ? schemas.response.body(node) : null
+        const successStatus = http.responses.findPrimary(node)?.statusCode
         const response = successStatus ? schemas.response.status(node, successStatus) : null
         const paramRefs = [...pathParams, ...queryParams, ...headerParams, ...cookieParams].map((p) => schemas.param.name(node, p))
 

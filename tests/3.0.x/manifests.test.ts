@@ -6,7 +6,7 @@ type PackageJSON = {
   peerDependencies?: Record<string, string>
   peerDependenciesMeta?: Record<string, { optional?: boolean }>
 }
-type Manifest = { name: string; runtimeDependencies?: Record<string, string> }
+type Manifest = { name: string; runtimeDependencies?: Record<string, string>; compatibility: { kubb: string } }
 
 const packagesDir = new URL('../../packages/', import.meta.url)
 
@@ -33,6 +33,16 @@ const rows = plugins.flatMap(({ manifest, pkg }) =>
 
 // Optional peers a project keeps in `devDependencies`, or that the generated code never imports
 const notRuntime = new Set(['@faker-js/faker', 'cypress', 'msw', 'typescript', '@typescript/typescript6'])
+
+describe('Kubb version range', () => {
+  const kitRange = /'@kubb\/kit': (.+)/.exec(readFileSync(new URL('../../pnpm-workspace.yaml', import.meta.url), 'utf8'))![1]!
+
+  test.each(plugins)('$manifest.name supports the one Kubb major its kit comes from, without a `kubb` peer', ({ manifest, pkg }) => {
+    expect(manifest.compatibility.kubb).toMatch(/^\^\S+$/)
+    expect(isRangeSubset(kitRange, manifest.compatibility.kubb)).toBe(true)
+    expect(pkg.peerDependencies?.kubb).toBeUndefined()
+  })
+})
 
 describe('runtimeDependencies in kubb-extension.json', () => {
   test('finds runtime dependencies in the plugin manifests', () => {

@@ -1,10 +1,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { ast } from '@internals/ast'
 import { namedFile } from '@internals/shared'
 import { hookFileName } from '@internals/tanstack-query'
-import { defineTemplate } from '@kubb/kit'
+import { ast, defineTemplate } from '@kubb/kit'
 import { File, Function } from '@kubb/renderer-jsx'
 import type { PluginReactQuery } from '../types'
 

@@ -73,11 +73,7 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@kubb/ast": "catalog:",
     "@kubb/kit": "catalog:"
-  },
-  "devDependencies": {
-    "@internals/ast": "workspace:*"
   },
   "engines": {
     "node": ">=22.22"

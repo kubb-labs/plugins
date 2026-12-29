@@ -1,4 +1,4 @@
-import { ast } from '@internals/ast'
+import { ast } from '@kubb/kit'
 import { functionPrinter, resolverTs } from '@kubb/plugin-ts'
 import { describe, expect, test } from 'vitest'
 import {

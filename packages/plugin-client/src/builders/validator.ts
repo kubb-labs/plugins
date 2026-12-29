@@ -1,4 +1,5 @@
-import { ast } from '@internals/ast'
+import { http } from '@internals/ast'
+import type { ast } from '@kubb/kit'
 import type { ValidatorOptions } from '../types.ts'
 import {
   buildErrorParse,
@@ -52,7 +53,7 @@ export type BuildValidatorHooksOptions = {
  * direction is disabled or the schema is absent.
  */
 export function buildValidatorHooks({ node, validator, schemaResolver }: BuildValidatorHooksOptions): ValidatorHooks {
-  const hasRequestBody = Boolean(ast.http.requestBody.getSchema(node))
+  const hasRequestBody = Boolean(http.requestBody.getSchema(node))
   const parsesResponse = schemaResolver && resolveResponseValidator(validator)
 
   // Success responses validate with the success-only `<operation>ResponseSchema`; error bodies with the schema of their status.
@@ -62,7 +63,7 @@ export function buildValidatorHooks({ node, validator, schemaResolver }: BuildVa
   const errorParse = parsesResponse ? buildErrorParse(node, schemaResolver) : null
   const request = schemaResolver && resolveRequestValidator(validator) && hasRequestBody ? schemaResolver.response.body(node) || null : null
 
-  const paramGroups = ast.http.groupParameters(node)
+  const paramGroups = http.groupParameters(node)
   const resolveParamsName = (kind: 'path' | 'query' | 'headers' | 'cookies', params: Array<ast.ParameterNode>): string | null =>
     schemaResolver && resolveParamsValidator(validator) && params.length > 0 ? schemaResolver.param[kind](node, params[0]!) : null
   const path = resolveParamsName('path', paramGroups.path)

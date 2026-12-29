@@ -49,11 +49,24 @@ Each plugin in the `packages/` directory follows a consistent structure:
 
 The `internals/` directory provides shared utilities:
 
-- `ast` holds the `ast` namespace plugins import (`import { ast } from '@internals/ast'`): all of `@kubb/ast`, plus helpers only plugins need
+- `ast` holds the AST helpers only plugins need, such as `http.getRequestGroups`. Import `ast` itself from `@kubb/kit`
 - `shared` holds the operation, schema and resolver builders several plugins use
 - `client` holds the helpers that let the query and MCP plugins find the registered client plugin
 - `tanstack-query` holds shared TanStack Query utilities
 - `utils` holds general utility functions
+
+### Kubb versions
+
+The source of every plugin runs on Kubb v5 (5.45 or later) and v6. Each Kubb major gets its own release from the same commit, so a project never mixes the two:
+
+| Kubb | npm tag  | Published by                                                                     |
+| ---- | -------- | -------------------------------------------------------------------------------- |
+| v5   | `latest` | The version pull request                                                         |
+| v6   | `beta`   | The `release-v6` job in `.github/workflows/release.yml`, on every push to `main` |
+
+- Import from `@kubb/kit` and `@kubb/renderer-jsx`, never from `kubb/kit` or `kubb/jsx`. A project can run the plugins with only `@kubb/core` installed.
+- Leave out APIs that [v6 removes](https://kubb.dev/docs/5.x/reference/deprecations).
+- To test against a local v6, uncomment `overrides` in `pnpm-workspace.yaml` and run `pnpm install`. Do not commit that change.
 
 ### Plugin docs and metadata
 

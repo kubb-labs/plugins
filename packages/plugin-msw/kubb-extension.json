@@ -20,7 +20,7 @@
   "dependencies": ["plugin-ts"],
   "optionalDependencies": ["plugin-faker"],
   "compatibility": {
-    "kubb": ">=5.45.0",
+    "kubb": "^5.45.2",
     "node": ">=22.22"
   },
   "options": [

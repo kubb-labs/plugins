@@ -1,4 +1,4 @@
-import { ast } from '@internals/ast'
+import { ast } from '@kubb/kit'
 import { describe, expect, test } from 'vitest'
 import { getExampleBody, getMockHeaders, responseLiteral } from './utils.ts'
 

@@ -21,8 +21,8 @@ declare global {
   }
 }
 
-/** @deprecated Use `PluginFetchOptions`. Removed in v6. */
+/** @deprecated Use `PluginFetchOptions`. Removed in the next major. */
 export type Options = PluginFetchOptions
 
-/** @deprecated Use `ClientResolvedOptions`. Removed in v6. */
+/** @deprecated Use `ClientResolvedOptions`. Removed in the next major. */
 export type ResolvedOptions = ClientResolvedOptions

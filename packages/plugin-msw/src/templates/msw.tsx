@@ -1,6 +1,6 @@
-import { ast } from '@internals/ast'
+import { asType, http } from '@internals/ast'
 import { getEnumNames } from '@internals/shared'
-import { code, defineTemplate } from '@kubb/kit'
+import { ast, code, defineTemplate } from '@kubb/kit'
 import { pluginFakerName } from '@kubb/plugin-faker'
 import { enumTypeName, pluginTsName } from '@kubb/plugin-ts'
 import { File } from '@kubb/renderer-jsx'
@@ -33,8 +33,8 @@ export const mswOperation = defineTemplate<PluginMsw>({
     const typeRefs = ctx.from(pluginTsName).resolver
     const responseType = typeRefs.response.response(node)
 
-    const successResponses = ast.http.responses.filterSuccess(node)
-    const referencedNames = ast.http.responses.getImportedNames(node.responses)
+    const successResponses = http.responses.filterSuccess(node)
+    const referencedNames = http.responses.getImportedNames(node.responses)
     const enumOptions = pluginTs.options?.enum
     const enumNames = getEnumNames({ ctx, macros: pluginTs.options?.macros })
     const hasResponseNameCollision = referencedNames.some((name) => {
@@ -43,16 +43,16 @@ export const mswOperation = defineTemplate<PluginMsw>({
     // One helper per documented status, a range such as `4xx` included. `default` has no status to mock,
     // and the Fetch `Response` constructor rejects a `1xx` status.
     const types = node.responses
-      .filter((response) => response.statusCode !== 'default' && ast.http.status.getClass(response) !== 1)
+      .filter((response) => response.statusCode !== 'default' && http.status.getClass(response) !== 1)
       .map((response) => {
-        const isResponseType = ast.http.status.isSuccess(response) && !hasResponseNameCollision
+        const isResponseType = http.status.isSuccess(response) && !hasResponseNameCollision
         return [response, isResponseType ? responseType : typeRefs.response.status(node, response.statusCode)] as const
       })
     const mockResponseName =
       hasResponseNameCollision && successResponses[0] ? tsResolver.response.status(node, successResponses[0].statusCode) : responseType.name
     const hasSuccessSchema = successResponses.some((response) => hasResponseSchema(response))
     // The handler calls the helper of the response it mocks when that helper takes the handler's own data type.
-    const primaryResponse = ast.http.responses.findPrimary(node)
+    const primaryResponse = http.responses.findPrimary(node)
     const responseHelperName =
       primaryResponse &&
       hasResponseSchema(primaryResponse) &&
@@ -60,7 +60,7 @@ export const mswOperation = defineTemplate<PluginMsw>({
         ? ctx.resolver.handler.responseName(node, primaryResponse.statusCode)
         : undefined
 
-    const request = ast.http.requestBody.getSchema(node) ? typeRefs.response.body(node) : null
+    const request = http.requestBody.getSchema(node) ? typeRefs.response.body(node) : null
     const requestName = request?.name ?? null
     const { imports: typeImports } = code.join([!hasResponseNameCollision && responseType, ...types.map(([, type]) => type), request])
     const fakerImport = hasSuccessSchema ? faker?.import : null
@@ -77,7 +77,7 @@ export const mswOperation = defineTemplate<PluginMsw>({
         />
         {requestName && <File.Import names={[{ name: 'MswBody', space: 'type' }]} root={mock.file.path} path={mswBodyPath(ctx.config)} />}
         {typeImports.map((imp) => (
-          <File.Import key={imp.path} names={ast.imports.asType(imp)} root={mock.file.path} path={imp.path} />
+          <File.Import key={imp.path} names={asType(imp)} root={mock.file.path} path={imp.path} />
         ))}
         {fakerImport && <File.Import names={ast.file.getNames(fakerImport)} root={mock.file.path} path={fakerImport.path} />}
 

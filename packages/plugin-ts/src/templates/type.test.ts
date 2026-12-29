@@ -1,6 +1,5 @@
-import { ast } from '@internals/ast'
 import path from 'node:path'
-import type { Group } from '@kubb/kit'
+import { ast, type Group } from '@kubb/kit'
 import { casing, Resolver } from '@kubb/kit'
 import { describe, expect, test } from 'vitest'
 import { createMockedAdapter, createMockedPlugin, createMockedPluginDriver, matchFiles, rawSources, renderTemplate, testConfig } from '#mocks'
@@ -235,7 +234,7 @@ describe('typeGenerator — custom resolver', () => {
 describe("typeGenerator — operations: 'inline'", () => {
   // The adapter resolves each `$ref` target onto `schema`; a documented target must still be referenced by name.
   const ref = (name: string, schema: ast.SchemaNode = { ...objectSchema, name, description: `A ${name}` }, extra: Partial<ast.SchemaNode> = {}) =>
-    ast.factory.createSchema({ type: 'ref', name, ref: `#/components/schemas/${name}`, schema, ...extra } as ast.SchemaNode)
+    ast.factory.createSchema({ type: 'ref', name, ref: `#/components/schemas/${name}`, schema, ...extra } as Parameters<typeof ast.factory.createSchema>[0])
   const node = ast.factory.createOperation({
     operationId: 'createPet',
     method: 'POST',

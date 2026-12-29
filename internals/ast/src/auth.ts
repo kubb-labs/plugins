@@ -1,9 +1,9 @@
-import type { AuthCredential, AuthRequirement, AuthScheme } from '@kubb/ast'
+import type { ast } from '@kubb/kit'
 
 /** One scheme of a resolved requirement, with the scopes the requirement asks for. */
 export type ResolvedScheme = {
   name: string
-  credential: AuthCredential
+  credential: ast.AuthCredential
   scopes: Array<string>
 }
 
@@ -12,8 +12,8 @@ export function getRequirements({
   auth,
   schemes,
 }: {
-  auth: ReadonlyArray<AuthRequirement> | undefined
-  schemes: ReadonlyArray<AuthScheme> | undefined
+  auth: ReadonlyArray<ast.AuthRequirement> | undefined
+  schemes: ReadonlyArray<ast.AuthScheme> | undefined
 }): Array<Array<ResolvedScheme>> {
   const credentials = new Map(schemes?.map((scheme) => [scheme.name, scheme.credential]))
   const seen = new Set<string>()

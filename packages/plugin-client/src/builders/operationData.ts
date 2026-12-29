@@ -1,6 +1,6 @@
-import { ast } from '@internals/ast'
+import { getServer, http } from '@internals/ast'
 import { getResponseHeadersTypeNames, type OperationTypeNames, type OperationTypeSource } from '@internals/client'
-import { operationKey, type RefName, type TemplateContext } from '@kubb/kit'
+import { type ast, operationKey, type RefName, type TemplateContext } from '@kubb/kit'
 import type { ContractClientFactory } from '../types.ts'
 import { getOperationSecurity, isAuthRequired, type SecurityRequirement } from './security.ts'
 import { buildValidatorHooks, type ValidatorHooks } from './validator.ts'
@@ -65,6 +65,6 @@ export function resolveOperationData({ node, ctx, types, custom = false }: Resol
     // The fetch, axios, and ky runtimes write `securitySchemes` into `.kubb/client.ts`. A custom client module has none.
     security: getOperationSecurity({ auth: node.auth, schemes: ctx.meta.auth, hoist: !custom }),
     authRequired: ctx.options.auth.mode === 'required' && isAuthRequired({ auth: node.auth, schemes: ctx.meta.auth }),
-    baseURL: ast.http.getBaseURL(ast.server.get({ servers: node.servers, index: ctx.meta.serverIndex })),
+    baseURL: http.getBaseURL(getServer({ servers: node.servers, index: ctx.meta.serverIndex })),
   }
 }

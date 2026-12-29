@@ -48,7 +48,6 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@internals/ast": "workspace:*",
     "@kubb/kit": "catalog:",
     "@kubb/plugin-ts": "workspace:*"
   },

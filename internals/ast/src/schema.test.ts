@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { getNumberBounds } from './schema.ts'
 
-describe('schema.getNumberBounds', () => {
+describe('getNumberBounds', () => {
   it.each([
     [{ min: 1, max: 5 }, {}, { min: 1, max: 5 }],
     [{ exclusive: { min: 2, max: 8 } }, { integer: true }, { min: 3, max: 7 }],
@@ -15,7 +15,7 @@ describe('schema.getNumberBounds', () => {
   })
 })
 
-describe('schema.getNumberBounds on a number node', () => {
+describe('getNumberBounds on a number node', () => {
   it.each([
     [
       { type: 'integer', format: 'int32', min: 0 },

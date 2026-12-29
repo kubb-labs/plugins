@@ -1,6 +1,5 @@
-import { ast } from '@internals/ast'
 import { File } from '@kubb/renderer-jsx'
-import { defineTemplate } from '@kubb/kit'
+import { ast, defineTemplate } from '@kubb/kit'
 import type { PluginTs } from '@kubb/plugin-ts'
 import { resolverTs } from '@kubb/plugin-ts'
 import { describe, expect, test } from 'vitest'

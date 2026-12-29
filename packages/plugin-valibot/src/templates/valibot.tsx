@@ -1,6 +1,5 @@
-import { ast } from '@internals/ast'
 import { buildOperationSchemaEntries, getCircularNames, requirePrinter, schemaComments, withMissingImports } from '@internals/shared'
-import { defineTemplate } from '@kubb/kit'
+import { ast, defineTemplate } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { Valibot } from '../components/Valibot.tsx'
 import { containsDirectionalNode } from '../printers/printerValibot.ts'

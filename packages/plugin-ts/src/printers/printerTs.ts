@@ -1,11 +1,26 @@
-import { ast } from '@internals/ast'
 import { getEnumNames, hasCustomImports } from '@internals/shared'
-import { definePrinter, type From, print as printTs, type PrinterFactory } from '@kubb/kit'
+import * as kit from '@kubb/kit'
+import { ast, definePrinter, Diagnostics, type From, type PrinterFactory } from '@kubb/kit'
 import * as factory from '../factory.ts'
 import type { GetEnumOptions, PluginTs, ResolvedEnumOptions, ResolverTs } from '../types.ts'
 import { buildPropertyJSDocComments, enumTypeName, findDiscriminantEnum, isInlineConstEnum } from '../utils.ts'
 
 const { isNonNullable } = factory
+
+/**
+ * Prints a compiler node from a deprecated `printer.nodes` handler with the `print` of `@kubb/kit`, which only Kubb v5 has.
+ */
+export function printTsNode(node: DeprecatedTsNode, print = (kit as { print?: ((node: never) => string) | null }).print): string {
+  if (print) return print(node as never).trimEnd()
+
+  throw new Diagnostics.Error({
+    code: Diagnostics.code.invalidPluginOptions,
+    severity: 'error',
+    message: 'A `printer.nodes` handler returned a TypeScript compiler node, which Kubb v6 cannot print.',
+    help: "Return the type as a string from the handler, such as `'Date'`.",
+    plugin: 'plugin-ts',
+  })
+}
 
 /**
  * Partial map of node-type overrides for the TypeScript printer.
@@ -194,7 +209,7 @@ function printNullable(node: ast.SchemaNode, print: (node: ast.SchemaNode) => fa
 
 /**
  * Adapts user overrides, which work in strings, to the node-based printer: `this.transform` hands them printed
- * strings and their result is wrapped back into a node. A deprecated compiler node prints through `print` from `@kubb/kit`.
+ * strings and their result is wrapped back into a node.
  */
 function toNodeHandlers(nodes: PrinterTsNodes | undefined): ast.PrinterPartial<factory.TsNode, PrinterTsOptions> {
   return Object.fromEntries(
@@ -214,7 +229,7 @@ function toNodeHandlers(nodes: PrinterTsNodes | undefined): ast.PrinterPartial<f
           node,
         )
         if (result === null || result === undefined) return result
-        return factory.createRaw(typeof result === 'string' ? result : printTs(result as never).trimEnd())
+        return factory.createRaw(typeof result === 'string' ? result : printTsNode(result))
       },
     ]),
   )

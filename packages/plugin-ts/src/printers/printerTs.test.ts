@@ -1,9 +1,9 @@
-import { ast } from '@internals/ast'
+import { ast, Diagnostics } from '@kubb/kit'
 import { describe, expect, it } from 'vitest'
 import { format } from '#mocks'
 import { resolverTs } from '../resolvers/resolverTs.ts'
 import { print, type TsNode } from '../factory.ts'
-import { printerTs } from './printerTs.ts'
+import { printerTs, printTsNode } from './printerTs.ts'
 
 const inlineLiteralEnum = { type: 'inlineLiteral', constCasing: 'camelCase', typeSuffix: 'Key', keyCasing: 'none' } as const
 const enumEnum = { type: 'enum', constCasing: 'camelCase', typeSuffix: 'Key', keyCasing: 'none' } as const
@@ -1272,5 +1272,15 @@ describe('printerTs', () => {
       })
       expect(await formatTS(p.transform(ast.factory.createSchema({ type: 'string' })))).toBe('string')
     })
+  })
+})
+
+describe('printTsNode', () => {
+  it('asks for a string on Kubb v6, which has no `print`', () => {
+    expect(() => printTsNode({ kind: 163 }, null)).toThrow(
+      expect.objectContaining({
+        diagnostic: expect.objectContaining({ code: Diagnostics.code.invalidPluginOptions, help: expect.stringContaining('string') }),
+      }),
+    )
   })
 })

@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { getBase, getKind, isJson, isStream } from './mediaType.ts'
+import { ast } from '@kubb/kit'
+import { getMediaKind, isStreamMediaType } from './mediaType.ts'
+
+const { getBase, isJson } = ast.mediaType
 
 describe('mediaType', () => {
   it('drops parameters and lowercases', () => {
@@ -22,8 +25,8 @@ describe('mediaType', () => {
     ['application/vnd.custom+json-seq', true],
     ['multipart/mixed', false],
     ['application/json', false],
-  ])('isStream(%s) is %s', (mediaType, expected) => {
-    expect(isStream(mediaType)).toBe(expected)
+  ])('isStreamMediaType(%s) is %s', (mediaType, expected) => {
+    expect(isStreamMediaType(mediaType)).toBe(expected)
   })
 })
 
@@ -31,11 +34,11 @@ describe('mediaType with a content entry', () => {
   it('reads the media type from the entry', () => {
     expect(getBase({ contentType: 'Text/Plain; charset=utf-8' })).toBe('text/plain')
     expect(isJson({ contentType: 'application/problem+json' })).toBe(true)
-    expect(isStream({ contentType: 'application/jsonl' })).toBe(true)
+    expect(isStreamMediaType({ contentType: 'application/jsonl' })).toBe(true)
   })
 })
 
-describe('mediaType.getKind', () => {
+describe('getMediaKind', () => {
   it.each([
     ['application/json', 'json'],
     ['application/problem+json', 'json'],
@@ -47,12 +50,12 @@ describe('mediaType.getKind', () => {
     ['application/xml', null],
     ['', null],
   ] as const)('%s is %s', (contentType, expected) => {
-    expect(getKind(contentType)).toBe(expected)
+    expect(getMediaKind(contentType)).toBe(expected)
   })
 
   it('reads the entry: a stream of JSON lines, a blob schema', () => {
-    expect(getKind({ contentType: 'application/jsonl', stream: {} })).toBe('lineStream')
-    expect(getKind({ contentType: 'application/jsonl' })).toBe(null)
-    expect(getKind({ contentType: 'application/xml', schema: { type: 'blob' } })).toBe('binary')
+    expect(getMediaKind({ contentType: 'application/jsonl', stream: {} })).toBe('lineStream')
+    expect(getMediaKind({ contentType: 'application/jsonl' })).toBe(null)
+    expect(getMediaKind({ contentType: 'application/xml', schema: { type: 'blob' } })).toBe('binary')
   })
 })

@@ -1,8 +1,8 @@
-import { ast } from '@internals/ast'
+import { http } from '@internals/ast'
 import { toLiteral } from '@internals/utils'
 import { getStream } from '@internals/shared'
 
-import { text } from '@kubb/kit'
+import { type ast, text } from '@kubb/kit'
 import type { ReturnTypeOption } from '../types.ts'
 import { buildContentType } from './contentType.ts'
 import { buildSecurityMetadata, type SecurityRequirement } from './security.ts'
@@ -44,7 +44,7 @@ export function buildCallConfig({ node, validatorHooks, security, baseURL, throw
 } {
   const responseStream = getStream(node)
   const stream = responseStream?.shape ?? null
-  const content = ast.http.responses.findPrimary(node)?.content ?? []
+  const content = http.responses.findPrimary(node)?.content ?? []
   const securityLiteral = buildSecurityMetadata({ security })
   // A `'plain'` client is the user's own, which may type `styles` as `unknown`, so it keeps the generated styles as a default.
   const ownRuntime = returnType !== 'plain'

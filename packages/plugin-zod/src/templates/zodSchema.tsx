@@ -1,7 +1,6 @@
-import { ast } from '@internals/ast'
 import { getCircularNames, requirePrinter, withMissingImports } from '@internals/shared'
 import { File } from '@kubb/renderer-jsx'
-import { defineTemplate } from '@kubb/kit'
+import { ast, defineTemplate } from '@kubb/kit'
 import { Zod } from '../components/Zod.tsx'
 import type { PluginZod } from '../types.ts'
 import { aliasKind, schemaMetaComments } from '../utils.ts'

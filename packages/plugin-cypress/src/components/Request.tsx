@@ -1,8 +1,8 @@
-import { ast } from '@internals/ast'
+import { http } from '@internals/ast'
 import { buildRequestParamsSignature } from '@internals/shared'
 import { templatePathEscape } from '@internals/utils'
 
-import { text, Url } from '@kubb/kit'
+import { ast, text, Url } from '@kubb/kit'
 import type { ResolverTs } from '@kubb/plugin-ts'
 import { Function } from '@kubb/renderer-jsx'
 import type { KubbReactNode } from '@kubb/renderer-jsx'
@@ -92,7 +92,7 @@ ${compositeLines}  const text = value instanceof Date ? value.toISOString() : St
   const cookieLine = `${rawCookieLine}${explodeCookieLine}${formCookieLine}const cookie = (Object.entries(cookies ?? {}) as Array<[string, unknown]>).filter(([, value]) => value != null)${toCookies}.join('; ')\n`
 
   // Cypress types a body as a string or an object, so a body that is one number or has no schema type is cast.
-  const requestSchema = ast.http.requestBody.getSchema(node)
+  const requestSchema = http.requestBody.getSchema(node)
   const bodySchema = requestSchema && ast.ref.getSchema(requestSchema)
   const castBody = bodySchema && (['number', 'integer'].includes(bodySchema.primitive ?? '') || ['unknown', 'any'].includes(bodySchema.type))
 
