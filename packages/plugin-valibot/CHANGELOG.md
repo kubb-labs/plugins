@@ -1,5 +1,22 @@
 # @kubb/plugin-valibot
 
+## 0.4.18
+
+### Patch Changes
+
+- [#1791](https://github.com/kubb-labs/plugins/pull/1791) [`d6b7df5`](https://github.com/kubb-labs/plugins/commit/d6b7df57ab7902aac4b32d8bf319f3e49c3a2fcc) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Generate clients from `inferred` types without `pluginTs` when an operation has response headers.
+
+- [#1762](https://github.com/kubb-labs/plugins/pull/1762) [`aa6ee80`](https://github.com/kubb-labs/plugins/commit/aa6ee80992215d5a76020eeb1a9525d1aa559370) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.45.0, which every plugin now requires.
+  
+  - Return everything a plugin registers from `setup`, so none of them warns about an API that v6 removes.
+  - Print Faker, TypeScript, Valibot and Zod output with Kubb's `definePrinter`.
+
+- [#1762](https://github.com/kubb-labs/plugins/pull/1762) [`aa6ee80`](https://github.com/kubb-labs/plugins/commit/aa6ee80992215d5a76020eeb1a9525d1aa559370) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - When a plugin crashes, the error now links to where to report it.
+
+- [#1793](https://github.com/kubb-labs/plugins/pull/1793) [`d9aa1d2`](https://github.com/kubb-labs/plugins/commit/d9aa1d2905267f52c4605d72c89b73f3a4ef4913) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Import each schema in the printer that prints its name, so Kubb 5.45.0 no longer warns about `resolver.imports`.
+  
+  - A `printer.nodes` handler that prints a schema name without its import works until v6 and shows how to add it.
+
 ## 0.4.17
 
 ### Patch Changes

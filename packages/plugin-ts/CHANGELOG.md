@@ -1,5 +1,40 @@
 # @kubb/plugin-ts
 
+## 6.0.16
+
+### Patch Changes
+
+- [#1772](https://github.com/kubb-labs/plugins/pull/1772) [`e9fe00b`](https://github.com/kubb-labs/plugins/commit/e9fe00b4f0e127bd93843856c1797d219aa35523) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Fix the import of an enum that a macro on `pluginTs` renames. With `enum.type: 'asConst'`, the types that use it now import the name its file exports.
+
+- [#1785](https://github.com/kubb-labs/plugins/pull/1785) [`739be0c`](https://github.com/kubb-labs/plugins/commit/739be0ce48ae5dd1660f7b7d4441a0608b4a877b) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Fill in the defaults of a partial `enum` in an `override` entry, like `pluginTs` does for its own `enum`.
+  
+  - Accepts a partial `enum` in the types of an `override` entry.
+  
+  ```diff
+    options: { enum: { constCasing: 'pascalCase' } }
+  - export enum PetStatus { available = 'available' }
+  + export const PetStatus = { available: 'available' } as const
+  ```
+
+- [#1788](https://github.com/kubb-labs/plugins/pull/1788) [`dd29498`](https://github.com/kubb-labs/plugins/commit/dd2949815998b08f62294c7161c8e5756a8bac00) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Import the type name an `override` on `pluginTs` gives an enum, in every file that uses that enum.
+  
+  ```diff
+    // override: [{ type: 'schemaName', pattern: '^PetStatus$', options: { enum: { typeSuffix: 'Value' } } }]
+  - import type { PetStatusKey } from './PetStatus'
+  + import type { PetStatusValue } from './PetStatus'
+  ```
+
+- [#1762](https://github.com/kubb-labs/plugins/pull/1762) [`aa6ee80`](https://github.com/kubb-labs/plugins/commit/aa6ee80992215d5a76020eeb1a9525d1aa559370) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.45.0, which every plugin now requires.
+  
+  - Return everything a plugin registers from `setup`, so none of them warns about an API that v6 removes.
+  - Print Faker, TypeScript, Valibot and Zod output with Kubb's `definePrinter`.
+
+- [#1762](https://github.com/kubb-labs/plugins/pull/1762) [`aa6ee80`](https://github.com/kubb-labs/plugins/commit/aa6ee80992215d5a76020eeb1a9525d1aa559370) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - When a plugin crashes, the error now links to where to report it.
+
+- [#1793](https://github.com/kubb-labs/plugins/pull/1793) [`d9aa1d2`](https://github.com/kubb-labs/plugins/commit/d9aa1d2905267f52c4605d72c89b73f3a4ef4913) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Import each schema in the printer that prints its name, so Kubb 5.45.0 no longer warns about `resolver.imports`.
+  
+  - A `printer.nodes` handler that prints a schema name without its import works until v6 and shows how to add it.
+
 ## 6.0.15
 
 ### Patch Changes
