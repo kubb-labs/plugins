@@ -65,4 +65,24 @@ describe('resolveContractClient', () => {
     expect(diagnostic).toMatchObject({ code, severity: 'error', plugin: 'plugin-react-query', location: { kind: 'config' } })
     expect(diagnostic.help).toBeTruthy()
   })
+
+  test('throws when the chosen client plugin writes classes instead of functions', () => {
+    const plugins = [
+      { name: 'plugin-fetch', options: { sdk: {} } },
+      { name: 'plugin-axios', options: {} },
+    ]
+
+    expect(resolveError({ plugin: 'plugin-react-query', client: 'fetch', plugins })).toMatchObject({
+      code: 'KUBB_INVALID_PLUGIN_OPTIONS',
+      message: 'Option `sdk` of `@kubb/plugin-fetch` writes classes, but `@kubb/plugin-react-query` calls the standalone functions.',
+      help: 'Remove `sdk` from `@kubb/plugin-fetch`.',
+    })
+    expect(resolveContractClient({ plugin: 'plugin-react-query', client: 'axios', plugins })).toStrictEqual({ kind: 'contract', pluginName: 'plugin-axios' })
+  })
+
+  test('accepts sdk on plugin-client, which always writes the functions', () => {
+    const plugins = [{ name: 'plugin-client', options: { sdk: {} } }]
+
+    expect(resolveContractClient({ plugin: 'plugin-react-query', client: 'client', plugins })).toStrictEqual({ kind: 'contract', pluginName: 'plugin-client' })
+  })
 })

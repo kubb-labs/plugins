@@ -135,13 +135,29 @@ export type ResolveContractClientOptions = {
   plugins?: ReadonlyArray<unknown>
 }
 
+type RegisteredPlugin = { name?: string; options?: { sdk?: object } }
+
 export function resolveContractClient(options: ResolveContractClientOptions): ResolvedContractClient {
-  const { plugin, client, plugins = [] } = options
-  const pluginNames = plugins.map((plugin) => (plugin as { name?: string }).name).filter((name): name is string => Boolean(name))
+  const { plugin, client } = options
+  const plugins = (options.plugins ?? []) as ReadonlyArray<RegisteredPlugin>
+  const pluginNames = plugins.map(({ name }) => name).filter((name): name is string => Boolean(name))
   const resolved = resolveClient({ client, pluginNames })
   if (resolved.kind === 'error') {
     const { code, message, help } = resolved
     throw new Diagnostics.Error({ code, severity: 'error', message, help, location: { kind: 'config' }, plugin })
   }
+
+  // `@kubb/plugin-client` ignores `sdk` and always writes the functions.
+  if (resolved.pluginName !== pluginClientName && plugins.some(({ name, options }) => name === resolved.pluginName && options?.sdk)) {
+    throw new Diagnostics.Error({
+      code: Diagnostics.code.invalidPluginOptions,
+      severity: 'error',
+      message: `Option \`sdk\` of \`@kubb/${resolved.pluginName}\` writes classes, but \`@kubb/${plugin}\` calls the standalone functions.`,
+      help: `Remove \`sdk\` from \`@kubb/${resolved.pluginName}\`.`,
+      location: { kind: 'config' },
+      plugin,
+    })
+  }
+
   return resolved
 }
