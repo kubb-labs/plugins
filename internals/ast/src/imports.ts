@@ -1,5 +1,5 @@
-import { file } from '@kubb/ast'
-import type { ImportNode, ModuleName } from '@kubb/ast'
+import { file } from './core.ts'
+import type { ImportNode, ModuleName } from './core.ts'
 
 /**
  * Returns the names of `imp`, each marked as a type, for an import that only types use.

@@ -1,5 +1,5 @@
-import type { Resolver } from '@kubb/kit'
-import { createResolver } from '@kubb/kit'
+import type { Resolver } from 'kubb/kit'
+import { createResolver } from 'kubb/kit'
 import { describe, expect, it } from 'vitest'
 import { createInferredTypeResolver, type InferredSchemaResolver } from './inferredTypeResolver.ts'
 

@@ -1,7 +1,7 @@
 import { ast } from '@internals/ast'
 import { createRequire } from 'node:module'
 import { getEnumNames, hasCustomImports } from '@internals/shared'
-import { definePrinter, Diagnostics, type From, type PrinterFactory } from '@kubb/kit'
+import { definePrinter, Diagnostics, type From, type PrinterFactory } from 'kubb/kit'
 import * as factory from '../factory.ts'
 import type { GetEnumOptions, PluginTs, ResolvedEnumOptions, ResolverTs } from '../types.ts'
 import { buildPropertyJSDocComments, enumTypeName, findDiscriminantEnum, isInlineConstEnum } from '../utils.ts'

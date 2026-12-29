@@ -1,5 +1,5 @@
-import { Code } from '@kubb/renderer-jsx'
-import type { KubbReactNode } from '@kubb/renderer-jsx'
+import { Code } from 'kubb/jsx'
+import type { KubbReactNode } from 'kubb/jsx'
 
 export type SdkFacadeMember = {
   className: string

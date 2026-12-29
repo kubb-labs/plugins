@@ -1,5 +1,6 @@
 import { describe, expect, it, test } from 'vitest'
-import { ast, type HttpOperationNode, type ParameterNode, type ResponseNode, type StatusCode } from '@kubb/ast'
+import { ast } from 'kubb/kit'
+import type { HttpOperationNode, ParameterNode, ResponseNode, StatusCode } from '../core.ts'
 import { getKind } from '../mediaType.ts'
 import { getBaseURL, getRequestGroups, groupParameters, requestBody, responses, status } from './index.ts'
 

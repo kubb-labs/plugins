@@ -1,8 +1,8 @@
 import type { ast } from '@internals/ast'
 import type { FunctionParametersNode, ResolverTs } from '@kubb/plugin-ts'
 import { createFunctionParameters, functionPrinter } from '@kubb/plugin-ts'
-import { Function } from '@kubb/renderer-jsx'
-import type { KubbReactNode } from '@kubb/renderer-jsx'
+import { Function } from 'kubb/jsx'
+import type { KubbReactNode } from 'kubb/jsx'
 import {
   buildCallResultBody,
   buildClientCall,

@@ -1,4 +1,4 @@
-import type { PluginType } from '@kubb/kit'
+import type { PluginType } from 'kubb/kit'
 import type { ClientOptions, ClientResolvedOptions, ResolverClient } from '@kubb/plugin-client'
 
 export type { ClientResolvedOptions, ResolverClient } from '@kubb/plugin-client'
@@ -21,8 +21,8 @@ declare global {
   }
 }
 
-/** @deprecated Use `PluginFetchOptions`. Removed in v6. */
+/** @deprecated Use `PluginFetchOptions`. Removed in the next major. */
 export type Options = PluginFetchOptions
 
-/** @deprecated Use `ClientResolvedOptions`. Removed in v6. */
+/** @deprecated Use `ClientResolvedOptions`. Removed in the next major. */
 export type ResolvedOptions = ClientResolvedOptions

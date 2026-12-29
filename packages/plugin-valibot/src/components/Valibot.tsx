@@ -1,7 +1,7 @@
 import type { ast } from '@internals/ast'
 import { resolveTypeGuards } from '@internals/shared'
-import { Const, Function, Schema, Type } from '@kubb/renderer-jsx'
-import type { KubbReactNode } from '@kubb/renderer-jsx'
+import { Const, Function, Schema, Type } from 'kubb/jsx'
+import type { KubbReactNode } from 'kubb/jsx'
 import type { PrinterValibotFactory } from '../printers/printerValibot.ts'
 import type { PluginValibot } from '../types.ts'
 

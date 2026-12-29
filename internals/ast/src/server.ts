@@ -1,4 +1,4 @@
-import type { InputServer } from '@kubb/ast'
+import type { InputServer } from './core.ts'
 
 /** The server at `index`, else the first one. */
 export function get({ servers, index = 0 }: { servers: ReadonlyArray<InputServer> | undefined; index?: number }): InputServer | undefined {

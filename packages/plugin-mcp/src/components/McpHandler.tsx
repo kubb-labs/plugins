@@ -1,8 +1,8 @@
 import { ast } from '@internals/ast'
 import { buildOperationComments, buildRequestParamsSignature, castToClientOptions } from '@internals/shared'
 import type { ResolverTs } from '@kubb/plugin-ts'
-import { Function } from '@kubb/renderer-jsx'
-import type { KubbReactNode } from '@kubb/renderer-jsx'
+import { Function } from 'kubb/jsx'
+import type { KubbReactNode } from 'kubb/jsx'
 
 export type McpHandlerProps = {
   /**

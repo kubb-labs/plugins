@@ -1,6 +1,6 @@
 import { ast } from '@internals/ast'
-import { createResolver } from '@kubb/kit'
-import type { PluginType, Resolver } from '@kubb/kit'
+import { createResolver } from 'kubb/kit'
+import type { PluginType, Resolver } from 'kubb/kit'
 import { describe, expect, test } from 'vitest'
 import {
   buildContentTypeEntries,

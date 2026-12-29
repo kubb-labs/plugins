@@ -1,4 +1,4 @@
-import { defineExtension } from '@kubb/kit'
+import { defineExtension } from 'kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { createClientTemplates } from './templates/client.tsx'

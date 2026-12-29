@@ -10,7 +10,7 @@ Code that only calls the generated functions, SDK classes, or hooks needs a rege
 
 ### Upgrade the packages
 
-v6 needs Kubb 5.27.1 or later:
+The plugin needs Kubb 5.45 or later:
 
 ```bash
 npm install --save-dev kubb@latest @kubb/plugin-axios@6

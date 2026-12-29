@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { createKubb } from '@kubb/core'
-import { defineExtension } from '@kubb/kit'
+import { defineExtension } from 'kubb/kit'
 import { clientDependencies } from '@kubb/plugin-client'
 import { describe, expect, test } from 'vitest'
 import { pluginFetch } from './plugin.ts'

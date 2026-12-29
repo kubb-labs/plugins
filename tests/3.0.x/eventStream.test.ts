@@ -81,7 +81,10 @@ describe('event stream runtime', () => {
           adapter: adapterOas({ validate: false }),
           parsers: [parserTs()],
           storage: fsStorage(),
-          plugins: [pluginTs({ output: { path: './types', barrel: false }, operations: 'export' }), pluginFetch({ output: { path: './clients', barrel: false } })],
+          plugins: [
+            pluginTs({ output: { path: './types', barrel: false }, operations: 'export' }),
+            pluginFetch({ output: { path: './clients', barrel: false } }),
+          ],
         } as Config,
         { hooks: new Hookable<KubbHooks>() },
       ).safeBuild()
@@ -119,7 +122,10 @@ describe('a response that offers JSON or an event stream', () => {
         adapter: adapterOas({ validate: false }),
         parsers: [parserTs()],
         storage: fsStorage(),
-        plugins: [pluginTs({ output: { path: './types', barrel: false }, operations: 'export' }), clientPlugin({ output: { path: './clients', barrel: false } })],
+        plugins: [
+          pluginTs({ output: { path: './types', barrel: false }, operations: 'export' }),
+          clientPlugin({ output: { path: './clients', barrel: false } }),
+        ],
       } as Config,
       { hooks: new Hookable<KubbHooks>() },
     ).safeBuild()

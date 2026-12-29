@@ -1,6 +1,6 @@
 import { ast } from '@internals/ast'
 import { jsDocEscape } from '@internals/utils'
-import { casing, type Resolver } from '@kubb/kit'
+import { casing, type Resolver } from 'kubb/kit'
 import type { Direction } from './types.ts'
 
 export type ContentTypeInfo = {

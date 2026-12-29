@@ -1,5 +1,5 @@
 import { getCircularNames, hasCustomImports } from '@internals/shared'
-import type { PrinterFactory } from '@kubb/kit'
+import type { PrinterFactory } from 'kubb/kit'
 import type { PluginZod } from '../types.ts'
 import { printerZod } from './printerZod.ts'
 import type { PrinterZodOptions } from './printerZod.ts'

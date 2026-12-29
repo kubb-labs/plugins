@@ -1,6 +1,6 @@
 import { ast } from '@internals/ast'
 import { lazyGetter, objectKey } from '@internals/utils'
-import { definePrinter } from '@kubb/kit'
+import { definePrinter } from 'kubb/kit'
 import { shouldCoerce } from '@internals/shared'
 import {
   applyMiniModifiers,

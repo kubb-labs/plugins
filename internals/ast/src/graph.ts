@@ -1,4 +1,5 @@
-import { ast, type SchemaNode } from '@kubb/ast'
+import { ast } from 'kubb/kit'
+import type { SchemaNode } from './core.ts'
 
 export const getImportedNames = ast.graph.getImportedNames
 export const getRefNames = ast.graph.getRefNames

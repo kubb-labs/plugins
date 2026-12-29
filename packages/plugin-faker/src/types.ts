@@ -1,6 +1,6 @@
 import type { ast } from '@internals/ast'
 import type { PluginOptions, ResolvedPluginOptions } from '@internals/shared/types'
-import type { PluginType, Resolver, ResolverInput } from '@kubb/kit'
+import type { PluginType, Resolver, ResolverInput } from 'kubb/kit'
 import type { PrinterFakerFactory, PrinterFakerNodes } from './printers/printerFaker.ts'
 
 /**

@@ -1,5 +1,5 @@
 import path from 'node:path'
-import type { Config } from '@kubb/kit'
+import type { Config } from 'kubb/kit'
 import { createMockedSetupContext } from '#mocks'
 import { expect, test, vi } from 'vitest'
 import { pluginRedoc } from './plugin.ts'

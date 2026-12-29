@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url'
-import { defineExtension } from '@kubb/kit'
+import { defineExtension } from 'kubb/kit'
 import { clientDependencies, clientParts, resolveClientOptions } from '@kubb/plugin-client'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'

@@ -1,5 +1,17 @@
 import { ast } from '@internals/ast'
-import type { FileTarget, Group, Output, RefName, Resolver } from '@kubb/kit'
+import type { FileTarget, Group, Output, RefName, Resolver } from 'kubb/kit'
+
+// Kubb v5 has `resolver.imports` and v6 does not, so its type is written out here.
+type CustomImports = {
+  imports(options: {
+    node: ast.SchemaNode
+    root: string
+    output: Output
+    group?: Group
+    checks: boolean
+    name: (schemaName: string) => string
+  }): Array<ast.ImportNode>
+}
 
 /**
  * Whether the config replaces the deprecated `resolver.imports`. Its result then decides the imports, so the printer adds none itself.
@@ -60,7 +72,8 @@ function readCustomImports({
   toNames,
   checks,
 }: Pick<WithMissingImportsOptions<ImportingPrinter>, 'ctx' | 'node' | 'toNames'> & { checks: boolean }): Array<ast.ImportNode> {
-  const { resolver, root, options } = ctx
+  const { root, options } = ctx
+  const resolver = ctx.resolver as Resolver & CustomImports
   const variants = toNames('').map((_, index) => (schemaName: string) => toNames(schemaName)[index] ?? schemaName)
 
   return variants.flatMap((name) => resolver.imports({ node, root, output: options.output, group: options.group ?? undefined, checks, name }))
@@ -68,7 +81,7 @@ function readCustomImports({
 
 /**
  * The printer, with an import for each schema name it prints without one: in a `printer.nodes` handler, with a printer that has
- * no `from`, or with a config that replaces `resolver.imports`. Kubb v6 adds only the imports of the printer, so this warns.
+ * no `from`, or with a config that replaces `resolver.imports`. The next major adds only the imports of the printer, so this warns.
  */
 export function withMissingImports<TPrinter extends ImportingPrinter>({
   ctx,
@@ -119,7 +132,7 @@ export function withMissingImports<TPrinter extends ImportingPrinter>({
           const reason = isCustom
             ? 'A resolver replaces `imports`'
             : `The printer prints a schema name it does not import${node.name ? `, in "${node.name}"` : ''}`
-          ctx.warn(`${reason}. This works until Kubb v6.`, {
+          ctx.warn(`${reason}. The next major of ${ctx.plugin.name} does not add this import.`, {
             code: 'KUBB_DEPRECATED',
             help: 'In the `printer.nodes` handler that prints the name, pass its import to `this.import`. For a schema of this plugin, read it from `this.options.from.resolver.name(schemaName).import`.',
           })

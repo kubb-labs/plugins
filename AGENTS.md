@@ -49,11 +49,20 @@ Each plugin in the `packages/` directory follows a consistent structure:
 
 The `internals/` directory provides shared utilities:
 
-- `ast` holds the `ast` namespace plugins import (`import { ast } from '@internals/ast'`): all of `@kubb/ast`, plus helpers only plugins need
+- `ast` holds the `ast` namespace plugins import (`import { ast } from '@internals/ast'`): the `ast` of `kubb/kit`, plus helpers only plugins need. A new core type is listed by name in `core.ts`
 - `shared` holds the operation, schema and resolver builders several plugins use
 - `client` holds the helpers that let the query and MCP plugins find the registered client plugin
 - `tanstack-query` holds shared TanStack Query utilities
 - `utils` holds general utility functions
+
+### Kubb versions
+
+Every plugin runs on Kubb v5 (5.45 or later) and v6 from one release:
+
+- Import from `kubb/kit` and `kubb/jsx`, never from `@kubb/kit`, `@kubb/ast` or `@kubb/renderer-jsx`. A plugin that installs its own kit runs v5 code in a v6 build.
+- `kubb` is a peer dependency with the range of `catalog:peer` in `pnpm-workspace.yaml`, and `compatibility.kubb` in `kubb-extension.json` has the same range.
+- Leave out APIs that [v6 removes](https://kubb.dev/docs/5.x/reference/deprecations).
+- To test against a local v6, uncomment `overrides` in `pnpm-workspace.yaml` and run `pnpm install`. Do not commit that change.
 
 ### Plugin docs and metadata
 

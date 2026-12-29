@@ -1,4 +1,4 @@
-import type { Override, PluginType } from '@kubb/kit'
+import type { Override, PluginType } from 'kubb/kit'
 import type { ReturnTypeOption } from '@internals/client'
 import type { ClientOptions, ClientResolvedOptions, ResolverClient } from './clientTypes.ts'
 
@@ -67,8 +67,8 @@ declare global {
   }
 }
 
-/** @deprecated Use `PluginClientOptions`. Removed in v6. */
+/** @deprecated Use `PluginClientOptions`. Removed in the next major. */
 export type Options = PluginClientOptions
 
-/** @deprecated Use `PluginClientResolvedOptions`. Removed in v6. */
+/** @deprecated Use `PluginClientResolvedOptions`. Removed in the next major. */
 export type ResolvedOptions = PluginClientResolvedOptions

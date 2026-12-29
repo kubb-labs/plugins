@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { AuthScheme } from '@kubb/ast'
+import type { AuthScheme } from './core.ts'
 import { getRequirements } from './auth.ts'
 
 const schemes: Array<AuthScheme> = [

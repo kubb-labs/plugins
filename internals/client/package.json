@@ -49,8 +49,8 @@
   },
   "dependencies": {
     "@internals/ast": "workspace:*",
-    "@kubb/kit": "catalog:",
-    "@kubb/plugin-ts": "workspace:*"
+    "@kubb/plugin-ts": "workspace:*",
+    "kubb": "catalog:"
   },
   "devDependencies": {
     "@kubb/plugin-valibot": "workspace:*",

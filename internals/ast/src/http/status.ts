@@ -1,4 +1,4 @@
-import type { ResponseNode, StatusCode } from '@kubb/ast'
+import type { ResponseNode, StatusCode } from '../core.ts'
 
 export type StatusInput = StatusCode | number | (string & {}) | Pick<ResponseNode, 'statusCode'>
 

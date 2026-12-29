@@ -1,7 +1,7 @@
 import type { ast } from '@internals/ast'
 import path from 'node:path'
-import { operationKey } from '@kubb/kit'
-import type { Filter, Override, TemplateContext } from '@kubb/kit'
+import { operationKey } from 'kubb/kit'
+import type { Filter, Override, TemplateContext } from 'kubb/kit'
 import { pluginClientName } from './resolveClient.ts'
 
 /**

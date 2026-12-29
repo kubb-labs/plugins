@@ -1,5 +1,5 @@
 import { ast } from '@internals/ast'
-import { Resolver } from '@kubb/kit'
+import { Resolver } from 'kubb/kit'
 import { describe, expect, test } from 'vitest'
 import { createMockedAdapter, createMockedPlugin, createMockedPluginDriver, matchFiles, renderTemplate, testConfig } from '#mocks'
 import { resolverValibot } from '../resolvers/resolverValibot.ts'

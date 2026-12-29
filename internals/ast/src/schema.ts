@@ -1,4 +1,5 @@
-import { ast, type NumberSchemaNode } from '@kubb/ast'
+import { ast } from 'kubb/kit'
+import type { NumberSchemaNode } from './core.ts'
 
 export type IsOptions = ast.schema.IsOptions
 export type SchemaFollow = ast.schema.SchemaFollow

@@ -1,7 +1,7 @@
 import type { ast } from '@internals/ast'
 import { ensureValidVarName } from '@internals/utils'
-import { casing, operationKey } from '@kubb/kit'
-import type { Resolver } from '@kubb/kit'
+import { casing, operationKey } from 'kubb/kit'
+import type { Resolver } from 'kubb/kit'
 
 /**
  * The naming variant of a query namespace: the plain query, or the

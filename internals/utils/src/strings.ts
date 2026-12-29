@@ -1,4 +1,4 @@
-import { Diagnostics, text } from '@kubb/kit'
+import { Diagnostics, text } from 'kubb/kit'
 
 // `\p{`, `\P{` or `\u{` behind an odd number of backslashes, or a character outside the BMP: both need the `u` flag.
 const NEEDS_UNICODE = /(?<!\\)(?:\\\\)*\\[pPu]\{|[\u{10000}-\u{10FFFF}]/u

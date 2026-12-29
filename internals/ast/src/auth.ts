@@ -1,4 +1,4 @@
-import type { AuthCredential, AuthRequirement, AuthScheme } from '@kubb/ast'
+import type { AuthCredential, AuthRequirement, AuthScheme } from './core.ts'
 
 /** One scheme of a resolved requirement, with the scopes the requirement asks for. */
 export type ResolvedScheme = {

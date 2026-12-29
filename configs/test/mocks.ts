@@ -6,7 +6,6 @@ import type {
   AdapterType,
   Config,
   TemplateContext,
-  PrinterContext,
   PrinterFactory,
   KubbHooks,
   KubbPluginSetupContext,
@@ -16,13 +15,11 @@ import type {
   Plugin,
   PluginType,
   Template,
-} from '@kubb/kit'
-import { ast, casing, Diagnostics, file, from, Hookable, memo, memoryStorage, withContext } from '@kubb/kit'
+} from 'kubb/kit'
+import { ast, casing, defineExtension, defineTemplate, Diagnostics, Hookable, memo, memoryStorage } from 'kubb/kit'
 import type { Options } from 'prettier'
 import { format as prettierFormat } from 'prettier'
 import pluginTypescript from 'prettier/plugins/typescript'
-import { jsxRenderer } from '@kubb/renderer-jsx'
-import { isKubbElement } from '@kubb/renderer-jsx/jsx-runtime'
 import { expect, vi } from 'vitest'
 
 // Test helpers copied from kubb's former `kubb/kit/testing` entry, so kubb ships no Vitest-backed API.
@@ -137,10 +134,9 @@ export function createMockedAdapter<TOptions extends AdapterType = AdapterType>(
   return {
     name: (options.name ?? 'oas') as TOptions['name'],
     options: (options.resolvedOptions ?? {}) as TOptions['resolvedOptions'],
-    document: null,
     parse: options.parse ?? (async () => ({ node: ast.factory.createInput(), document: null })),
     validate: async () => {},
-  }
+  } as Adapter<TOptions>
 }
 
 /**
@@ -177,17 +173,7 @@ export type RenderTemplateOptions<TOptions extends PluginType> = {
   printer?: PrinterFactory<TOptions>
 }
 
-// Adds `ctx.printer`, `ctx.file` and `ctx.from`, like kit's visitor does.
-function withPrinter<TOptions extends PluginType>(ctx: PrinterContext<TOptions>, opts: RenderTemplateOptions<TOptions>): TemplateContext<TOptions> {
-  const templateContext = { ...ctx, printer: undefined } as TemplateContext<TOptions>
-  templateContext.file = (node, options) => withContext(templateContext, () => file(node, options))
-  templateContext.from = ((source) => withContext(templateContext, () => from(source))) as TemplateContext<TOptions>['from']
-  // Without a factory the printer stays `undefined`, like a plugin whose `setup` returns no `printer`.
-  templateContext.printer = opts.printer?.(templateContext) as TemplateContext<TOptions>['printer']
-  return templateContext
-}
-
-function createMockedPluginContext<TOptions extends PluginType>(opts: RenderTemplateOptions<TOptions>): Omit<TemplateContext<TOptions>, 'options' | 'printer'> {
+function createMockedPluginContext<TOptions extends PluginType>(opts: RenderTemplateOptions<TOptions>): Omit<TemplateContext<TOptions>, 'printer'> {
   // A real build registers the plugin under test, so it can look itself up by name.
   const getPlugin = (name: string) => (name === opts.plugin.name ? opts.plugin : opts.driver.getPlugin(name))
   return {
@@ -195,7 +181,7 @@ function createMockedPluginContext<TOptions extends PluginType>(opts: RenderTemp
     root: resolve(opts.config.root, opts.config.output.path),
     adapter: opts.adapter,
     resolver: opts.resolver,
-    plugin: opts.plugin,
+    plugin: { ...opts.plugin, options: opts.options },
     getPlugin,
     getResolver: (name: string) => (name === opts.plugin.name ? opts.resolver : opts.driver.getResolver(name)),
     requirePlugin: (pluginName: string) => {
@@ -213,28 +199,74 @@ function createMockedPluginContext<TOptions extends PluginType>(opts: RenderTemp
     warn: (message: string) => console.warn(message),
     error: (message: string) => console.error(message),
     info: (message: string) => console.info(message),
-  } as unknown as Omit<TemplateContext<TOptions>, 'options' | 'printer'>
+    dispatch: (options: Parameters<Driver['fileManager']['dispatch']>[0]) => opts.driver.fileManager.dispatch(options),
+  } as unknown as Omit<TemplateContext<TOptions>, 'printer'>
+}
+
+/**
+ * Runs `render` as a template of `ctx.plugin` through kit's own visit hooks, so it gets the `ctx` and the JSX rendering of a
+ * build on every Kubb version. `ctx` is what core passes to a visit hook, with kit's `getResolver`.
+ */
+async function renderInBuild({
+  ctx,
+  printer,
+  render,
+}: {
+  ctx: { plugin: { name: string }; memo: Memo }
+  printer?: PrinterFactory
+  render: (ctx: TemplateContext) => ReturnType<Template['render']>
+}): Promise<void> {
+  const { name } = ctx.plugin
+  const plugin = defineExtension({
+    kind: 'plugin',
+    meta: { name },
+    // Kit runs an `Operations` template once, without schemas or operations in the document.
+    setup: () => ({ printer, templates: [defineTemplate({ kind: 'Operations', render: (_node, templateContext) => render(templateContext) })] }),
+  })()
+  await plugin.setup?.({}, { ...createMockedSetupContext(), plugin: { name }, memo: ctx.memo } as unknown as KubbPluginSetupContext)
+
+  const hooks = plugin.hooks as unknown as Record<string, (visitContext: unknown) => Promise<void> | void>
+  const visitContext = { hooks: new Hookable<KubbHooks>(), dispatch: () => {}, ...ctx }
+  await hooks['kubb:plugin:visit:start']!(visitContext)
+  // Without registered templates, kit takes the plugin for one that also writes schema files.
+  ctx.memo.set(`${name}:templates`, undefined)
+  await hooks['kubb:plugin:visit:end']!(visitContext)
+}
+
+/**
+ * The context a template of `ctx.plugin` gets, with the `file` and `from` of the installed kit.
+ */
+export async function createTemplateContext(ctx: { plugin: { name: string }; memo: Memo }): Promise<TemplateContext> {
+  const { promise, resolve: resolveContext } = Promise.withResolvers<TemplateContext>()
+  await renderInBuild({
+    ctx,
+    render(templateContext) {
+      resolveContext(templateContext)
+      return null
+    },
+  })
+  return promise
 }
 
 /**
  * Renders a template for a node, or for every operation with an `'Operations'` template, and collects its files on
- * `opts.driver.fileManager`. The operations reach `render` as one `OperationsNode`, and JSX renders with `jsxRenderer`,
- * like kit's visitor.
+ * `opts.driver.fileManager`. The operations reach `render` as one `OperationsNode`.
  */
 export async function renderTemplate<TOptions extends PluginType>(
   template: Template<TOptions>,
   node: ast.SchemaNode | ast.OperationNode | Array<ast.OperationNode>,
   opts: RenderTemplateOptions<TOptions>,
 ): Promise<void> {
-  const ctx = withPrinter({ ...createMockedPluginContext(opts), options: opts.options }, opts)
   const macros = opts.plugin.macros ?? []
   const apply = <TNode extends ast.SchemaNode | ast.OperationNode>(item: TNode): TNode => (macros.length ? ast.macro.apply(item, macros) : item)
   const transformed = Array.isArray(node) ? ast.factory.createOperations({ operations: node.map(apply) }) : apply(node)
-  const render = template.render as (node: unknown, ctx: TemplateContext<TOptions>) => unknown
-  const result = await render(transformed, ctx)
-  // The files that `ctx.from` named, under kit's memo key.
-  const generatedPaths = opts.driver.memo.get('kit:from:paths') as ReadonlySet<string> | undefined
-  await opts.driver.fileManager.dispatch({ result, renderer: isKubbElement(result) ? () => jsxRenderer({ generatedPaths }) : null })
+  const render = template.render as (node: unknown, ctx: TemplateContext) => ReturnType<Template['render']>
+
+  await renderInBuild({
+    ctx: createMockedPluginContext(opts),
+    printer: opts.printer as PrinterFactory | undefined,
+    render: (ctx) => render(transformed, ctx),
+  })
 }
 
 async function matchFilesBase(

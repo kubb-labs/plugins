@@ -1,4 +1,5 @@
-import { ast, type HttpOperationNode, type OperationNode, type ResponseNode, type SchemaNode } from '@kubb/ast'
+import { ast } from 'kubb/kit'
+import type { HttpOperationNode, OperationNode, ResponseNode, SchemaNode } from '../core.ts'
 import { isError, isSuccess } from './status.ts'
 
 /** The `4xx` and `5xx` responses, ranges included. */

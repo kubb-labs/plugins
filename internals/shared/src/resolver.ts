@@ -1,7 +1,7 @@
 import { ast } from '@internals/ast'
 import { ensureValidVarName } from '@internals/utils'
-import { casing, memo } from '@kubb/kit'
-import type { FileTarget, TemplateContext, Group, Output, PrinterContext, Resolver, ResolverFileParams } from '@kubb/kit'
+import { casing, memo } from 'kubb/kit'
+import type { FileTarget, TemplateContext, Group, Output, PrinterContext, Resolver, ResolverFileParams } from 'kubb/kit'
 
 export type NameSlot = 'shared:names' | 'shared:typeNames' | 'shared:types' | 'shared:operationNames'
 

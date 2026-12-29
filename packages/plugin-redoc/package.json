@@ -72,12 +72,12 @@
     "start": "tsdown --watch",
     "typecheck": "tsc"
   },
-  "dependencies": {
-    "@kubb/ast": "catalog:",
-    "@kubb/kit": "catalog:"
-  },
   "devDependencies": {
-    "@internals/ast": "workspace:*"
+    "@internals/ast": "workspace:*",
+    "kubb": "catalog:"
+  },
+  "peerDependencies": {
+    "kubb": "catalog:peer"
   },
   "engines": {
     "node": ">=22.22"

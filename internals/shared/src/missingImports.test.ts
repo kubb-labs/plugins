@@ -1,5 +1,5 @@
 import { ast } from '@internals/ast'
-import { Resolver } from '@kubb/kit'
+import { Resolver } from 'kubb/kit'
 import { describe, expect, it, vi } from 'vitest'
 import { withMissingImports } from './missingImports.ts'
 
@@ -93,7 +93,9 @@ describe('withMissingImports', () => {
   })
 
   it('uses the imports of a resolver that replaces `imports`', () => {
-    const resolver = Resolver.merge(new Resolver({ pluginName: 'plugin-test' }), { imports: () => [toImport('Category', '/shared.ts')] })
+    // The types of Kubb v6 no longer list `imports`.
+    const custom = { imports: () => [toImport('Category', '/shared.ts')] } as object
+    const resolver = Resolver.merge(new Resolver({ pluginName: 'plugin-test' }), custom)
     const { importing, warn } = setup({ printed: 'Category & Tag', declared: [], resolver, options: {} })
     importing.print(node)
 

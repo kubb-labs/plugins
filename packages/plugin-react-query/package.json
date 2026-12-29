@@ -78,10 +78,7 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@kubb/ast": "catalog:",
-    "@kubb/kit": "catalog:",
-    "@kubb/plugin-ts": "workspace:^",
-    "@kubb/renderer-jsx": "catalog:"
+    "@kubb/plugin-ts": "workspace:^"
   },
   "devDependencies": {
     "@internals/ast": "workspace:*",
@@ -89,10 +86,12 @@
     "@internals/shared": "workspace:*",
     "@internals/tanstack-query": "workspace:*",
     "@kubb/plugin-client": "workspace:*",
-    "@tanstack/react-query": "^5.108.9"
+    "@tanstack/react-query": "^5.108.9",
+    "kubb": "catalog:"
   },
   "peerDependencies": {
-    "@tanstack/react-query": "^5.82.0"
+    "@tanstack/react-query": "^5.82.0",
+    "kubb": "catalog:peer"
   },
   "peerDependenciesMeta": {
     "@tanstack/react-query": {

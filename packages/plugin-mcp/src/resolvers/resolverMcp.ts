@@ -1,5 +1,5 @@
 import { memoName } from '@internals/shared'
-import { casing, createResolver, operationKey } from '@kubb/kit'
+import { casing, createResolver, operationKey } from 'kubb/kit'
 import type { PluginMcp } from '../types.ts'
 
 const toolNameLimit = 64

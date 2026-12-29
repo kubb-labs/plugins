@@ -1,6 +1,6 @@
 import { ast } from '@internals/ast'
 import { lazyGetter, objectKey } from '@internals/utils'
-import { definePrinter, type From } from '@kubb/kit'
+import { definePrinter, type From } from 'kubb/kit'
 import type { PluginZod, ResolverZod } from '../types.ts'
 import {
   containsDirectionalNode as containsDirectional,

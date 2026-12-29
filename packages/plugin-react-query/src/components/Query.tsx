@@ -1,9 +1,9 @@
 import type { ast } from '@internals/ast'
 import type { ResolverTs } from '@kubb/plugin-ts'
 import { functionPrinter } from '@kubb/plugin-ts'
-import { text } from '@kubb/kit'
-import { Function } from '@kubb/renderer-jsx'
-import type { KubbReactNode } from '@kubb/renderer-jsx'
+import { text } from 'kubb/kit'
+import { Function } from 'kubb/jsx'
+import type { KubbReactNode } from 'kubb/jsx'
 import { buildClientOptionType, buildOperationComments } from '@internals/shared'
 import {
   buildHookParams,

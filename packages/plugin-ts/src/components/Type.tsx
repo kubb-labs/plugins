@@ -1,6 +1,6 @@
 import { ast } from '@internals/ast'
-import { File, Origin, Type as TypeDeclaration } from '@kubb/renderer-jsx'
-import type { KubbReactNode } from '@kubb/renderer-jsx'
+import { File, Origin, Type as TypeDeclaration } from 'kubb/jsx'
+import type { KubbReactNode } from 'kubb/jsx'
 import * as factory from '../factory.ts'
 import { getDeclarationParts } from '../printers/printerTs.ts'
 import type { PrinterTsFactory } from '../printers/printerTs.ts'

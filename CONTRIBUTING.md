@@ -57,7 +57,7 @@ plugins/
 │   ├── plugin-redoc/        # ReDoc documentation
 │   └── plugin-mcp/          # MCP integration
 ├── internals/               # Shared, non-published helpers
-│   ├── ast/                 # The `ast` namespace: `@kubb/ast` plus helpers only plugins need
+│   ├── ast/                 # The `ast` namespace of `kubb/kit` plus helpers only plugins need
 │   ├── client/              # Client selection helpers for the query and MCP plugins
 │   ├── shared/              # Operation, schema and resolver builders used across packages
 │   ├── tanstack-query/      # Shared TanStack Query utilities
@@ -69,7 +69,7 @@ plugins/
 └── assets/                  # Static assets
 ```
 
-Most plugins under `packages/` follow the same shape: `src/plugin.ts` defines the plugin, `src/templates/` holds the templates that write each file (`defineTemplate` from `@kubb/kit`), `src/components/` holds JSX-renderer components, and each test sits next to the file it tests. A few are leaner, like the client plugins (`plugin-axios`, `plugin-fetch`, `plugin-ky`) that build on `@kubb/plugin-client`, and `plugin-redoc`, which is a single `redoc.ts` with no `templates/` or `components/`.
+Most plugins under `packages/` follow the same shape: `src/plugin.ts` defines the plugin, `src/templates/` holds the templates that write each file (`defineTemplate` from `kubb/kit`), `src/components/` holds JSX-renderer components, and each test sits next to the file it tests. A few are leaner, like the client plugins (`plugin-axios`, `plugin-fetch`, `plugin-ky`) that build on `@kubb/plugin-client`, and `plugin-redoc`, which is a single `redoc.ts` with no `templates/` or `components/`.
 
 ## Tech stack
 

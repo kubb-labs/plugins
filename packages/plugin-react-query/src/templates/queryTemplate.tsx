@@ -10,9 +10,9 @@ import {
   resolveHookFile,
   resolvePageParamType,
 } from '@internals/tanstack-query'
-import { defineTemplate } from '@kubb/kit'
-import type { TemplateContext } from '@kubb/kit'
-import { File } from '@kubb/renderer-jsx'
+import { defineTemplate } from 'kubb/kit'
+import type { TemplateContext } from 'kubb/kit'
+import { File } from 'kubb/jsx'
 import { Query } from '../components/Query.tsx'
 import { QueryOptions } from '../components/QueryOptions.tsx'
 import { hookFileVariants } from '../resolvers/resolverReactQuery.ts'

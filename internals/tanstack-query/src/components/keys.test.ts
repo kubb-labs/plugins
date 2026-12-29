@@ -14,11 +14,14 @@ const getPetByIdNode = ast.factory.createOperation({
   ],
 })
 
+// Kubb v5 can pass an operation without a method and path. v6 types require both.
+const withoutPath = ast.factory.createOperation({ operationId: 'event' } as Parameters<typeof ast.factory.createOperation>[0])
+
 const keys = (variant: KeyVariant, node: ast.OperationNode = getPetByIdNode) => queryKeyTransformer({ node, casing: 'camelcase', variant })
 
 describe('queryKeyTransformer', () => {
   test('returns no entries for an operation without a path', () => {
-    expect(keys('query', ast.factory.createOperation({ operationId: 'event' }))).toEqual([])
+    expect(keys('query', withoutPath)).toEqual([])
   })
 
   test('leaves cookies out of the key, since they often hold a session token', () => {
@@ -35,6 +38,6 @@ describe('queryKeyTransformer', () => {
 
 describe('mutationKeyTransformer', () => {
   test('returns no entries for an operation without a path', () => {
-    expect(mutationKeyTransformer({ node: ast.factory.createOperation({ operationId: 'event' }), casing: 'camelcase', variant: 'mutation' })).toEqual([])
+    expect(mutationKeyTransformer({ node: withoutPath, casing: 'camelcase', variant: 'mutation' })).toEqual([])
   })
 })

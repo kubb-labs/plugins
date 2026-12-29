@@ -1,7 +1,7 @@
 import type { ast } from '@internals/ast'
 import type { ReturnTypeOption } from '@internals/client'
 import type { PluginOptions } from '@internals/shared/types'
-import type { Filter, Group, Output, Override, PluginType, Resolver, ResolverInput } from '@kubb/kit'
+import type { Filter, Group, Output, Override, PluginType, Resolver, ResolverInput } from 'kubb/kit'
 
 /**
  * The schema library a validator reads its schemas from: `@kubb/plugin-zod` or `@kubb/plugin-valibot`.

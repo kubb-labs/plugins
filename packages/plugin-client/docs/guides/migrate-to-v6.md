@@ -8,7 +8,7 @@ Update your client module for `@kubb/plugin-client` 6, which calls `client` with
 
 ### Upgrade the packages
 
-v6 needs Kubb 5.27.1 or later:
+The plugin needs Kubb 5.45 or later:
 
 ```bash
 npm install --save-dev kubb@latest @kubb/plugin-client@6

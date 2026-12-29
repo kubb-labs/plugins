@@ -87,11 +87,14 @@
     "typecheck": "tsc && tsc -p tsconfig.templates.json"
   },
   "dependencies": {
-    "@kubb/kit": "catalog:",
     "@kubb/plugin-client": "workspace:^"
   },
   "devDependencies": {
+    "kubb": "catalog:",
     "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "kubb": "catalog:peer"
   },
   "engines": {
     "node": ">=22.22"

@@ -8,7 +8,7 @@ v6 of `@kubb/plugin-ts` writes each operation's types inline where clients, hook
 
 ### Upgrade the packages
 
-Upgrade `kubb` and `@kubb/plugin-ts` together. v6 needs Kubb 5.27.1 or later:
+Upgrade `kubb` and `@kubb/plugin-ts` together. The plugin needs Kubb 5.45 or later:
 
 ```bash
 npm install --save-dev kubb@latest @kubb/plugin-ts@6

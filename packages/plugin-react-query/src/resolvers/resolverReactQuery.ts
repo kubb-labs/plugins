@@ -1,6 +1,6 @@
 import { resolveOperationName } from '@internals/shared'
 import { createMutationResolver, createQueryResolver, type HookFileVariant } from '@internals/tanstack-query'
-import { createResolver, operationKey } from '@kubb/kit'
+import { createResolver, operationKey } from 'kubb/kit'
 import type { PluginReactQuery } from '../types.ts'
 
 /**

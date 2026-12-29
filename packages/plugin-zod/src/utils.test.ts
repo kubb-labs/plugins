@@ -156,7 +156,9 @@ describe('resolveMetaOptions', () => {
 describe('propertyMeta', () => {
   const pet = ast.factory.createSchema({ type: 'object', title: 'Pet', description: 'A pet.', deprecated: true, examples: [{ id: 1 }], properties: [] })
   const ref = (fields: Partial<ast.SchemaNode> = {}) =>
-    ast.factory.createSchema({ type: 'ref', name: 'Pet', ref: '#/components/schemas/Pet', schema: pet, ...fields } as ast.SchemaNode)
+    ast.factory.createSchema({ type: 'ref', name: 'Pet', ref: '#/components/schemas/Pet', schema: pet, ...fields } as Parameters<
+      typeof ast.factory.createSchema
+    >[0])
   const runtime = resolveMetaOptions('schema')
 
   test('a ref adds none of the referenced schema metadata at runtime', () => {

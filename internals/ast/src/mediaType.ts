@@ -1,4 +1,5 @@
-import { ast, type ContentNode, type SchemaNode } from '@kubb/ast'
+import { ast } from 'kubb/kit'
+import type { ContentNode, SchemaNode } from './core.ts'
 
 export type MediaTypeInput = string | { contentType: string }
 

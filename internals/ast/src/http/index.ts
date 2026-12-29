@@ -1,5 +1,5 @@
-import { ast, type HttpOperationNode, type InputServer, type ParameterNode } from '@kubb/ast'
-import { memo } from '@kubb/kit'
+import type { HttpOperationNode, InputServer, ParameterNode } from '../core.ts'
+import { ast, memo } from 'kubb/kit'
 
 export const isOperation = ast.http.isOperation
 export * as requestBody from './requestBody.ts'

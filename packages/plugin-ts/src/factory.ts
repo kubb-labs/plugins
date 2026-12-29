@@ -1,5 +1,5 @@
 import { ast } from '@internals/ast'
-import { casing, text } from '@kubb/kit'
+import { casing, text } from 'kubb/kit'
 import { print as printYuku } from 'yuku'
 
 /**

@@ -4,7 +4,7 @@
 const PARAM_RANK = { required: 0, optional: 1, withDefault: 2, rest: 3 } as const
 
 import { objectKey } from '@internals/utils'
-import { text } from '@kubb/kit'
+import { text } from 'kubb/kit'
 import { isIndexedAccessType, isTypeLiteral } from './functionParams.ts'
 import type { FunctionParameterNode, FunctionParametersNode, ObjectBindingPatternNode, TypeExpression } from './functionParams.ts'
 

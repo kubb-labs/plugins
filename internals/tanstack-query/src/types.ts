@@ -25,7 +25,7 @@ export type KeyTransformerProps = { node: ast.OperationNode; casing: ParamsCasin
  */
 export type KeyTransformer = (props: KeyTransformerProps) => Array<unknown>
 
-/** @deprecated Use `KeyTransformer`. Removed in v6. */
+/** @deprecated Use `KeyTransformer`. Removed in the next major. */
 export type Transformer = KeyTransformer
 
 /**

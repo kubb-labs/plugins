@@ -1,6 +1,6 @@
 import { ast } from '@internals/ast'
 import { buildList } from '@internals/utils'
-import { type From, text } from '@kubb/kit'
+import { type From, text } from 'kubb/kit'
 import type { PluginZod, ResolverZod } from '../types.ts'
 import {
   conditionExpression,

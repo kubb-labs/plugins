@@ -1,6 +1,6 @@
 import type { ast } from '@internals/ast'
 import type { ResolvedPluginOptions } from '@internals/shared/types'
-import type { Filter, OutputOptions, Override, PluginType, Resolver, ResolverInput } from '@kubb/kit'
+import type { Filter, OutputOptions, Override, PluginType, Resolver, ResolverInput } from 'kubb/kit'
 import type { PrinterValibotFactory, PrinterValibotNodes } from './printers/printerValibot.ts'
 import type { CoercionOptions, TypeGuardsOptions } from '@internals/shared/types'
 

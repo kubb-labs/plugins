@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { isValidVarName, toLiteral } from '@internals/utils'
 import { toResponseContent } from '@internals/shared'
 
-import { text } from '@kubb/kit'
+import { text } from 'kubb/kit'
 
 // Headers use the `simple` style, so an array or object is sent comma-separated.
 function toSimpleStyle(value: unknown): string {
