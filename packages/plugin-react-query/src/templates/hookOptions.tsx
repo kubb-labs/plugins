@@ -3,10 +3,42 @@ import { resolveClientOperation } from '@internals/client'
 import { namedFile } from '@internals/shared'
 import { hookFileName, matchesInfinite } from '@internals/tanstack-query'
 import { defineTemplate } from '@kubb/kit'
+import type { TemplateContext } from '@kubb/kit'
 import { File, Type } from '@kubb/renderer-jsx'
 import { hookFileVariants } from '../resolvers/resolverReactQuery.ts'
 import type { PluginReactQuery } from '../types'
 import { classifyOperation } from '@internals/tanstack-query'
+
+type HookVariant = keyof typeof hookFileVariants
+
+/**
+ * The hooks this plugin writes for an operation, after its `override`, `include` and `exclude` and the ones of the client plugin.
+ */
+export function getHookVariants({ ctx, node }: { ctx: TemplateContext<PluginReactQuery>; node: ast.OperationNode }): Array<HookVariant> {
+  const { suspense, override, include, exclude, client } = ctx.options
+
+  if (!ast.http.isOperation(node)) return []
+  if (!resolveClientOperation({ ctx, node, pluginName: client.pluginName })) return []
+  const operationOptions = ctx.resolver.default.options(node, { options: ctx.options, exclude, include, override })
+  if (!operationOptions) return []
+  const { query, mutation, infinite } = operationOptions
+  const infiniteOptions = infinite && typeof infinite === 'object' ? infinite : null
+
+  // A per-operation `query: false` skips the query hooks, matching the templates that emit them.
+  const { isQuery, isMutation } = classifyOperation(node, { query, mutation })
+  const isSuspense = !!suspense
+  const isInfinite = isQuery && !!infiniteOptions && matchesInfinite(node, infiniteOptions)
+
+  const enabled: Record<HookVariant, boolean> = {
+    query: isQuery,
+    suspenseQuery: isQuery && isSuspense,
+    infiniteQuery: isInfinite,
+    suspenseInfiniteQuery: isInfinite && isSuspense,
+    mutation: isMutation,
+  }
+
+  return (Object.keys(hookFileVariants) as Array<HookVariant>).filter((variant) => enabled[variant])
+}
 
 /**
  * Emits the `HookOptions` type used by `customOptions`. Enabled when
@@ -17,7 +49,7 @@ import { classifyOperation } from '@internals/tanstack-query'
 export const hookOptionsOperations = defineTemplate<PluginReactQuery>({
   kind: ast.node.kinds.operations,
   render({ operations: nodes }, ctx) {
-    const { output, customOptions, suspense, override, include, exclude, hooks, client } = ctx.options
+    const { output, customOptions, hooks } = ctx.options
 
     if (!customOptions || !hooks) return null
 
@@ -33,29 +65,7 @@ export const hookOptionsOperations = defineTemplate<PluginReactQuery>({
     const hookOptions: Record<string, string> = {}
 
     for (const node of nodes) {
-      if (!ast.http.isOperation(node)) continue
-      if (!resolveClientOperation({ ctx, node, pluginName: client.pluginName })) continue
-      // The options the per-operation templates get: this plugin's `override`, `include` and `exclude` applied.
-      const operationOptions = ctx.resolver.default.options(node, { options: ctx.options, exclude, include, override })
-      if (!operationOptions) continue
-      const { query: nodeQuery, mutation: nodeMutation, infinite: nodeInfinite } = operationOptions
-      const nodeInfiniteOptions = nodeInfinite && typeof nodeInfinite === 'object' ? nodeInfinite : null
-
-      // A per-operation `query: false` skips the query hooks, matching the templates that emit them.
-      const { isQuery, isMutation } = classifyOperation(node, { query: nodeQuery, mutation: nodeMutation })
-      const isSuspense = !!suspense
-      const isInfinite = isQuery && !!nodeInfiniteOptions && matchesInfinite(node, nodeInfiniteOptions)
-
-      const enabled = {
-        query: isQuery,
-        suspenseQuery: isQuery && isSuspense,
-        infiniteQuery: isInfinite,
-        suspenseInfiniteQuery: isInfinite && isSuspense,
-        mutation: isMutation,
-      }
-
-      for (const namespace of Object.keys(hookFileVariants) as Array<keyof typeof hookFileVariants>) {
-        if (!enabled[namespace]) continue
+      for (const namespace of getHookVariants({ ctx, node })) {
         const ns = ctx.resolver[namespace]
         const optionsName = ns.optionsName(node)
         const hookName = ns.name(node)

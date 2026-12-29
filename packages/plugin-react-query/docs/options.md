@@ -320,6 +320,11 @@ export function useCustomHookOptions({ hookName }: { hookName: keyof HookOptions
 
 Module of the function, resolved from the generated hooks folder. If it is inside the output folder and missing, Kubb writes a starter file.
 
+With [`group`](#group), the first folder gets the starter file and the other folders re-export it.
+
+> [!WARNING]
+> `output.clean` removes your edits to the starter file. With `clean: true`, keep your module outside the output folder.
+
 |          |                                    |
 | -------- | ---------------------------------- |
 | Type     | `string`                           |
