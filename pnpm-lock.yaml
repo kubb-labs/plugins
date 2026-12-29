@@ -198,9 +198,6 @@ catalogs:
     '@kubb/kit':
       specifier: ^5.45.0
       version: 5.45.0
-    '@kubb/parser-ts':
-      specifier: ^5.45.0
-      version: 5.45.0
     '@kubb/plugin-barrel':
       specifier: ^5.45.0
       version: 5.45.0
@@ -257,9 +254,6 @@ importers:
       '@kubb/kit':
         specifier: 'catalog:'
         version: 5.45.0
-      '@kubb/parser-ts':
-        specifier: 'catalog:'
-        version: 5.45.0(@kubb/ast@5.45.0)(@kubb/core@5.45.0)
       '@kubb/plugin-barrel':
         specifier: 'catalog:'
         version: 5.45.0
@@ -534,9 +528,6 @@ importers:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
         version: 5.45.0(@scalar/openapi-types@0.9.10)
-      '@kubb/parser-ts':
-        specifier: 'catalog:'
-        version: 5.45.0(@kubb/ast@5.45.0)(@kubb/core@5.45.0)
       '@kubb/plugin-axios':
         specifier: workspace:*
         version: link:../../packages/plugin-axios
@@ -655,9 +646,6 @@ importers:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
         version: 5.45.0(@scalar/openapi-types@0.9.10)
-      '@kubb/parser-ts':
-        specifier: 'catalog:'
-        version: 5.45.0(@kubb/ast@5.45.0)(@kubb/core@5.45.0)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -820,9 +808,6 @@ importers:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
         version: 5.45.0(@scalar/openapi-types@0.9.10)
-      '@kubb/parser-ts':
-        specifier: 'catalog:'
-        version: 5.45.0(@kubb/ast@5.45.0)(@kubb/core@5.45.0)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -1249,9 +1234,6 @@ importers:
       '@internals/utils':
         specifier: workspace:*
         version: link:../../internals/utils
-      '@kubb/parser-ts':
-        specifier: 'catalog:'
-        version: 5.45.0(@kubb/ast@5.45.0)(@kubb/core@5.45.0)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -1360,9 +1342,6 @@ importers:
       '@kubb/core':
         specifier: 'catalog:'
         version: 5.45.0
-      '@kubb/parser-ts':
-        specifier: 'catalog:'
-        version: 5.45.0(@kubb/ast@5.45.0)(@kubb/core@5.45.0)
       '@kubb/plugin-axios':
         specifier: workspace:*
         version: link:../../packages/plugin-axios
@@ -1436,9 +1415,6 @@ importers:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
         version: 5.45.0(@scalar/openapi-types@0.9.10)
-      '@kubb/parser-ts':
-        specifier: 'catalog:'
-        version: 5.45.0(@kubb/ast@5.45.0)(@kubb/core@5.45.0)
       '@kubb/plugin-axios':
         specifier: workspace:*
         version: link:../../packages/plugin-axios

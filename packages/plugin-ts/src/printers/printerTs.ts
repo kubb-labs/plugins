@@ -1,34 +1,11 @@
 import { ast } from '@internals/ast'
-import { createRequire } from 'node:module'
 import { getEnumNames, hasCustomImports } from '@internals/shared'
-import { definePrinter, Diagnostics, type From, type PrinterFactory } from '@kubb/kit'
+import { definePrinter, type From, print as printTs, type PrinterFactory } from '@kubb/kit'
 import * as factory from '../factory.ts'
 import type { GetEnumOptions, PluginTs, ResolvedEnumOptions, ResolverTs } from '../types.ts'
 import { buildPropertyJSDocComments, enumTypeName, findDiscriminantEnum, isInlineConstEnum } from '../utils.ts'
 
 const { isNonNullable } = factory
-
-const requireModule = createRequire(import.meta.url)
-
-/**
- * Loads `@kubb/parser-ts` on first use. It is an optional peer dependency: only a deprecated `printer.nodes`
- * handler that returns a TypeScript compiler node needs it. Loads synchronously because node handlers are synchronous.
- */
-export function loadParserTs(load = () => requireModule('@kubb/parser-ts') as typeof import('@kubb/parser-ts')): typeof import('@kubb/parser-ts') {
-  try {
-    return load()
-  } catch (error) {
-    // Node says "Cannot find module '@kubb/parser-ts'" and Yarn PnP "... tried to access @kubb/parser-ts ..."; later lines hold the require stack
-    if ((error as NodeJS.ErrnoException).code !== 'MODULE_NOT_FOUND' || !(error as Error).message.split('\n')[0]!.includes('@kubb/parser-ts')) throw error
-    throw new Diagnostics.Error({
-      code: Diagnostics.code.missingDependency,
-      severity: 'error',
-      message: 'Missing dependency: @kubb/parser-ts. A `printer.nodes` handler returned a TypeScript compiler node, and printing it needs @kubb/parser-ts.',
-      help: 'Run `npm i -D @kubb/parser-ts` in the project, or return a string from the handler.',
-      plugin: 'plugin-ts',
-    })
-  }
-}
 
 /**
  * Partial map of node-type overrides for the TypeScript printer.
@@ -217,7 +194,7 @@ function printNullable(node: ast.SchemaNode, print: (node: ast.SchemaNode) => fa
 
 /**
  * Adapts user overrides, which work in strings, to the node-based printer: `this.transform` hands them printed
- * strings and their result is wrapped back into a node. A deprecated compiler node prints through `@kubb/parser-ts`.
+ * strings and their result is wrapped back into a node. A deprecated compiler node prints through `print` from `@kubb/kit`.
  */
 function toNodeHandlers(nodes: PrinterTsNodes | undefined): ast.PrinterPartial<factory.TsNode, PrinterTsOptions> {
   return Object.fromEntries(
@@ -238,12 +215,7 @@ function toNodeHandlers(nodes: PrinterTsNodes | undefined): ast.PrinterPartial<f
         )
         if (result === null || result === undefined) return result
         return factory.createRaw(
-          typeof result === 'string'
-            ? result
-            : loadParserTs()
-                .parserTs()
-                .print(result as never)
-                .trimEnd(),
+          typeof result === 'string' ? result : printTs(result as never).trimEnd(),
         )
       },
     ]),

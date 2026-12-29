@@ -21,7 +21,6 @@ catalog:
   '@kubb/kit': ^5.45.0
   '@kubb/plugin-barrel': ^5.45.0
   '@kubb/renderer-jsx': ^5.45.0
-  '@kubb/parser-ts': ^5.45.0
   '@types/node': 26.6.12
   '@types/react': ^19.3.4
   '@vitest/coverage-v8': ^5.1.2
@@ -42,7 +41,6 @@ catalog:
 #  '@kubb/mcp': link:../kubb/packages/mcp
 #  '@kubb/plugin-barrel': link:../kubb/packages/plugin-barrel
 #  '@kubb/parser-md': link:../kubb/packages/parser-md
-#  '@kubb/parser-ts': link:../kubb/packages/parser-ts
 #  '@kubb/renderer-jsx': link:../kubb/packages/renderer-jsx
 #  '@kubb/studio': link:../kubb/packages/studio
 #  '@kubb/tui': link:../kubb/packages/tui

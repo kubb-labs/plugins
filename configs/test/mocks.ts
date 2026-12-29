@@ -1,6 +1,5 @@
 import path, { resolve } from 'node:path'
-import { Driver } from '@kubb/core'
-import { parserTs } from '@kubb/parser-ts'
+import { Driver, printFile } from '@kubb/core'
 import type {
   Adapter,
   AdapterType,
@@ -12,7 +11,6 @@ import type {
   KubbPluginSetupContext,
   Memo,
   NormalizedPlugin,
-  Parser,
   Plugin,
   PluginType,
   Template,
@@ -239,11 +237,7 @@ export async function renderTemplate<TOptions extends PluginType>(
 
 async function matchFilesBase(
   files: Array<ast.FileNode> | undefined,
-  {
-    parsers = new Map(),
-    format,
-    pre,
-  }: { parsers?: Map<ast.FileNode['extname'], Parser>; format?: (source?: string) => string | Promise<string>; pre?: string } = {},
+  { format, pre }: { format?: (source?: string) => string | Promise<string>; pre?: string } = {},
 ): Promise<Map<string, string> | undefined> {
   if (!files?.length) return
 
@@ -253,7 +247,7 @@ async function matchFilesBase(
   for (const file of files) {
     if (!file?.path || processed.has(file.path)) continue
 
-    const parsed = await fileManager.parse(file, { parsers })
+    const parsed = await fileManager.parse(file)
     const code = file.baseName.endsWith('.json') || !format ? parsed : await format(parsed)
     processed.set(file.path, code)
 
@@ -263,6 +257,8 @@ async function matchFilesBase(
 
   return processed
 }
+
+export { printFile }
 
 const formatOptions: Options = {
   tabWidth: 2,
@@ -280,15 +276,13 @@ export async function format(source?: string): Promise<string> {
   return prettierFormat(source, formatOptions)
 }
 
-const parsers = new Map<`.${string}`, any>([['.ts', parserTs()]])
-
 /**
  * Renders the driver's `.ts` files to their raw, unformatted source. Snapshots run through
  * prettier (see {@link format}), which silently repairs whitespace, so guarding the template's
  * own output means inspecting this raw text instead.
  */
 export function rawSources(files: Array<ast.FileNode> | undefined): Array<string> {
-  return (files ?? []).filter((file) => file.baseName.endsWith('.ts')).map((file) => parserTs().parse(file))
+  return (files ?? []).filter((file) => file.baseName.endsWith('.ts')).map((file) => printFile(file))
 }
 
 /**
@@ -305,7 +299,7 @@ function assertCleanRawOutput(files: Array<ast.FileNode> | undefined): void {
 
 export function matchFiles(files: Array<ast.FileNode> | undefined, pre?: string) {
   assertCleanRawOutput(files)
-  return matchFilesBase(files, { parsers, format, pre })
+  return matchFilesBase(files, { format, pre })
 }
 
 export const testConfig: Config = {
@@ -313,7 +307,6 @@ export const testConfig: Config = {
   input: {},
   output: { path: 'test' },
   plugins: [],
-  parsers: [],
   adapter: createMockedAdapter(),
   storage: memoryStorage(),
 }

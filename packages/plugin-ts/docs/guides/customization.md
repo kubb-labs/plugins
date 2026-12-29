@@ -45,7 +45,7 @@ pluginTs({
 | `integer`, `format: int64`              | `bigint`, already `bigint` by default |
 
 > [!WARNING]
-> A handler that returns a TypeScript compiler node is deprecated and is removed in the next major. Until then, it needs `@kubb/parser-ts` and `typescript` 5 or 6, or `@typescript/typescript6` next to TypeScript 7. Without `@kubb/parser-ts`, the build stops and tells you to install it.
+> A handler that returns a TypeScript compiler node is deprecated and is removed in the next major. Until then, it needs `typescript` 5 or 6, or `@typescript/typescript6` next to TypeScript 7.
 
 ## Remove descriptions
 

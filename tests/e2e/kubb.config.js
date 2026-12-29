@@ -1,5 +1,4 @@
 import { adapterOas } from '@kubb/adapter-oas'
-import { parserTs, parserTsx } from '@kubb/parser-ts'
 import { pluginAxios } from '@kubb/plugin-axios'
 import { pluginCypress } from '@kubb/plugin-cypress'
 import { pluginFaker } from '@kubb/plugin-faker'
@@ -106,9 +105,6 @@ const baseConfig = {
     lint: false,
     format: false,
   },
-  // TODO: drop once @kubb/parser-ts releases the beta.92 default (no extension on relative
-  // imports) and the catalog is bumped to it.
-  parsers: [parserTs({ extension: { '.ts': '' } }), parserTsx({ extension: { '.ts': '' } })],
   plugins: [
     pluginTs({
       output: {
