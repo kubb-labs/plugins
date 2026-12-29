@@ -6,7 +6,6 @@ import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
 import { Hookable, createKubb } from '@kubb/core'
 import { type Config, Diagnostics, type KubbHooks } from 'kubb/kit'
-import { parserTs } from '@kubb/parser-ts'
 import { pluginTs } from '@kubb/plugin-ts'
 import { pluginZod } from '@kubb/plugin-zod'
 import { describe, expect, test } from 'vitest'
@@ -27,7 +26,6 @@ const configs = [
         barrel: false,
       },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       plugins: [
         pluginTs({
           output: {
@@ -57,7 +55,6 @@ const configs = [
         barrel: false,
       },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       plugins: [
         pluginTs({
           output: {
@@ -85,7 +82,6 @@ const configs = [
         barrel: false,
       },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       plugins: [
         pluginTs({
           output: {
@@ -119,7 +115,6 @@ const configs = [
         barrel: false,
       },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       plugins: [
         pluginZod({
           output: {
@@ -141,7 +136,6 @@ const configs = [
         barrel: false,
       },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       plugins: [
         pluginZod({
           mini: true,
@@ -164,7 +158,6 @@ const configs = [
         barrel: false,
       },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       plugins: [
         pluginZod({
           output: {
@@ -186,7 +179,6 @@ const configs = [
         barrel: false,
       },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       plugins: [
         pluginTs({
           output: {
@@ -208,7 +200,6 @@ const configs = [
         barrel: false,
       },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       plugins: [
         pluginTs({
           output: {
@@ -237,7 +228,6 @@ const configs = [
         barrel: false,
       },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       plugins: [
         pluginZod({
           output: {
@@ -268,7 +258,6 @@ const configs = [
         barrel: false,
       },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       plugins: [
         pluginTs({
           output: {
@@ -295,7 +284,6 @@ const configs = [
         barrel: false,
       },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       plugins: [
         pluginTs({
           output: {
@@ -320,7 +308,6 @@ const configs = [
       input: '../../schemas/3.0.x/simple.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       plugins: [
         pluginTs({
           output: { path: './types', barrel: false, mode: 'directory' },

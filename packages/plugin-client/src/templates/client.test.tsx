@@ -23,7 +23,6 @@ const testConfig: Config = {
   input: '',
   output: { path: 'test' },
   plugins: [],
-  parsers: [],
   adapter: createMockedAdapter(),
   storage: memoryStorage(),
 }

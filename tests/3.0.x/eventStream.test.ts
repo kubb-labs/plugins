@@ -3,7 +3,6 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { adapterOas } from '@kubb/adapter-oas'
 import { Hookable, createKubb } from '@kubb/core'
-import { parserTs } from '@kubb/parser-ts'
 import { pluginAxios } from '@kubb/plugin-axios'
 import { pluginFetch } from '@kubb/plugin-fetch'
 import { pluginReactQuery } from '@kubb/plugin-react-query'
@@ -29,7 +28,6 @@ describe('event stream hooks', () => {
           input: '../../schemas/3.0.x/eventStream.yaml',
           output: { path: output, barrel: false },
           adapter: adapterOas({ validate: false }),
-          parsers: [parserTs()],
           storage: fsStorage(),
           plugins: [
             pluginTs({ output: { path: './types', barrel: false }, operations: 'export' }),
@@ -79,7 +77,6 @@ describe('event stream runtime', () => {
           input: '../../schemas/3.0.x/petStore.yaml',
           output: { path: output, barrel: false },
           adapter: adapterOas({ validate: false }),
-          parsers: [parserTs()],
           storage: fsStorage(),
           plugins: [
             pluginTs({ output: { path: './types', barrel: false }, operations: 'export' }),
@@ -120,7 +117,6 @@ describe('a response that offers JSON or an event stream', () => {
         input: '../../schemas/3.0.x/eventStreamMixed.yaml',
         output: { path: output, barrel: false },
         adapter: adapterOas({ validate: false }),
-        parsers: [parserTs()],
         storage: fsStorage(),
         plugins: [
           pluginTs({ output: { path: './types', barrel: false }, operations: 'export' }),
@@ -210,7 +206,6 @@ describe('OpenAPI 3.2 item schemas', () => {
           input: '../../schemas/3.0.x/eventStream3_2.yaml',
           output: { path: output, barrel: false },
           adapter: adapterOas({ validate: false }),
-          parsers: [parserTs()],
           storage: fsStorage(),
           plugins: [
             pluginTs({ output: { path: './types', barrel: false }, operations: 'export' }),

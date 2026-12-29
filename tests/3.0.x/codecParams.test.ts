@@ -12,7 +12,6 @@ import { pluginReactQuery } from '@kubb/plugin-react-query'
 import { pluginSwr } from '@kubb/plugin-swr'
 import { pluginTs } from '@kubb/plugin-ts'
 import { pluginVueQuery } from '@kubb/plugin-vue-query'
-import { parserTs } from '@kubb/parser-ts'
 import { type PrinterZodNodes, pluginZod } from '@kubb/plugin-zod'
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest'
 
@@ -65,7 +64,6 @@ async function loadClient(
       input: '../../schemas/3.0.x/codecParams.yaml',
       output: { path: output, barrel: false },
       adapter: adapterOas({ validate: false, ...adapter }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins,
     } as Config,

@@ -23,7 +23,7 @@
     "swr": "^2.2.0"
   },
   "compatibility": {
-    "kubb": "^5.45.0",
+    "kubb": "^5.45.2",
     "node": ">=22.22"
   },
   "role": "consumer",

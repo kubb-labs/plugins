@@ -1,5 +1,5 @@
-import { createRequire } from 'node:module'
 import { getEnumNames, hasCustomImports } from '@internals/shared'
+import * as kit from '@kubb/kit'
 import { ast, definePrinter, Diagnostics, type From, type PrinterFactory } from '@kubb/kit'
 import * as factory from '../factory.ts'
 import type { GetEnumOptions, PluginTs, ResolvedEnumOptions, ResolverTs } from '../types.ts'
@@ -7,41 +7,19 @@ import { buildPropertyJSDocComments, enumTypeName, findDiscriminantEnum, isInlin
 
 const { isNonNullable } = factory
 
-const requireModule = createRequire(import.meta.url)
-
 /**
- * Loads `@kubb/parser-ts` on first use. It is an optional peer dependency: only a deprecated `printer.nodes`
- * handler that returns a TypeScript compiler node needs it. Loads synchronously because node handlers are synchronous.
+ * Prints a compiler node from a deprecated `printer.nodes` handler with the `print` of `@kubb/kit`, which only Kubb v5 has.
  */
-export function loadParserTs(load = () => requireModule('@kubb/parser-ts') as typeof import('@kubb/parser-ts')): typeof import('@kubb/parser-ts') {
-  try {
-    return load()
-  } catch (error) {
-    // Node says "Cannot find module '@kubb/parser-ts'" and Yarn PnP "... tried to access @kubb/parser-ts ..."; later lines hold the require stack
-    if ((error as NodeJS.ErrnoException).code !== 'MODULE_NOT_FOUND' || !(error as Error).message.split('\n')[0]!.includes('@kubb/parser-ts')) throw error
-    throw new Diagnostics.Error({
-      code: Diagnostics.code.missingDependency,
-      severity: 'error',
-      message: 'Missing dependency: @kubb/parser-ts. A `printer.nodes` handler returned a TypeScript compiler node, and printing it needs @kubb/parser-ts.',
-      help: 'Return a string from the handler. On Kubb v5, you can also run `npm i -D @kubb/parser-ts` in the project.',
-      plugin: 'plugin-ts',
-    })
-  }
-}
+export function printTsNode(node: DeprecatedTsNode, print = (kit as { print?: ((node: never) => string) | null }).print): string {
+  if (print) return print(node as never).trimEnd()
 
-/** Prints a compiler node from a deprecated `printer.nodes` handler. Only the `@kubb/parser-ts` of Kubb v5 has the `print` it needs. */
-export function printTsNode(node: DeprecatedTsNode, { parserTs }: Pick<typeof import('@kubb/parser-ts'), 'parserTs'> = loadParserTs()): string {
-  const parser: { parse: unknown; print?: (node: never) => string } = parserTs()
-  if (!parser.print) {
-    throw new Diagnostics.Error({
-      code: Diagnostics.code.invalidPluginOptions,
-      severity: 'error',
-      message: 'A `printer.nodes` handler returned a TypeScript compiler node, which Kubb v6 cannot print.',
-      help: "Return the type as a string from the handler, such as `'Date'`.",
-      plugin: 'plugin-ts',
-    })
-  }
-  return parser.print(node as never).trimEnd()
+  throw new Diagnostics.Error({
+    code: Diagnostics.code.invalidPluginOptions,
+    severity: 'error',
+    message: 'A `printer.nodes` handler returned a TypeScript compiler node, which Kubb v6 cannot print.',
+    help: "Return the type as a string from the handler, such as `'Date'`.",
+    plugin: 'plugin-ts',
+  })
 }
 
 /**

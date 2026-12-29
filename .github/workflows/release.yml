@@ -86,7 +86,8 @@ jobs:
   release-v6:
     name: Release for Kubb v6
     needs: [release]
-    if: ${{ github.ref == 'refs/heads/main' }}
+    # A manual run publishes the v6 plugins without a v5 release, such as for the first beta.
+    if: ${{ github.ref == 'refs/heads/main' && (needs.release.outputs.staged == 'true' || github.event_name == 'workflow_dispatch') }}
     timeout-minutes: 15
     runs-on: ubuntu-latest
     permissions:

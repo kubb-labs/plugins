@@ -3,13 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { format } from '#mocks'
 import { resolverTs } from '../resolvers/resolverTs.ts'
 import { print, type TsNode } from '../factory.ts'
-import { loadParserTs, printTsNode, printerTs } from './printerTs.ts'
-
-function moduleNotFound(message: string): NodeJS.ErrnoException {
-  const error: NodeJS.ErrnoException = new Error(message)
-  error.code = 'MODULE_NOT_FOUND'
-  return error
-}
+import { printerTs, printTsNode } from './printerTs.ts'
 
 const inlineLiteralEnum = { type: 'inlineLiteral', constCasing: 'camelCase', typeSuffix: 'Key', keyCasing: 'none' } as const
 const enumEnum = { type: 'enum', constCasing: 'camelCase', typeSuffix: 'Key', keyCasing: 'none' } as const
@@ -1281,60 +1275,9 @@ describe('printerTs', () => {
   })
 })
 
-describe('loadParserTs', () => {
-  it('loads @kubb/parser-ts when it is installed', () => {
-    expect(typeof loadParserTs().parserTs).toBe('function')
-  })
-
-  it('throws a missing-dependency diagnostic with install help when @kubb/parser-ts is not installed', () => {
-    const notFound = moduleNotFound("Cannot find module '@kubb/parser-ts'")
-    const load = () => {
-      throw notFound
-    }
-
-    expect(() => loadParserTs(load)).toThrow(Diagnostics.Error)
-    expect(() => loadParserTs(load)).toThrow(
-      expect.objectContaining({
-        diagnostic: expect.objectContaining({ code: Diagnostics.code.missingDependency, help: expect.stringContaining('npm i -D @kubb/parser-ts') }),
-      }),
-    )
-  })
-
-  it('throws the missing-dependency diagnostic for the Yarn PnP missing-peer error', () => {
-    const missingPeer = moduleNotFound("@kubb/plugin-ts tried to access @kubb/parser-ts (a peer dependency) but it isn't provided by its ancestors")
-
-    expect(() =>
-      loadParserTs(() => {
-        throw missingPeer
-      }),
-    ).toThrow(expect.objectContaining({ diagnostic: expect.objectContaining({ code: Diagnostics.code.missingDependency }) }))
-  })
-
-  it('rethrows a missing module inside @kubb/parser-ts', () => {
-    const nested = moduleNotFound("Cannot find module 'typescript'\nRequire stack:\n- /node_modules/@kubb/parser-ts/dist/index.cjs")
-
-    expect(() =>
-      loadParserTs(() => {
-        throw nested
-      }),
-    ).toThrow(nested)
-  })
-
-  it('rethrows other load errors', () => {
-    const broken = new Error('boom')
-    expect(() =>
-      loadParserTs(() => {
-        throw broken
-      }),
-    ).toThrow(broken)
-  })
-})
-
 describe('printTsNode', () => {
-  it('asks for a string when the parser cannot print compiler nodes, as on Kubb v6', () => {
-    const parserTs = (() => ({ parse: () => '' })) as never
-
-    expect(() => printTsNode({ kind: 163 }, { parserTs })).toThrow(
+  it('asks for a string on Kubb v6, which has no `print`', () => {
+    expect(() => printTsNode({ kind: 163 }, null)).toThrow(
       expect.objectContaining({
         diagnostic: expect.objectContaining({ code: Diagnostics.code.invalidPluginOptions, help: expect.stringContaining('string') }),
       }),

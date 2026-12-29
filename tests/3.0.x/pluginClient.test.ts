@@ -6,7 +6,6 @@ import { adapterOas } from '@kubb/adapter-oas'
 import { Hookable, createKubb } from '@kubb/core'
 import { type Config, Diagnostics, fsStorage, type KubbHooks } from 'kubb/kit'
 import { pluginClient } from '@kubb/plugin-client'
-import { parserTs } from '@kubb/parser-ts'
 import { pluginZod } from '@kubb/plugin-zod'
 import { describe, expect, test } from 'vitest'
 
@@ -24,7 +23,6 @@ async function generate(name: string, validator: NonNullable<Parameters<typeof p
       input: '../../schemas/3.0.x/codecParams.yaml',
       output: { path: output, barrel: false },
       adapter: adapterOas({ validate: false, dateType: 'date' }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [
         pluginZod({ inferred: 'codec', output: { path: './zod', barrel: false } }),

@@ -1,5 +1,4 @@
 import { adapterOas } from '@kubb/adapter-oas'
-import { parserTs, parserTsx } from '@kubb/parser-ts'
 import { pluginFetch } from '@kubb/plugin-fetch'
 import { pluginReactQuery } from '@kubb/plugin-react-query'
 import { pluginRedoc } from '@kubb/plugin-redoc'
@@ -21,7 +20,6 @@ export default defineConfig([
       postGenerate: ['npm run typecheck'],
     },
     adapter: adapterOas({ unknownType: 'unknown', enums: 'root' }),
-    parsers: [parserTs({ extension: { '.ts': '' } }), parserTsx()],
     plugins: [
       pluginRedoc({
         output: {

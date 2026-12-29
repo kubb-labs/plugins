@@ -9,7 +9,6 @@ import { Hookable, createKubb } from '@kubb/core'
 import { type Config, Diagnostics, fsStorage, type KubbHooks } from 'kubb/kit'
 import { pluginBarrel } from '@kubb/plugin-barrel'
 import { pluginFetch } from '@kubb/plugin-fetch'
-import { parserTs } from '@kubb/parser-ts'
 import { pluginTs } from '@kubb/plugin-ts'
 import { pluginValibot } from '@kubb/plugin-valibot'
 import { pluginZod } from '@kubb/plugin-zod'
@@ -31,7 +30,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
         pluginFetch({ output: { path: './clients', barrel: false, mode: 'directory' }, sdk: { name: 'PetStore' } }),
@@ -47,7 +45,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
         pluginFetch({ output: { path: './clients', barrel: false, mode: 'directory' }, sdk: { mode: 'flat', name: 'PetStore' } }),
@@ -63,7 +60,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       plugins: [
         pluginZod({ inferred: true, output: { path: './zod', barrel: false, mode: 'directory' } }),
         pluginFetch({ output: { path: './clients', barrel: false, mode: 'directory' }, validator: 'zod', sdk: {} }),
@@ -79,7 +75,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/codecParams.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, dateType: 'date', enums: 'root' }),
-      parsers: [parserTs()],
       plugins: [
         pluginZod({ inferred: 'codec', output: { path: './zod', barrel: false, mode: 'directory' } }),
         pluginFetch({
@@ -98,7 +93,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       plugins: [
         pluginValibot({ inferred: true, output: { path: './valibot', barrel: false, mode: 'directory' }, include: [{ type: 'tag', pattern: 'store' }] }),
         pluginFetch({
@@ -116,7 +110,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' }, include: [{ type: 'tag', pattern: 'store' }] }),
         pluginValibot({ output: { path: './valibot', barrel: false, mode: 'directory' }, include: [{ type: 'tag', pattern: 'store' }] }),
@@ -169,9 +162,8 @@ describe(`plugin-fetch options ${version}`, () => {
       {
         root: __dirname,
         input: '../../schemas/3.0.x/petStore.yaml',
-        output: { path: output, barrel: false },
+        output: { path: output, barrel: false, extension: { '.ts': '.ts' } },
         adapter: adapterOas({ validate: false, enums: 'root' }),
-        parsers: [parserTs({ extension: { '.ts': '.ts' } })],
         storage: fsStorage(),
         plugins: [pluginTs({ output: { path: './types', barrel: false } }), pluginFetch({ output: { path: './clients', barrel: false } })],
       } as Config,
@@ -214,7 +206,6 @@ describe(`plugin-fetch options ${version}`, () => {
         input: '../../schemas/3.0.x/petStore.yaml',
         output: { path: output, barrel: false },
         adapter: adapterOas({ validate: false, enums: 'root' }),
-        parsers: [parserTs()],
         storage: fsStorage(),
         plugins: [
           pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
@@ -253,7 +244,6 @@ describe(`plugin-fetch options ${version}`, () => {
         input: '../../schemas/3.0.x/petStore.yaml',
         output: { path: output, barrel: { type: 'named' } },
         adapter: adapterOas({ validate: false, enums: 'root' }),
-        parsers: [parserTs()],
         storage: fsStorage(),
         plugins: [
           pluginBarrel(),

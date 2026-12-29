@@ -1,5 +1,4 @@
 import { adapterOas } from '@kubb/adapter-oas'
-import { parserTs } from '@kubb/parser-ts'
 import { pluginFetch } from '@kubb/plugin-fetch'
 import { pluginZod } from '@kubb/plugin-zod'
 import { defineConfig } from 'kubb/config'
@@ -14,9 +13,9 @@ export default defineConfig({
     barrel: false,
     format: false,
     lint: false,
+    extension: { '.ts': '.ts' },
   },
   adapter: adapterOas({ server: { index: 0 } }),
-  parsers: [parserTs({ extension: { '.ts': '.ts' } })],
   plugins: [
     pluginZod({
       // infer codec types per direction (request & params: domain -> wire, response: wire -> domain)

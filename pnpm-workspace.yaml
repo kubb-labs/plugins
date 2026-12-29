@@ -14,18 +14,17 @@ allowBuilds:
 catalog:
   # Ranges, not pins: these end up in the published dependencies and peerDependencies of every
   # plugin, and a pin there conflicts with any newer Kubb release the user installs.
-  '@kubb/adapter-oas': ^5.45.0
-  '@kubb/ast': ^5.45.0
-  '@kubb/build': ^5.45.0
-  '@kubb/core': ^5.45.0
-  '@kubb/kit': ^5.45.0
-  '@kubb/plugin-barrel': ^5.45.0
-  '@kubb/renderer-jsx': ^5.45.0
-  '@kubb/parser-ts': ^5.45.0
+  '@kubb/adapter-oas': ^5.45.2
+  '@kubb/ast': ^5.45.2
+  '@kubb/build': ^5.45.2
+  '@kubb/core': ^5.45.2
+  '@kubb/kit': ^5.45.2
+  '@kubb/plugin-barrel': ^5.45.2
+  '@kubb/renderer-jsx': ^5.45.2
   '@types/node': 26.6.12
   '@types/react': ^19.3.4
   '@vitest/coverage-v8': ^5.1.2
-  kubb: ^5.45.0
+  kubb: ^5.45.2
   oxfmt: ^0.84.0
   oxlint: ^1.99.0
   prettier: ^3.10.3
@@ -40,7 +39,6 @@ catalog:
 #  '@kubb/cli': link:../kubb/packages/cli
 #  '@kubb/core': link:../kubb/packages/core
 #  '@kubb/kit': link:../kubb/packages/kit
-#  '@kubb/parser-ts': link:../kubb/packages/parser-ts
 #  '@kubb/plugin-barrel': link:../kubb/packages/plugin-barrel
 #  '@kubb/renderer-jsx': link:../kubb/packages/renderer-jsx
 #  '@kubb/schema-json': link:../kubb/packages/schema-json
