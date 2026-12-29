@@ -82,6 +82,51 @@ jobs:
           pnpm run build --concurrency=3
           pnpm exec changeset publish --tag canary
 
+  # Kubb v6 gets its own release of every plugin under the npm tag `beta`, built and tested on v6 from the same commit.
+  release-v6:
+    name: Release for Kubb v6
+    needs: [release]
+    if: ${{ github.ref == 'refs/heads/main' }}
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Tools
+        uses: kubb-labs/config/.github/setup@581bb7927752df62f5fd1d392414116b790c63e9 # main
+        with:
+          cache: 'false'
+          node-version: '24'
+
+      - name: Switch to Kubb v6
+        run: |
+          sed -Ei "s/^(  ('@kubb\/[a-z-]+'|kubb): ).*/\1^6.0.0-beta.0/" pnpm-workspace.yaml
+          sed -Ei 's/^(    "kubb": )"[^"]+"/\1"^6.0.0-beta.0"/' packages/*/kubb-extension.json
+          # Every plugin moves to its next major, so a project on Kubb v5 never gets these versions.
+          stamp=$(date +%Y%m%dT%H%M%S)
+          for dir in packages/*/; do
+            major=$(node -p "Number.parseInt(require('./$dir/package.json').version)")
+            (cd "$dir" && pnpm --no-git-tag-version version "$((major + 1)).0.0-beta.$stamp" --no-git-checks)
+          done
+          pnpm install --no-frozen-lockfile
+
+      - name: Build
+        run: pnpm run build --concurrency=3
+
+      - name: Test
+        run: pnpm run test
+
+      - name: Publish
+        env:
+          NPM_CONFIG_PROVENANCE: true
+        run: pnpm exec changeset publish --tag beta
+
   promote:
     name: Promote staged release
     needs: [release]

@@ -1,9 +1,9 @@
 import { http } from '@internals/ast'
 import { templatePathEscape } from '@internals/utils'
-import { type ast, text } from 'kubb/kit'
-import { Url } from 'kubb/kit'
-import { Function } from 'kubb/jsx'
-import type { KubbReactNode } from 'kubb/jsx'
+import { type ast, text } from '@kubb/kit'
+import { Url } from '@kubb/kit'
+import { Function } from '@kubb/renderer-jsx'
+import type { KubbReactNode } from '@kubb/renderer-jsx'
 import { getExampleBody, getMswMethod, hasResponseSchema, resolveDefaultBaseURL, responseReturn } from '../utils.ts'
 
 export type MockProps = {

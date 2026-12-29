@@ -1,5 +1,5 @@
 import { describe, expect, it, test } from 'vitest'
-import { ast } from 'kubb/kit'
+import { ast } from '@kubb/kit'
 import { getMediaKind } from '../mediaType.ts'
 import { getBaseURL, getRequestGroups, groupParameters, requestBody, responses, status } from './index.ts'
 

@@ -1,4 +1,4 @@
-import { ast } from 'kubb/kit'
+import { ast } from '@kubb/kit'
 
 /**
  * Returns the names of `imp`, each marked as a type, for an import that only types use.

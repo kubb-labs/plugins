@@ -1,4 +1,4 @@
-import type { ast } from 'kubb/kit'
+import type { ast } from '@kubb/kit'
 
 export type StatusInput = ast.StatusCode | number | (string & {}) | Pick<ast.ResponseNode, 'statusCode'>
 

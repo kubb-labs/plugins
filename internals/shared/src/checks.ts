@@ -1,4 +1,4 @@
-import { ast, text } from 'kubb/kit'
+import { ast, text } from '@kubb/kit'
 import { getChecks, isKeyOnly } from './schema.ts'
 import type { TypeGuardsOptions } from './types.ts'
 

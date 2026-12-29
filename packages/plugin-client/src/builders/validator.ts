@@ -1,5 +1,5 @@
 import { http } from '@internals/ast'
-import type { ast } from 'kubb/kit'
+import type { ast } from '@kubb/kit'
 import type { ValidatorOptions } from '../types.ts'
 import {
   buildErrorParse,

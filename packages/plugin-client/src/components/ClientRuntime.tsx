@@ -3,11 +3,11 @@ import { objectKey } from '@internals/utils'
 import { getStream } from '@internals/shared'
 import path from 'node:path'
 
-import { ast, text } from 'kubb/kit'
-import { Code, File } from 'kubb/jsx'
+import { ast, text } from '@kubb/kit'
+import { Code, File } from '@kubb/renderer-jsx'
 import { buildSecuritySchemes } from '../builders/security.ts'
 import { hasQueryStyles } from '../builders/styles.ts'
-import type { KubbReactNode } from 'kubb/jsx'
+import type { KubbReactNode } from '@kubb/renderer-jsx'
 
 function buildServersExport(servers: Array<ast.InputServer> | undefined): string | null {
   const named = groupServersByName(servers)

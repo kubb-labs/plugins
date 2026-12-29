@@ -1,6 +1,6 @@
 import path from 'node:path'
-import { ast, type Group } from 'kubb/kit'
-import { casing, Resolver } from 'kubb/kit'
+import { ast, type Group } from '@kubb/kit'
+import { casing, Resolver } from '@kubb/kit'
 import { describe, expect, test } from 'vitest'
 import { createMockedAdapter, createMockedPlugin, createMockedPluginDriver, matchFiles, rawSources, renderTemplate, testConfig } from '#mocks'
 import { createPrinterTs } from '../printers/printerTs.ts'

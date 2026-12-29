@@ -1,4 +1,4 @@
-import { ast } from 'kubb/kit'
+import { ast } from '@kubb/kit'
 
 export type MediaTypeInput = string | { contentType: string }
 

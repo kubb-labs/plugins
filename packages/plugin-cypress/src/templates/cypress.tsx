@@ -1,8 +1,8 @@
 import { asType } from '@internals/ast'
 import { resolveOperationTypeNames } from '@internals/shared'
-import { ast, code, defineTemplate, operationKey } from 'kubb/kit'
+import { ast, code, defineTemplate, operationKey } from '@kubb/kit'
 import { pluginTsName } from '@kubb/plugin-ts'
-import { File } from 'kubb/jsx'
+import { File } from '@kubb/renderer-jsx'
 import { Request } from '../components/Request.tsx'
 import type { PluginCypress } from '../types.ts'
 

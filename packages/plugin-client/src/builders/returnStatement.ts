@@ -1,4 +1,4 @@
-import type { ast } from 'kubb/kit'
+import type { ast } from '@kubb/kit'
 import { getStream } from '@internals/shared'
 import { buildResponseHeadersRef, buildResponseHeadersType, buildResultTypeRef, resultTypeName, type OperationTypeNames } from '@internals/client'
 import type { ReturnTypeOption } from '../types.ts'

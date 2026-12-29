@@ -1,6 +1,6 @@
-import { text } from 'kubb/kit'
-import { Const, Function } from 'kubb/jsx'
-import type { KubbReactNode } from 'kubb/jsx'
+import { text } from '@kubb/kit'
+import { Const, Function } from '@kubb/renderer-jsx'
+import type { KubbReactNode } from '@kubb/renderer-jsx'
 
 export type ZodParam = {
   name: string

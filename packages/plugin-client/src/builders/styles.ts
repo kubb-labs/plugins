@@ -1,6 +1,6 @@
 import { http } from '@internals/ast'
 import { isValidVarName } from '@internals/utils'
-import { ast, text } from 'kubb/kit'
+import { ast, text } from '@kubb/kit'
 
 type StyledLocation = 'path' | 'query' | 'header' | 'cookie'
 

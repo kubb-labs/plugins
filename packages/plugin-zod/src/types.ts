@@ -1,5 +1,5 @@
 import type { PluginOptions, ResolvedPluginOptions } from '@internals/shared/types'
-import type { ast, PluginType, Resolver, ResolverInput } from 'kubb/kit'
+import type { ast, PluginType, Resolver, ResolverInput } from '@kubb/kit'
 import type { PrinterZodFactory, PrinterZodNodes } from './printers/printerZod.ts'
 import type { PrinterZodMiniFactory, PrinterZodMiniNodes } from './printers/printerZodMini.ts'
 import type { CoercionOptions, TypeGuardsOptions } from '@internals/shared/types'

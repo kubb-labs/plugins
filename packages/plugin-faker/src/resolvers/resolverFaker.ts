@@ -1,6 +1,6 @@
 import { memoName } from '@internals/shared'
 import { ensureValidVarName } from '@internals/utils'
-import { casing, createResolver, resolverCasedFile, resolverOperationParams, resolverOperationResponse } from 'kubb/kit'
+import { casing, createResolver, resolverCasedFile, resolverOperationParams, resolverOperationResponse } from '@kubb/kit'
 import type { PluginFaker } from '../types.ts'
 
 /**

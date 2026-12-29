@@ -75,18 +75,19 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@kubb/plugin-ts": "workspace:^"
+    "@kubb/ast": "catalog:",
+    "@kubb/kit": "catalog:",
+    "@kubb/plugin-ts": "workspace:^",
+    "@kubb/renderer-jsx": "catalog:"
   },
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",
     "@internals/ast": "workspace:*",
     "@internals/shared": "workspace:*",
-    "@internals/utils": "workspace:*",
-    "kubb": "catalog:"
+    "@internals/utils": "workspace:*"
   },
   "peerDependencies": {
-    "@faker-js/faker": "^10.0.0",
-    "kubb": "catalog:peer"
+    "@faker-js/faker": "^10.0.0"
   },
   "peerDependenciesMeta": {
     "@faker-js/faker": {

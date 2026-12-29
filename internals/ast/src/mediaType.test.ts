@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ast } from 'kubb/kit'
+import { ast } from '@kubb/kit'
 import { getMediaKind, isStreamMediaType } from './mediaType.ts'
 
 const { getBase, isJson } = ast.mediaType

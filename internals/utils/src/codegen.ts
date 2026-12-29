@@ -1,4 +1,4 @@
-import { text } from 'kubb/kit'
+import { text } from '@kubb/kit'
 import { isIdentifier } from './reserved.ts'
 
 export type BuildJSDocOptions = {

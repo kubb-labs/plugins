@@ -1,5 +1,5 @@
 import { resolveContractClient } from '@internals/client'
-import { defineExtension, Resolver } from 'kubb/kit'
+import { defineExtension, Resolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { pluginTsName } from '@kubb/plugin-ts'

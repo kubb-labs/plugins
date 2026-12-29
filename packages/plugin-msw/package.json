@@ -76,18 +76,19 @@
     "typecheck": "tsc"
   },
   "dependencies": {
+    "@kubb/ast": "catalog:",
+    "@kubb/kit": "catalog:",
     "@kubb/plugin-faker": "workspace:^",
-    "@kubb/plugin-ts": "workspace:^"
+    "@kubb/plugin-ts": "workspace:^",
+    "@kubb/renderer-jsx": "catalog:"
   },
   "devDependencies": {
     "@internals/ast": "workspace:*",
     "@internals/shared": "workspace:*",
     "@internals/utils": "workspace:*",
-    "kubb": "catalog:",
     "msw": "^3.0.13"
   },
   "peerDependencies": {
-    "kubb": "catalog:peer",
     "msw": "^3.0.0"
   },
   "peerDependenciesMeta": {

@@ -1,4 +1,4 @@
-import type { ast } from 'kubb/kit'
+import type { ast } from '@kubb/kit'
 
 /** One scheme of a resolved requirement, with the scopes the requirement asks for. */
 export type ResolvedScheme = {

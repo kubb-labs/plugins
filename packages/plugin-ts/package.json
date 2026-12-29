@@ -73,6 +73,9 @@
     "typecheck": "tsc"
   },
   "dependencies": {
+    "@kubb/ast": "catalog:",
+    "@kubb/kit": "catalog:",
+    "@kubb/renderer-jsx": "catalog:",
     "yuku": "^0.30.2"
   },
   "devDependencies": {
@@ -80,13 +83,11 @@
     "@internals/shared": "workspace:*",
     "@internals/utils": "workspace:*",
     "@kubb/parser-ts": "catalog:",
-    "kubb": "catalog:",
     "typescript": "catalog:"
   },
   "peerDependencies": {
-    "@kubb/parser-ts": "catalog:peer",
+    "@kubb/parser-ts": "catalog:",
     "@typescript/typescript6": "^6.0.2",
-    "kubb": "catalog:peer",
     "typescript": ">=5.0.0"
   },
   "peerDependenciesMeta": {

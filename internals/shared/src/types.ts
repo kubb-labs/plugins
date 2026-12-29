@@ -1,4 +1,4 @@
-import type { Filter, Group, Output, OutputOptions, Override } from 'kubb/kit'
+import type { Filter, Group, Output, OutputOptions, Override } from '@kubb/kit'
 
 /**
  * The options every plugin accepts: `output`, `group`, and the `exclude`, `include`, and `override` filters.

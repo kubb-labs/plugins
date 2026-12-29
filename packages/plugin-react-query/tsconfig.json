@@ -2,7 +2,7 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "jsx": "react-jsx",
-    "jsxImportSource": "kubb/jsx",
+    "jsxImportSource": "@kubb/renderer-jsx",
     "types": ["node", "../../globals.d.ts"]
   },
   "include": ["src/**/*", "templates/**/*", "./package.json", "./tsdown.config.ts"]

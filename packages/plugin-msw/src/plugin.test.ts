@@ -1,5 +1,5 @@
 import { createKubb } from '@kubb/core'
-import { defineExtension } from 'kubb/kit'
+import { defineExtension } from '@kubb/kit'
 import { createMockedSetupContext, registeredTemplates } from '#mocks'
 import { describe, expect, test } from 'vitest'
 import { pluginMsw } from './plugin.ts'

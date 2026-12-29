@@ -15,9 +15,12 @@ catalog:
   # Ranges, not pins: these end up in the published dependencies and peerDependencies of every
   # plugin, and a pin there conflicts with any newer Kubb release the user installs.
   '@kubb/adapter-oas': ^5.45.0
+  '@kubb/ast': ^5.45.0
   '@kubb/build': ^5.45.0
   '@kubb/core': ^5.45.0
+  '@kubb/kit': ^5.45.0
   '@kubb/plugin-barrel': ^5.45.0
+  '@kubb/renderer-jsx': ^5.45.0
   '@kubb/parser-ts': ^5.45.0
   '@types/node': 26.6.12
   '@types/react': ^19.3.4
@@ -29,12 +32,6 @@ catalog:
   tsdown: ^0.23.11
   typescript: ^7.1.2
   vitest: ^5.1.2
-
-catalogs:
-  # Every plugin runs on the Kubb the project installs, so it brings none of its own. `^6.0.0` would leave out the betas.
-  peer:
-    '@kubb/parser-ts': ^5.45.0 || ^6.0.0-beta.0
-    kubb: ^5.45.0 || ^6.0.0-beta.0
 
 #overrides:
 #  '@kubb/adapter-oas': link:../kubb/packages/adapter-oas

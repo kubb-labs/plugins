@@ -1,5 +1,5 @@
-import * as kit from 'kubb/kit'
-import type { KubbPluginSetupContext } from 'kubb/kit'
+import * as kit from '@kubb/kit'
+import type { KubbPluginSetupContext } from '@kubb/kit'
 import { createMockedSetupContext, registeredTemplates } from '#mocks'
 import { expect, test } from 'vitest'
 import { setupClient } from './deprecated.ts'

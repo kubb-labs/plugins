@@ -1,5 +1,5 @@
-import * as kit from 'kubb/kit'
-import type { Config } from 'kubb/kit'
+import * as kit from '@kubb/kit'
+import type { Config } from '@kubb/kit'
 import { clientParts, type ClientPartsOptions } from './setup.ts'
 
 type Parts = ReturnType<typeof clientParts>

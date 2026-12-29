@@ -48,8 +48,8 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@kubb/plugin-ts": "workspace:*",
-    "kubb": "catalog:"
+    "@kubb/kit": "catalog:",
+    "@kubb/plugin-ts": "workspace:*"
   },
   "devDependencies": {
     "@kubb/plugin-valibot": "workspace:*",

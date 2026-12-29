@@ -20,7 +20,7 @@
   "optionalDependencies": ["plugin-ts", "plugin-zod", "plugin-valibot"],
   "requires": ["types"],
   "compatibility": {
-    "kubb": "^5.45.0 || ^6.0.0-beta.0",
+    "kubb": "^5.45.0",
     "node": ">=22.22"
   },
   "role": "client",

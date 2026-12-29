@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { ast, defineExtension, Diagnostics } from 'kubb/kit'
+import { ast, defineExtension, Diagnostics } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { getPageHTML, isOpenApiDocument } from './redoc.ts'

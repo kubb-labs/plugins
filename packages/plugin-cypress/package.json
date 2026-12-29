@@ -73,18 +73,19 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@kubb/plugin-ts": "workspace:^"
+    "@kubb/ast": "catalog:",
+    "@kubb/kit": "catalog:",
+    "@kubb/plugin-ts": "workspace:^",
+    "@kubb/renderer-jsx": "catalog:"
   },
   "devDependencies": {
     "@internals/ast": "workspace:*",
     "@internals/shared": "workspace:*",
     "@internals/utils": "workspace:*",
-    "cypress": "^16.7.0",
-    "kubb": "catalog:"
+    "cypress": "^16.7.0"
   },
   "peerDependencies": {
-    "cypress": "^15.0.0 || ^16.0.0",
-    "kubb": "catalog:peer"
+    "cypress": "^15.0.0 || ^16.0.0"
   },
   "peerDependenciesMeta": {
     "cypress": {

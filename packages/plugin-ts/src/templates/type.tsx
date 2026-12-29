@@ -8,8 +8,8 @@ import {
   toResponseContent,
   withMissingImports,
 } from '@internals/shared'
-import { ast, defineTemplate, type TemplateContext } from 'kubb/kit'
-import { File } from 'kubb/jsx'
+import { ast, defineTemplate, type TemplateContext } from '@kubb/kit'
+import { File } from '@kubb/renderer-jsx'
 import { Type } from '../components/Type.tsx'
 import * as factory from '../factory.ts'
 import type { PrinterTsOptions } from '../printers/printerTs.ts'

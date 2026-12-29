@@ -1,5 +1,5 @@
 import type { PluginOptions, ResolvedPluginOptions } from '@internals/shared/types'
-import type { ast, PluginType, Resolver, ResolverInput } from 'kubb/kit'
+import type { ast, PluginType, Resolver, ResolverInput } from '@kubb/kit'
 import type { PrinterTsFactory, PrinterTsNodes } from './printers/printerTs.ts'
 /**
  * The concrete resolver type for `@kubb/plugin-ts`.

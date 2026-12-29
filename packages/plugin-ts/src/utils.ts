@@ -1,5 +1,5 @@
 import { jsDocEscape } from '@internals/utils'
-import { ast, text } from 'kubb/kit'
+import { ast, text } from '@kubb/kit'
 import { resolveEnumNames } from './components/Enum.tsx'
 import type { GetEnumOptions, ResolvedEnumOptions, ResolverTs } from './types.ts'
 

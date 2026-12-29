@@ -1,6 +1,6 @@
 import { getNumberBounds } from '@internals/ast'
 import { lazyGetter, objectKey } from '@internals/utils'
-import { ast, definePrinter, type From } from 'kubb/kit'
+import { ast, definePrinter, type From } from '@kubb/kit'
 import type { PluginZod, ResolverZod } from '../types.ts'
 import {
   containsDirectionalNode as containsDirectional,

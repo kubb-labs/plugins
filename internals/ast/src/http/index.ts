@@ -1,4 +1,4 @@
-import { type ast, memo } from 'kubb/kit'
+import { type ast, memo } from '@kubb/kit'
 
 export * as requestBody from './requestBody.ts'
 export * as responses from './responses.ts'

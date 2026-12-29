@@ -10,7 +10,7 @@ import {
   numericLiteral,
 } from '@internals/shared'
 import { objectKey, toRegExpString } from '@internals/utils'
-import { ast, text } from 'kubb/kit'
+import { ast, text } from '@kubb/kit'
 import type { PrinterValibotNodes, PrinterValibotOptions } from './printers/printerValibot.ts'
 
 export type LengthConstraints = { min?: number; max?: number; pattern?: string }

@@ -1,5 +1,5 @@
 import { getCircularNames, hasCustomImports } from '@internals/shared'
-import type { PrinterFactory } from 'kubb/kit'
+import type { PrinterFactory } from '@kubb/kit'
 import type { PluginValibot } from '../types.ts'
 import { printerValibot } from './printerValibot.ts'
 

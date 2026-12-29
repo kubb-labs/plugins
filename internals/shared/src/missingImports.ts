@@ -1,5 +1,5 @@
 import { asType } from '@internals/ast'
-import { ast, type FileTarget, type Group, type Output, type RefName, type Resolver } from 'kubb/kit'
+import { ast, type FileTarget, type Group, type Output, type RefName, type Resolver } from '@kubb/kit'
 
 // Kubb v5 has `resolver.imports` and v6 does not, so its type is written out here.
 type CustomImports = {

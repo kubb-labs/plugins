@@ -1,6 +1,6 @@
 import { buildOperationSchemaEntries, requirePrinter, withMissingImports } from '@internals/shared'
-import { File } from 'kubb/jsx'
-import { ast, defineTemplate } from 'kubb/kit'
+import { File } from '@kubb/renderer-jsx'
+import { ast, defineTemplate } from '@kubb/kit'
 import { Zod } from '../components/Zod.tsx'
 import type { PluginZod } from '../types.ts'
 import { aliasKind, schemaMetaComments } from '../utils.ts'

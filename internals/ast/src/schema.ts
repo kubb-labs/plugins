@@ -1,4 +1,4 @@
-import type { ast } from 'kubb/kit'
+import type { ast } from '@kubb/kit'
 
 // Integer formats whose whole range is a safe integer. The 64-bit ranges are not, so they never become a bound.
 const integerFormatRanges: Record<string, [min: number, max: number]> = {

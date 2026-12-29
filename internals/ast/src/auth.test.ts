@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { getRequirements } from './auth.ts'
-import type { ast } from 'kubb/kit'
+import type { ast } from '@kubb/kit'
 
 const schemes: Array<ast.AuthScheme> = [
   { name: 'bearer', credential: { type: 'http', scheme: 'bearer' } },

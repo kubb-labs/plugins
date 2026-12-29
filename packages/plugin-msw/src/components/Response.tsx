@@ -1,7 +1,7 @@
 import { http } from '@internals/ast'
-import type { ast } from 'kubb/kit'
-import { Function } from 'kubb/jsx'
-import type { KubbReactNode } from 'kubb/jsx'
+import type { ast } from '@kubb/kit'
+import { Function } from '@kubb/renderer-jsx'
+import type { KubbReactNode } from '@kubb/renderer-jsx'
 import { responseReturn } from '../utils.ts'
 
 export type ResponseProps = {

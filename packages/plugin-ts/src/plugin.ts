@@ -1,4 +1,4 @@
-import { defineExtension, Resolver } from 'kubb/kit'
+import { defineExtension, Resolver } from '@kubb/kit'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'
 import { typeOperation, typeSchema } from './templates/type.tsx'

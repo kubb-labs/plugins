@@ -1,4 +1,4 @@
-import { ast, casing, text } from 'kubb/kit'
+import { ast, casing, text } from '@kubb/kit'
 import { print as printYuku } from 'yuku'
 
 /**

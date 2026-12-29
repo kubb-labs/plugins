@@ -16,7 +16,7 @@ import {
   withFormatRange,
 } from '@internals/shared'
 import { buildList, buildObject } from '@internals/utils'
-import { ast, definePrinter, type From, text } from 'kubb/kit'
+import { ast, definePrinter, type From, text } from '@kubb/kit'
 import {
   applyModifiers,
   buildEnum,

@@ -1,7 +1,7 @@
 import { containsCircular } from '@internals/ast'
 import { type NumericBounds, defaultLiteral, formatDefault, hasInputChecks, NOT_OBJECT, numericLiteral } from '@internals/shared'
 import { buildObject, jsDocEscape, toRegExpString } from '@internals/utils'
-import { ast, text } from 'kubb/kit'
+import { ast, text } from '@kubb/kit'
 import type { MetaField, MetaOptions, MetaPlacement, MetaTarget, PluginZod, ResolvedMetaOptions } from './types.ts'
 import type { Direction } from '@internals/shared/types'
 

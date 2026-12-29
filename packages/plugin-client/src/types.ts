@@ -1,4 +1,4 @@
-import type { Override, PluginType } from 'kubb/kit'
+import type { Override, PluginType } from '@kubb/kit'
 import type { ReturnTypeOption } from '@internals/client'
 import type { ClientOptions, ClientResolvedOptions, ResolverClient } from './clientTypes.ts'
 

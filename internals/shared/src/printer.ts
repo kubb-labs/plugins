@@ -1,4 +1,4 @@
-import { Diagnostics } from 'kubb/kit'
+import { Diagnostics } from '@kubb/kit'
 
 export type RequirePrinterContext<TPrinter> = {
   printer: TPrinter | undefined

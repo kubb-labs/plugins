@@ -1,6 +1,6 @@
 import { getMediaKind, http, isStreamMediaType, type MediaKind } from '@internals/ast'
 import { jsDocEscape } from '@internals/utils'
-import { ast, casing, type Resolver } from 'kubb/kit'
+import { ast, casing, type Resolver } from '@kubb/kit'
 import type { Direction } from './types.ts'
 
 export type ContentTypeInfo = {

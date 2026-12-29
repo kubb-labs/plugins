@@ -1,4 +1,4 @@
-import { ast } from 'kubb/kit'
+import { ast } from '@kubb/kit'
 
 /** Whether a schema, or anything inside it, refers to one of `circularSchemas`, other than `excludeName`. */
 export function containsCircular(

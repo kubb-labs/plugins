@@ -1,8 +1,8 @@
 import { asType } from '@internals/ast'
 import { resolveClientOperation, resolveOperationTypes } from '@internals/client'
 import { getStream } from '@internals/shared'
-import { ast, defineTemplate } from 'kubb/kit'
-import { File } from 'kubb/jsx'
+import { ast, defineTemplate } from '@kubb/kit'
+import { File } from '@kubb/renderer-jsx'
 import { McpHandler } from '../components/McpHandler.tsx'
 import type { PluginMcp } from '../types.ts'
 

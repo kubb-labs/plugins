@@ -2,10 +2,10 @@ import { http } from '@internals/ast'
 import { buildRequestParamsSignature } from '@internals/shared'
 import { templatePathEscape } from '@internals/utils'
 
-import { ast, text, Url } from 'kubb/kit'
+import { ast, text, Url } from '@kubb/kit'
 import type { ResolverTs } from '@kubb/plugin-ts'
-import { Function } from 'kubb/jsx'
-import type { KubbReactNode } from 'kubb/jsx'
+import { Function } from '@kubb/renderer-jsx'
+import type { KubbReactNode } from '@kubb/renderer-jsx'
 
 export type RequestProps = {
   /**

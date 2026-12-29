@@ -1,4 +1,4 @@
-import type { ast } from 'kubb/kit'
+import type { ast } from '@kubb/kit'
 
 /** The server at `index`, else the first one. */
 export function getServer({ servers, index = 0 }: { servers: ReadonlyArray<ast.InputServer> | undefined; index?: number }): ast.InputServer | undefined {

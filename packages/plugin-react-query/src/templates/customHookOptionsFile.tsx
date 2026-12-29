@@ -3,8 +3,8 @@ import path from 'node:path'
 
 import { namedFile } from '@internals/shared'
 import { hookFileName } from '@internals/tanstack-query'
-import { ast, defineTemplate } from 'kubb/kit'
-import { File, Function } from 'kubb/jsx'
+import { ast, defineTemplate } from '@kubb/kit'
+import { File, Function } from '@kubb/renderer-jsx'
 import type { PluginReactQuery } from '../types'
 
 /**

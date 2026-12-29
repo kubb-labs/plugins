@@ -1,4 +1,4 @@
-import type { PluginType } from 'kubb/kit'
+import type { PluginType } from '@kubb/kit'
 import type { ClientOptions, ClientResolvedOptions, ResolverClient } from '@kubb/plugin-client'
 
 export type { ClientResolvedOptions, ResolverClient } from '@kubb/plugin-client'

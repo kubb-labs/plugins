@@ -1,4 +1,4 @@
-import type { ast } from 'kubb/kit'
+import type { ast } from '@kubb/kit'
 import type { ReturnTypeOption } from '@internals/client'
 
 export type ParamsCasing = 'camelcase' | undefined

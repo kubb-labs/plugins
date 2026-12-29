@@ -15,8 +15,8 @@ import type {
   Plugin,
   PluginType,
   Template,
-} from 'kubb/kit'
-import { ast, casing, defineExtension, defineTemplate, Diagnostics, Hookable, memo, memoryStorage } from 'kubb/kit'
+} from '@kubb/kit'
+import { ast, casing, defineExtension, defineTemplate, Diagnostics, Hookable, memo, memoryStorage } from '@kubb/kit'
 import type { Options } from 'prettier'
 import { format as prettierFormat } from 'prettier'
 import pluginTypescript from 'prettier/plugins/typescript'

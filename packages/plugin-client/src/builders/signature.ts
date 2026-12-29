@@ -1,5 +1,5 @@
 import { http } from '@internals/ast'
-import type { ast } from 'kubb/kit'
+import type { ast } from '@kubb/kit'
 import { createFunctionParameter, createFunctionParameters, functionPrinter } from '@kubb/plugin-ts'
 import type { OperationTypeNames } from '@internals/client'
 import type { ReturnTypeOption } from '../types.ts'

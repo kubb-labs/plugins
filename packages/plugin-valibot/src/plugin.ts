@@ -1,5 +1,5 @@
 import { createInferredTypeResolver } from '@internals/shared'
-import { defineExtension, Resolver } from 'kubb/kit'
+import { defineExtension, Resolver } from '@kubb/kit'
 import type { ResolverTs } from '@kubb/plugin-ts'
 import { compatibility } from '../kubb-extension.json'
 import { version } from '../package.json'

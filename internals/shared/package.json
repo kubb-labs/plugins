@@ -50,7 +50,7 @@
   "dependencies": {
     "@internals/ast": "workspace:*",
     "@internals/utils": "workspace:*",
-    "kubb": "catalog:"
+    "@kubb/kit": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:"

@@ -73,16 +73,19 @@
     "start": "tsdown --watch",
     "typecheck": "tsc"
   },
+  "dependencies": {
+    "@kubb/ast": "catalog:",
+    "@kubb/kit": "catalog:",
+    "@kubb/renderer-jsx": "catalog:"
+  },
   "devDependencies": {
     "@internals/ast": "workspace:*",
     "@internals/shared": "workspace:*",
     "@internals/utils": "workspace:*",
     "@kubb/plugin-ts": "workspace:^",
-    "kubb": "catalog:",
     "zod": "^4.6.7"
   },
   "peerDependencies": {
-    "kubb": "catalog:peer",
     "zod": "^4.0.0"
   },
   "peerDependenciesMeta": {

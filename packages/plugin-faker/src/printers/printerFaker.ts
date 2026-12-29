@@ -1,7 +1,7 @@
 import { containsCircular, getNumberBounds } from '@internals/ast'
 import { buildObject, objectKey, toRegExpString } from '@internals/utils'
 import { getCircularNames, hasCustomImports } from '@internals/shared'
-import { ast, definePrinter, Diagnostics, type From, type PrinterFactory, text } from 'kubb/kit'
+import { ast, definePrinter, Diagnostics, type From, type PrinterFactory, text } from '@kubb/kit'
 import type { PluginFaker, ResolverFaker } from '../types.ts'
 import { canOverrideSchema, dateParserName, isObjectSchema } from '../utils.ts'
 

@@ -1,4 +1,4 @@
-import { ast } from 'kubb/kit'
+import { ast } from '@kubb/kit'
 import { adapterOas } from '@kubb/adapter-oas'
 import { describe, expect, test } from 'vitest'
 import z from 'zod'

@@ -2,7 +2,7 @@ import { http } from '@internals/ast'
 import { toLiteral } from '@internals/utils'
 import { getStream } from '@internals/shared'
 
-import { type ast, text } from 'kubb/kit'
+import { type ast, text } from '@kubb/kit'
 import type { ReturnTypeOption } from '../types.ts'
 import { buildContentType } from './contentType.ts'
 import { buildSecurityMetadata, type SecurityRequirement } from './security.ts'

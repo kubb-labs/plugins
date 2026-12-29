@@ -1,5 +1,5 @@
 import type { PluginOptions, ResolvedPluginOptions } from '@internals/shared/types'
-import type { ast, PluginType, Resolver, ResolverInput } from 'kubb/kit'
+import type { ast, PluginType, Resolver, ResolverInput } from '@kubb/kit'
 
 /**
  * Resolver for Cypress that provides naming methods for test functions.

@@ -1,6 +1,6 @@
 import { getNumberBounds } from '@internals/ast'
 import { buildList } from '@internals/utils'
-import { ast, type From, text } from 'kubb/kit'
+import { ast, type From, text } from '@kubb/kit'
 import type { PluginZod, ResolverZod } from '../types.ts'
 import {
   conditionExpression,

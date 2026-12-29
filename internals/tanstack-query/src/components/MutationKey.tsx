@@ -1,7 +1,7 @@
-import { type ast, text, Url } from 'kubb/kit'
+import { type ast, text, Url } from '@kubb/kit'
 import { createFunctionParameters, functionPrinter } from '@kubb/plugin-ts'
-import { Function, Type } from 'kubb/jsx'
-import type { KubbReactNode } from 'kubb/jsx'
+import { Function, Type } from '@kubb/renderer-jsx'
+import type { KubbReactNode } from '@kubb/renderer-jsx'
 import type { KeyTransformer } from '../types.ts'
 
 export type MutationKeyProps = {

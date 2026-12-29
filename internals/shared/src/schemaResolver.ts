@@ -1,6 +1,6 @@
 import { ensureValidVarName } from '@internals/utils'
-import { type ast, casing, createResolver, operationKey, resolverCasedFile, resolverOperationParams, resolverOperationResponse } from 'kubb/kit'
-import type { PluginType, Resolver } from 'kubb/kit'
+import { type ast, casing, createResolver, operationKey, resolverCasedFile, resolverOperationParams, resolverOperationResponse } from '@kubb/kit'
+import type { PluginType, Resolver } from '@kubb/kit'
 import { memoName } from './resolver.ts'
 
 type SchemaResolver = Resolver & {

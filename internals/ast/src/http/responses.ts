@@ -1,4 +1,4 @@
-import { ast } from 'kubb/kit'
+import { ast } from '@kubb/kit'
 import { isError, isSuccess } from './status.ts'
 
 /** The `4xx` and `5xx` responses, ranges included. */

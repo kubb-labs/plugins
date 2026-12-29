@@ -1,11 +1,11 @@
 import { asType } from '@internals/ast'
 import { getResponseHeadersTypeNames, resolveOperationTypes } from '@internals/client'
 import { resolveOperationTypeNames } from '@internals/shared'
-import { type ast, code, Diagnostics, type FileTarget, type TemplateContext } from 'kubb/kit'
+import { type ast, code, Diagnostics, type FileTarget, type TemplateContext } from '@kubb/kit'
 import type { ResolverTs } from '@kubb/plugin-ts'
-import { File } from 'kubb/jsx'
+import { File } from '@kubb/renderer-jsx'
 import { type HookFileVariant, hookFileName } from '../resolver.ts'
-import type { KubbReactNode } from 'kubb/jsx'
+import type { KubbReactNode } from '@kubb/renderer-jsx'
 import type { ClientOperation, ReturnTypeOption } from '@internals/client'
 
 export type ResolveHookFileOptions = {

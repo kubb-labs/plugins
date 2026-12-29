@@ -1,6 +1,6 @@
 import { getNumberBounds } from '@internals/ast'
 import { lazyGetter, objectKey } from '@internals/utils'
-import { type ast, definePrinter } from 'kubb/kit'
+import { type ast, definePrinter } from '@kubb/kit'
 import { shouldCoerce } from '@internals/shared'
 import {
   applyMiniModifiers,

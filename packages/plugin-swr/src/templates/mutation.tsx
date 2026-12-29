@@ -1,7 +1,7 @@
 import { resolveClientOperation } from '@internals/client'
 import { classifyOperation, HookFile, MutationKey, resolveHookFile } from '@internals/tanstack-query'
-import { ast, defineTemplate } from 'kubb/kit'
-import { File } from 'kubb/jsx'
+import { ast, defineTemplate } from '@kubb/kit'
+import { File } from '@kubb/renderer-jsx'
 import { Mutation } from '../components/Mutation.tsx'
 import type { PluginSwr } from '../types'
 

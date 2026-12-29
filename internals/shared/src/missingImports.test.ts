@@ -1,4 +1,4 @@
-import { ast, Resolver } from 'kubb/kit'
+import { ast, Resolver } from '@kubb/kit'
 import { describe, expect, it, vi } from 'vitest'
 import { withMissingImports } from './missingImports.ts'
 

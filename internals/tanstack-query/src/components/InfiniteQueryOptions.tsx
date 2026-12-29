@@ -1,9 +1,9 @@
 import { getNestedAccessor } from '@internals/utils'
-import { type ast, text } from 'kubb/kit'
+import { type ast, text } from '@kubb/kit'
 import type { ResolverTs } from '@kubb/plugin-ts'
 import { createFunctionParameters, functionPrinter } from '@kubb/plugin-ts'
-import { Function } from 'kubb/jsx'
-import type { KubbReactNode } from 'kubb/jsx'
+import { Function } from '@kubb/renderer-jsx'
+import type { KubbReactNode } from '@kubb/renderer-jsx'
 import type { CallReturnTypeProps, InfiniteConfig, MemberTypeWrapper } from '../types.ts'
 import {
   buildCallResultBody,

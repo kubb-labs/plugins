@@ -1,4 +1,4 @@
-import { Diagnostics } from 'kubb/kit'
+import { Diagnostics } from '@kubb/kit'
 import { describe, expect, test } from 'vitest'
 import { type ResolveContractClientOptions, resolveClient, resolveContractClient } from './resolveClient.ts'
 
