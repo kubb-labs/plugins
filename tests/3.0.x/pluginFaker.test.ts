@@ -9,7 +9,6 @@ import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
 import { Hookable, createKubb } from '@kubb/core'
 import { ast, type Config, Diagnostics, type KubbHooks, fsStorage } from 'kubb/kit'
-import { parserTs } from '@kubb/parser-ts'
 import { pluginFaker } from '@kubb/plugin-faker'
 import { pluginTs } from '@kubb/plugin-ts'
 import { pluginZod } from '@kubb/plugin-zod'
@@ -57,7 +56,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
@@ -77,7 +75,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
@@ -97,7 +94,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
@@ -134,7 +130,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
@@ -154,7 +149,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
@@ -175,7 +169,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
@@ -195,7 +188,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
@@ -281,7 +273,6 @@ test('preserves required properties in contextual factory calls and infers overr
       },
     },
     adapter: adapterOas(),
-    parsers: [parserTs()],
     storage: fsStorage(),
     output: { path: 'generated', clean: true, format: false, lint: false },
     plugins: [pluginTs({ output: { path: 'types' } }), pluginFaker({ output: { path: 'mocks' } })],
@@ -368,7 +359,6 @@ test.each(['inferred', 'schema'] as const)('accepts array and string response ov
       },
     },
     adapter: adapterOas(),
-    parsers: [parserTs()],
     storage: fsStorage(),
     output: { path: 'generated', clean: true, format: false, lint: false },
     plugins: [pluginTs({ output: { path: 'types' } }), pluginFaker({ output: { path: 'mocks' }, typeMode })],
@@ -420,9 +410,8 @@ test.each(['inferred', 'schema'] as const)('merges object overrides into union f
       components: { schemas: { PetIds: { type: 'array', items: { type: 'string' } } } },
     },
     adapter: adapterOas(),
-    parsers: [parserTs({ extension: { '.ts': '.ts' } })],
     storage: fsStorage(),
-    output: { path: 'generated', clean: true, format: false, lint: false },
+    output: { path: 'generated', clean: true, format: false, lint: false, extension: { '.ts': '.ts' } },
     plugins: [pluginTs({ output: { path: 'types' } }), pluginFaker({ output: { path: 'mocks' }, typeMode })],
   }).safeBuild()
 
@@ -455,7 +444,6 @@ test('creates mutable schema-typed fixtures and rejects unknown overrides', asyn
     root,
     input: path.join(__dirname, '../../schemas/3.0.x/petStore.yaml'),
     adapter: adapterOas(),
-    parsers: [parserTs()],
     storage: fsStorage(),
     output: { path: 'generated', clean: true, format: false, lint: false },
     plugins: [pluginTs({ output: { path: 'types' } }), pluginFaker({ output: { path: 'mocks' }, typeMode: 'schema' })],
@@ -493,7 +481,6 @@ async function expectMocksToParse(schemas: Record<string, unknown>) {
     root,
     input: { openapi: '3.1.0', info: { title: 'Round trip', version: '1' }, paths: {}, components: { schemas } },
     adapter: adapterOas(),
-    parsers: [parserTs()],
     storage: fsStorage(),
     output: { path: 'generated', clean: true, format: false, lint: false },
     plugins: [pluginTs({ output: { path: 'types' } }), pluginZod({ output: { path: 'zod' } }), pluginFaker({ output: { path: 'mocks' } })],

@@ -6,7 +6,6 @@ import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
 import { Hookable, createKubb } from '@kubb/core'
 import { type Config, Diagnostics, type KubbHooks, fsStorage } from 'kubb/kit'
-import { parserTs } from '@kubb/parser-ts'
 import { pluginAxios } from '@kubb/plugin-axios'
 import { pluginKy } from '@kubb/plugin-ky'
 import { pluginMcp } from '@kubb/plugin-mcp'
@@ -30,7 +29,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
@@ -51,7 +49,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/paramsCasing.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
@@ -72,7 +69,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
@@ -95,7 +91,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
@@ -117,7 +112,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
@@ -141,7 +135,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),

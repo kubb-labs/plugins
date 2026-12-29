@@ -4,7 +4,6 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { adapterOas } from '@kubb/adapter-oas'
 import { Hookable, createKubb } from '@kubb/core'
-import { parserTs } from '@kubb/parser-ts'
 import { pluginFaker } from '@kubb/plugin-faker'
 import { pluginTs } from '@kubb/plugin-ts'
 import { type Config, Diagnostics, fsStorage, type KubbHooks } from 'kubb/kit'
@@ -47,7 +46,6 @@ async function generate(plugins: Array<unknown>) {
       input,
       output: { path: output, barrel: false },
       adapter: adapterOas({ validate: false }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins,
     } as Config,

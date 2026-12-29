@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url'
 import { adapterOas } from '@kubb/adapter-oas'
 import { Hookable, createKubb } from '@kubb/core'
 import { type Config, Diagnostics, fsStorage, type KubbHooks } from 'kubb/kit'
-import { parserTs } from '@kubb/parser-ts'
 import { pluginCypress } from '@kubb/plugin-cypress'
 import { pluginFaker } from '@kubb/plugin-faker'
 import { pluginFetch } from '@kubb/plugin-fetch'
@@ -25,7 +24,6 @@ describe("pluginTs({ operations: 'inline' }) with its consumers", () => {
         input: '../../schemas/3.0.x/petStore.yaml',
         output: { path: output, barrel: false },
         adapter: adapterOas({ validate: false }),
-        parsers: [parserTs()],
         storage: fsStorage(),
         plugins: [
           pluginTs({ output: { path: './types', barrel: false }, operations: 'inline' }),

@@ -6,7 +6,6 @@ import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
 import { Hookable, createKubb } from '@kubb/core'
 import { type Config, Diagnostics, type KubbHooks, fsStorage } from 'kubb/kit'
-import { parserTs } from '@kubb/parser-ts'
 import { pluginZod } from '@kubb/plugin-zod'
 import type { PrinterZodNodes } from '@kubb/plugin-zod'
 import { describe, expect, test } from 'vitest'
@@ -28,7 +27,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [
         pluginZod({
@@ -48,7 +46,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [
         pluginZod({
@@ -66,7 +63,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [
         pluginZod({
@@ -85,7 +81,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [
         pluginZod({
@@ -106,7 +101,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [
         pluginZod({

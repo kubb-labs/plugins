@@ -82,18 +82,13 @@
     "@internals/ast": "workspace:*",
     "@internals/shared": "workspace:*",
     "@internals/utils": "workspace:*",
-    "@kubb/parser-ts": "catalog:",
     "typescript": "catalog:"
   },
   "peerDependencies": {
-    "@kubb/parser-ts": "catalog:",
     "@typescript/typescript6": "^6.0.2",
     "typescript": ">=5.0.0"
   },
   "peerDependenciesMeta": {
-    "@kubb/parser-ts": {
-      "optional": true
-    },
     "@typescript/typescript6": {
       "optional": true
     },

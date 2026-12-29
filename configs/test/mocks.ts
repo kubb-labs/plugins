@@ -1,6 +1,5 @@
 import path, { resolve } from 'node:path'
-import { Driver } from '@kubb/core'
-import { parserTs } from '@kubb/parser-ts'
+import { createFilePrinter, Driver } from '@kubb/core'
 import type {
   Adapter,
   AdapterType,
@@ -12,7 +11,6 @@ import type {
   KubbPluginSetupContext,
   Memo,
   NormalizedPlugin,
-  Parser,
   Plugin,
   PluginType,
   Template,
@@ -21,7 +19,7 @@ import { ast, casing, Diagnostics, file, from, Hookable, memo, memoryStorage, wi
 import type { Options } from 'prettier'
 import { format as prettierFormat } from 'prettier'
 import pluginTypescript from 'prettier/plugins/typescript'
-import { jsxRenderer } from '@kubb/renderer-jsx'
+import { renderJsx } from '@kubb/renderer-jsx'
 import { isKubbElement } from '@kubb/renderer-jsx/jsx-runtime'
 import { expect, vi } from 'vitest'
 
@@ -218,7 +216,7 @@ function createMockedPluginContext<TOptions extends PluginType>(opts: RenderTemp
 
 /**
  * Renders a template for a node, or for every operation with an `'Operations'` template, and collects its files on
- * `opts.driver.fileManager`. The operations reach `render` as one `OperationsNode`, and JSX renders with `jsxRenderer`,
+ * `opts.driver.fileManager`. The operations reach `render` as one `OperationsNode`, and JSX renders with `renderJsx`,
  * like kit's visitor.
  */
 export async function renderTemplate<TOptions extends PluginType>(
@@ -234,16 +232,23 @@ export async function renderTemplate<TOptions extends PluginType>(
   const result = await render(transformed, ctx)
   // The files that `ctx.from` named, under kit's memo key.
   const generatedPaths = opts.driver.memo.get('kit:from:paths') as ReadonlySet<string> | undefined
-  await opts.driver.fileManager.dispatch({ result, renderer: isKubbElement(result) ? () => jsxRenderer({ generatedPaths }) : null })
+  const files = isKubbElement(result) ? renderJsx(result) : result
+  await opts.driver.fileManager.dispatch({ result: files && withImportRoots(Array.isArray(files) ? files : [files], generatedPaths), renderer: null })
+}
+
+/**
+ * Writes an import of a generated file relative to the file that has it, as kit's visitor does in a build.
+ */
+function withImportRoots(files: Array<ast.FileNode>, generatedPaths: ReadonlySet<string> | undefined): Array<ast.FileNode> {
+  return files.map((file) => ({
+    ...file,
+    imports: file.imports?.map((node) => (!node.root && generatedPaths?.has(node.path) ? { ...node, root: file.path } : node)),
+  }))
 }
 
 async function matchFilesBase(
   files: Array<ast.FileNode> | undefined,
-  {
-    parsers = new Map(),
-    format,
-    pre,
-  }: { parsers?: Map<ast.FileNode['extname'], Parser>; format?: (source?: string) => string | Promise<string>; pre?: string } = {},
+  { format, pre }: { format?: (source?: string) => string | Promise<string>; pre?: string } = {},
 ): Promise<Map<string, string> | undefined> {
   if (!files?.length) return
 
@@ -253,7 +258,7 @@ async function matchFilesBase(
   for (const file of files) {
     if (!file?.path || processed.has(file.path)) continue
 
-    const parsed = await fileManager.parse(file, { parsers })
+    const parsed = await fileManager.parse(file)
     const code = file.baseName.endsWith('.json') || !format ? parsed : await format(parsed)
     processed.set(file.path, code)
 
@@ -262,6 +267,15 @@ async function matchFilesBase(
   }
 
   return processed
+}
+
+const printer = createFilePrinter()
+
+/**
+ * Prints a generated file the way Kubb writes it.
+ */
+export function printFile(file: ast.FileNode): string {
+  return printer.print(file)
 }
 
 const formatOptions: Options = {
@@ -280,15 +294,13 @@ export async function format(source?: string): Promise<string> {
   return prettierFormat(source, formatOptions)
 }
 
-const parsers = new Map<`.${string}`, any>([['.ts', parserTs()]])
-
 /**
  * Renders the driver's `.ts` files to their raw, unformatted source. Snapshots run through
  * prettier (see {@link format}), which silently repairs whitespace, so guarding the template's
  * own output means inspecting this raw text instead.
  */
 export function rawSources(files: Array<ast.FileNode> | undefined): Array<string> {
-  return (files ?? []).filter((file) => file.baseName.endsWith('.ts')).map((file) => parserTs().parse(file))
+  return (files ?? []).filter((file) => file.baseName.endsWith('.ts')).map((file) => printFile(file))
 }
 
 /**
@@ -305,7 +317,7 @@ function assertCleanRawOutput(files: Array<ast.FileNode> | undefined): void {
 
 export function matchFiles(files: Array<ast.FileNode> | undefined, pre?: string) {
   assertCleanRawOutput(files)
-  return matchFilesBase(files, { parsers, format, pre })
+  return matchFilesBase(files, { format, pre })
 }
 
 export const testConfig: Config = {
@@ -313,7 +325,6 @@ export const testConfig: Config = {
   input: {},
   output: { path: 'test' },
   plugins: [],
-  parsers: [],
   adapter: createMockedAdapter(),
   storage: memoryStorage(),
 }

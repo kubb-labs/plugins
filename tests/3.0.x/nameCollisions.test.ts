@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
 import { Hookable, createKubb } from '@kubb/core'
-import { parserTs } from '@kubb/parser-ts'
 import { pluginClient } from '@kubb/plugin-client'
 import { pluginCypress } from '@kubb/plugin-cypress'
 import { pluginFaker } from '@kubb/plugin-faker'
@@ -52,7 +51,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/operationNameCollisions.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: allGenerators(pluginClient({ importPath: '@example/client' })),
     },
@@ -67,7 +65,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/fileNameCollisions.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: allGenerators(pluginFetch({ validator: 'zod' })),
     },
@@ -82,7 +79,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/nameCollisions.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [pluginTs({ resolver: { name: (name) => `Api${resolverTs.name(name)}` } }), pluginZod(), pluginFetch({ validator: 'zod' }), pluginFaker()],
     },

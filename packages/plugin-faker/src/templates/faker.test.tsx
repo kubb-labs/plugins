@@ -4,10 +4,19 @@ import fs from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { promisify } from 'node:util'
-import { parserTs } from '@kubb/parser-ts'
 import { type PluginTs, resolverTs, typeSchema, typeOperation } from '@kubb/plugin-ts'
 import { describe, expect, onTestFinished, test } from 'vitest'
-import { createMockedAdapter, createMockedPlugin, createMockedPluginDriver, format, matchFiles, rawSources, renderTemplate, testConfig } from '#mocks'
+import {
+  createMockedAdapter,
+  createMockedPlugin,
+  createMockedPluginDriver,
+  format,
+  matchFiles,
+  printFile,
+  rawSources,
+  renderTemplate,
+  testConfig,
+} from '#mocks'
 import type { MockedPlugin } from '#mocks'
 import { createPrinterTs } from '../../../plugin-ts/src/printers/printerTs.ts'
 import { createPrinterFaker } from '../printers/printerFaker.ts'
@@ -354,7 +363,7 @@ describe('fakerGenerator — schema', () => {
     for (const file of driver.fileManager.files) {
       const filePath = path.join(dir, path.relative(path.resolve(testConfig.output.path), file.path))
       await fs.mkdir(path.dirname(filePath), { recursive: true })
-      await fs.writeFile(filePath, parserTs().parse(file))
+      await fs.writeFile(filePath, printFile(file))
     }
     const checkPath = path.join(dir, 'check.ts')
     await fs.writeFile(
@@ -457,7 +466,7 @@ const custom: true = child.custom`,
     const file = driver.fileManager.files.find((item) => item.baseName === 'createEmoji.ts')
     expect(file).toBeDefined()
 
-    const output = await format(parserTs().parse(file!))
+    const output = await format(printFile(file!))
 
     expect(output).toContain('export function createEmoji(data?: string): string')
     expect(output).not.toContain('import type { Emoji }')
@@ -489,7 +498,7 @@ const custom: true = child.custom`,
     )
 
     const file = driver.fileManager.files.find((item) => item.baseName === 'createPet.ts')
-    const output = await parserTs().parse(file!)
+    const output = printFile(file!)
 
     expect(output).toContain(`/**\n * @description A pet\n */\n${signature}`)
     expect(output).not.toMatch(/^\s+export function/m)
@@ -606,7 +615,7 @@ describe('fakerGenerator — operation', () => {
     for (const file of driver.fileManager.files) {
       const filePath = path.join(dir, path.relative(path.resolve(testConfig.output.path), file.path))
       await fs.mkdir(path.dirname(filePath), { recursive: true })
-      const output = parserTs().parse(file)
+      const output = printFile(file)
       if (file.baseName.startsWith('createDownload')) {
         expect(output).not.toContain('Partial<')
         expect(output).toContain('return createPdf(data)\n')
@@ -956,7 +965,7 @@ body.id
     const file = driver.fileManager.files.find((item) => item.baseName === 'createArchiveBook.ts')
     expect(file).toBeDefined()
 
-    const output = await format(parserTs().parse(file!))
+    const output = await format(printFile(file!))
 
     expect(output).toContain('export function createArchiveBookStatus204() {')
     const typeImport = output.split('\n').find((line) => line.startsWith('import type'))

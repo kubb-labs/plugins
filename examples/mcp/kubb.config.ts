@@ -1,5 +1,4 @@
 import { adapterOas } from '@kubb/adapter-oas'
-import { parserTs, parserTsx } from '@kubb/parser-ts'
 import { pluginAxios } from '@kubb/plugin-axios'
 import { pluginMcp } from '@kubb/plugin-mcp'
 import { pluginTs } from '@kubb/plugin-ts'
@@ -19,7 +18,6 @@ export default defineConfig(() => {
       format: false,
       lint: false,
     },
-    parsers: [parserTs(), parserTsx()],
     plugins: [
       pluginTs({
         output: { path: 'models/ts', mode: 'directory', barrel: { type: 'named' } },

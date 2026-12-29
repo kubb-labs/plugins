@@ -6,7 +6,6 @@ import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
 import { Hookable, createKubb } from '@kubb/core'
 import { type Config, Diagnostics, type KubbHooks, fsStorage } from 'kubb/kit'
-import { parserTs } from '@kubb/parser-ts'
 import { pluginValibot } from '@kubb/plugin-valibot'
 import { describe, expect, test } from 'vitest'
 
@@ -21,7 +20,6 @@ const base = {
   root: __dirname,
   input: '../../schemas/3.0.x/petStore.yaml',
   adapter: adapterOas({ validate: false }),
-  parsers: [parserTs()],
   storage: fsStorage(),
 }
 

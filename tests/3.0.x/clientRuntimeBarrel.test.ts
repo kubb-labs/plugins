@@ -6,7 +6,6 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { adapterOas } from '@kubb/adapter-oas'
 import { Hookable, createKubb } from '@kubb/core'
-import { parserTs } from '@kubb/parser-ts'
 import { pluginAxios } from '@kubb/plugin-axios'
 import { pluginBarrel } from '@kubb/plugin-barrel'
 import { pluginFetch } from '@kubb/plugin-fetch'
@@ -27,7 +26,6 @@ async function generate(clientPlugin: unknown, input: string) {
       input: `../../schemas/3.0.x/${input}`,
       output: { path: output, barrel: { type: 'named' } },
       adapter: adapterOas({ validate: false }),
-      parsers: [parserTs()],
       storage: fsStorage(),
       plugins: [pluginBarrel(), pluginTs({ output: { path: './types', barrel: { type: 'named' } } }), clientPlugin],
     } as Config,
