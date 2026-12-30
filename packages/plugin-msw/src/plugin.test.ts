@@ -24,7 +24,8 @@ describe('pluginMsw setup', () => {
       input: {},
       adapter,
       output: { path: './gen', write: false },
-      plugins: [pluginTs(), pluginMsw({ handlers: true })],
+      // Kubb v6 writes a barrel for a plugin unless its `output.barrel` is `false`.
+      plugins: [pluginTs(), pluginMsw({ handlers: true, output: { path: 'handlers', barrel: false } })],
     }).generate({ throwOnError: true })
 
     const handlers = files.filter((file) => path.basename(path.dirname(file.path)) === 'handlers')

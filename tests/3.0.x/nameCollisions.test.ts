@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
 import { createKubb, type UserConfig } from '@kubb/core'
+import { pluginBarrel } from '@kubb/plugin-barrel'
 import { pluginClient } from '@kubb/plugin-client'
 import { pluginCypress } from '@kubb/plugin-cypress'
 import { pluginFaker } from '@kubb/plugin-faker'
@@ -90,6 +91,8 @@ describe(`name collisions ${version}`, () => {
       // `start.ts` (relative to `root`) stays the same between runs.
       root: tmpDir,
       input: path.resolve(__dirname, config.input as string),
+      // `defineConfig` adds the barrels on Kubb v5, and Kubb v6 always writes them.
+      plugins: [...(config.plugins ?? []), pluginBarrel()],
       output: {
         ...config.output,
         path: output,

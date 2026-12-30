@@ -28,7 +28,8 @@ async function buildWith(options: PluginTsOptions) {
     input: {},
     adapter: createMockedAdapter({ parse: async () => ({ node, document: null }) }),
     output: { path: './gen', write: false },
-    plugins: [pluginTs(options), reader()],
+    // Kubb v6 writes a barrel for a plugin unless its `output.barrel` is `false`.
+    plugins: [pluginTs({ output: { path: 'types', barrel: false }, ...options } as PluginTsOptions), reader()],
   }).generate({ throwOnError: true })
 
   return { options: resolved, files: files.map((file) => path.basename(file.path)) }

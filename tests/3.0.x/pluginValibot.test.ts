@@ -26,7 +26,7 @@ const configs: Array<{ name: string; config: UserConfig }> = [
     config: {
       ...base,
       output: { path: './gen' },
-      plugins: [pluginValibot({ inferred: true, include: [{ type: 'tag', pattern: 'store' }] })],
+      plugins: [pluginValibot({ output: { path: './valibot', barrel: false }, inferred: true, include: [{ type: 'tag', pattern: 'store' }] })],
     },
   },
   {
