@@ -1,5 +1,45 @@
 # @kubb/plugin-axios
 
+## 6.10.4
+
+### Patch Changes
+
+- [#1808](https://github.com/kubb-labs/plugins/pull/1808) [`84ce4e4`](https://github.com/kubb-labs/plugins/commit/84ce4e4c1dbb9b4e58940332c4036cff703ae0bd) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Send each multipart part with the `encoding.contentType` of its property, such as `text/csv`, not only JSON parts.
+  
+  - Labels every item of an array, and a `Blob` or `File` without a type of its own.
+  - Sends plain fields for a list of types or a wildcard, and for text with `text/plain`.
+  
+  ```diff
+  - Content-Disposition: form-data; name="rows"
+  + Content-Disposition: form-data; name="rows"; filename="blob"
+  + Content-Type: text/csv
+  ```
+
+- [#1808](https://github.com/kubb-labs/plugins/pull/1808) [`84ce4e4`](https://github.com/kubb-labs/plugins/commit/84ce4e4c1dbb9b4e58940332c4036cff703ae0bd) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Re-export `sse.ts` from `.kubb/client.ts` with the extension that `output.extension` sets.
+  
+  - Type-checks without `allowImportingTsExtensions` when the spec has an event stream.
+  
+  ```diff
+  - export * from './sse.ts'
+  + export * from './sse'
+  ```
+
+- [#1808](https://github.com/kubb-labs/plugins/pull/1808) [`84ce4e4`](https://github.com/kubb-labs/plugins/commit/84ce4e4c1dbb9b4e58940332c4036cff703ae0bd) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Type-check the generated client with TypeScript 5.0 to 5.5, which reported errors in `.kubb/core.ts` and `.kubb/sse.ts`.
+
+- [#1806](https://github.com/kubb-labs/plugins/pull/1806) [`f4eb6c1`](https://github.com/kubb-labs/plugins/commit/f4eb6c18d5c87428347d395ffca22e1354421f82) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Run the same release on Kubb v5 and on the v6 beta, from `6.0.0-beta.1`.
+  
+  - The generated code is the same.
+  - A plugin now uses the Kubb version of your project instead of installing its own. With npm, pnpm, Yarn, and Bun you install nothing extra.
+  - A project that only uses `@kubb/core` still does not install `kubb`.
+  - With Yarn Plug'n'Play, add `@kubb/ast`, `@kubb/kit`, and `@kubb/renderer-jsx` to your project, in the same version as Kubb.
+  - In a pnpm monorepo that has both Kubb v5 and v6, add `@kubb/kit` and `@kubb/renderer-jsx` to each package that uses Kubb. Without them, the v5 packages generate no files.
+  
+  ```bash
+  npm install kubb@beta @kubb/plugin-ts@latest
+  ```
+- Updated dependencies [[`84ce4e4`](https://github.com/kubb-labs/plugins/commit/84ce4e4c1dbb9b4e58940332c4036cff703ae0bd), [`84ce4e4`](https://github.com/kubb-labs/plugins/commit/84ce4e4c1dbb9b4e58940332c4036cff703ae0bd), [`84ce4e4`](https://github.com/kubb-labs/plugins/commit/84ce4e4c1dbb9b4e58940332c4036cff703ae0bd), [`f4eb6c1`](https://github.com/kubb-labs/plugins/commit/f4eb6c18d5c87428347d395ffca22e1354421f82)]:
+  - @kubb/plugin-client@6.9.5
+
 ## 6.10.3
 
 ### Patch Changes
