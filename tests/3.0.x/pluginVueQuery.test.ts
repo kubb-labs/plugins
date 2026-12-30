@@ -11,6 +11,7 @@ import { pluginKy } from '@kubb/plugin-ky'
 import { pluginTs } from '@kubb/plugin-ts'
 import { pluginVueQuery } from '@kubb/plugin-vue-query'
 import { describe, expect, test } from 'vitest'
+import { generateOptions } from './generateOptions.ts'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -155,7 +156,7 @@ describe(`plugin-vue-query options ${version}`, () => {
         ...config.output,
         path: output,
       },
-    }).generate({ lockfile: false })
+    }).generate(generateOptions)
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 

@@ -9,6 +9,7 @@ import { type Config, Diagnostics } from 'kubb/kit'
 import { pluginTs } from '@kubb/plugin-ts'
 import { pluginZod } from '@kubb/plugin-zod'
 import { describe, expect, test } from 'vitest'
+import { generateOptions } from './generateOptions.ts'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -336,7 +337,7 @@ describe(`Main OpenAPI ${version}`, () => {
         ...config.output,
         path: output,
       },
-    } as unknown as Config).generate({ lockfile: false })
+    } as unknown as Config).generate(generateOptions)
 
     expect(files.length).toBeGreaterThan(1)
     expect(Diagnostics.hasError(diagnostics)).toBe(false)

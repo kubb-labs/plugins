@@ -14,6 +14,7 @@ import { pluginTs } from '@kubb/plugin-ts'
 import { pluginVueQuery } from '@kubb/plugin-vue-query'
 import { type PrinterZodNodes, pluginZod } from '@kubb/plugin-zod'
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest'
+import { generateOptions } from './generateOptions.ts'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -64,7 +65,7 @@ async function loadClient(
     output: { path: output, barrel: false },
     adapter: adapterOas({ validate: false, ...adapter }),
     plugins,
-  } as Config).generate({ lockfile: false })
+  } as Config).generate(generateOptions)
   expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
   const requests: Array<ResolvedRequest> = []

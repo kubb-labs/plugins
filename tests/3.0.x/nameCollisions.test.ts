@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
 import { createKubb, type UserConfig } from '@kubb/core'
-import { pluginBarrel } from '@kubb/plugin-barrel'
 import { pluginClient } from '@kubb/plugin-client'
 import { pluginCypress } from '@kubb/plugin-cypress'
 import { pluginFaker } from '@kubb/plugin-faker'
@@ -17,8 +16,10 @@ import { pluginSwr } from '@kubb/plugin-swr'
 import { pluginTs, resolverTs } from '@kubb/plugin-ts'
 import { pluginVueQuery } from '@kubb/plugin-vue-query'
 import { pluginZod } from '@kubb/plugin-zod'
+import { defineConfig } from 'kubb/config'
 import { Diagnostics, type Plugin } from 'kubb/kit'
 import { describe, expect, test } from 'vitest'
+import { generateOptions } from './generateOptions.ts'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -85,19 +86,20 @@ describe(`name collisions ${version}`, () => {
   test.each(configs)('config testing with config as $name', async ({ name, config }) => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-${name}-`))
     const output = path.join(tmpDir, name)
-    const { files, diagnostics } = await createKubb({
-      ...config,
-      // Root the build in the temp dir, as in a real project, so the `.mcp.json` path to
-      // `start.ts` (relative to `root`) stays the same between runs.
-      root: tmpDir,
-      input: path.resolve(__dirname, config.input as string),
-      // `defineConfig` adds the barrels on Kubb v5, and Kubb v6 always writes them.
-      plugins: [...(config.plugins ?? []), pluginBarrel()],
-      output: {
-        ...config.output,
-        path: output,
-      },
-    }).generate({ lockfile: false })
+    const { files, diagnostics } = await createKubb(
+      // `defineConfig` adds the barrel plugin on Kubb v5. Kubb v6 writes the barrels itself.
+      defineConfig({
+        ...config,
+        // Root the build in the temp dir, as in a real project, so the `.mcp.json` path to
+        // `start.ts` (relative to `root`) stays the same between runs.
+        root: tmpDir,
+        input: path.resolve(__dirname, config.input as string),
+        output: {
+          ...config.output,
+          path: output,
+        },
+      }),
+    ).generate(generateOptions)
 
     expect(files.length).toBeGreaterThan(0)
     expect(Diagnostics.hasError(diagnostics)).toBe(false)

@@ -12,6 +12,7 @@ import { pluginMsw } from '@kubb/plugin-msw'
 import { pluginReactQuery } from '@kubb/plugin-react-query'
 import { pluginTs } from '@kubb/plugin-ts'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
+import { generateOptions } from './generateOptions.ts'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const output = path.join(__dirname, `.operation-types-${Date.now()}`)
@@ -31,7 +32,7 @@ describe("pluginTs({ operations: 'inline' }) with its consumers", () => {
         pluginMsw({ output: { path: './msw', barrel: false }, parser: 'faker' }),
         pluginCypress({ output: { path: './cypress', barrel: false } }),
       ],
-    } as Config).generate({ lockfile: false })
+    } as Config).generate(generateOptions)
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
   })
 

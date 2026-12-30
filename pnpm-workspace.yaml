@@ -18,7 +18,6 @@ catalog:
   '@kubb/build': ^5.45.2
   '@kubb/core': ^5.45.2
   '@kubb/kit': ^5.45.2
-  '@kubb/plugin-barrel': ^5.45.2
   '@kubb/renderer-jsx': ^5.45.2
   '@types/node': 26.6.12
   '@types/react': ^19.3.4
@@ -47,7 +46,6 @@ catalogs:
 #  '@kubb/cli': link:../kubb/packages/cli
 #  '@kubb/core': link:../kubb/packages/core
 #  '@kubb/kit': link:../kubb/packages/kit
-#  '@kubb/plugin-barrel': link:../kubb/packages/plugin-barrel
 #  '@kubb/renderer-jsx': link:../kubb/packages/renderer-jsx
 #  '@kubb/schema-json': link:../kubb/packages/schema-json
 #  '@kubb/studio': link:../kubb/packages/studio

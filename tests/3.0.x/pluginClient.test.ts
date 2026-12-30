@@ -8,6 +8,7 @@ import { type Config, Diagnostics } from 'kubb/kit'
 import { pluginClient } from '@kubb/plugin-client'
 import { pluginZod } from '@kubb/plugin-zod'
 import { describe, expect, test } from 'vitest'
+import { generateOptions } from './generateOptions.ts'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -26,7 +27,7 @@ async function generate(name: string, validator: NonNullable<Parameters<typeof p
       pluginZod({ inferred: 'codec', output: { path: './zod', barrel: false } }),
       pluginClient({ importPath: '../api/client', output: { path: './clients', barrel: false }, validator }),
     ],
-  } as Config).generate({ lockfile: false })
+  } as Config).generate(generateOptions)
 
   const putEvent = await fs.readFile(path.join(output, 'clients/putEvent.ts'), 'utf-8')
   await fs.rm(tmpDir, { recursive: true, force: true })

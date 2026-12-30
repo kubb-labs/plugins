@@ -4,7 +4,8 @@ import { parseJson } from './mediaTypes'
 // `idSeen` is set once the stream sends an `id`, even an empty one that clears the ID.
 type Cursor = { lastEventId: string; idSeen?: boolean }
 
-async function* readBytes(stream: ReadableStream<Uint8Array> | AsyncIterable<Uint8Array>): AsyncGenerator<Uint8Array> {
+// `undefined` as the type sent to `next` lets `yield*` delegate to a plain iterable in TypeScript before 5.6.
+async function* readBytes(stream: ReadableStream<Uint8Array> | AsyncIterable<Uint8Array>): AsyncGenerator<Uint8Array, void, undefined> {
   if (!('getReader' in stream)) {
     yield* stream
     return
@@ -50,14 +51,19 @@ function parseData<TData>(raw: string, event: string, rawData?: boolean | Array<
 }
 
 type EventStreamInput = ReadableStream<Uint8Array> | AsyncIterable<Uint8Array>
+type EventStreamSource = Pick<EventStreamOptions, 'maxEventSize' | 'terminator' | 'rawData'> & { stream: EventStreamInput; cursor?: Cursor | undefined }
 
 /**
  * Parses a `text/event-stream` body into events, as the WHATWG spec does. Break the loop to cancel the stream.
  */
-export async function* parseEventStream<TData = unknown>(
-  input: EventStreamInput | (Pick<EventStreamOptions, 'maxEventSize' | 'terminator' | 'rawData'> & { stream: EventStreamInput; cursor?: Cursor | undefined }),
-): AsyncGenerator<ServerSentEvent<TData>> {
-  const { stream, maxEventSize = 16 * 1024 * 1024, terminator, rawData, cursor = { lastEventId: '' } } = isStreamBody(input) ? { stream: input } : input
+export async function* parseEventStream<TData = unknown>(input: EventStreamInput | EventStreamSource): AsyncGenerator<ServerSentEvent<TData>> {
+  const {
+    stream,
+    maxEventSize = 16 * 1024 * 1024,
+    terminator,
+    rawData,
+    cursor = { lastEventId: '' },
+  }: EventStreamSource = isStreamBody(input) ? { stream: input } : input
   const tooLarge = `Server-sent event exceeds maxEventSize of ${maxEventSize} characters`
   let type = ''
   let data: Array<string> = []
@@ -131,7 +137,7 @@ export async function* parseJsonLines<TData = unknown>({
   terminator,
 }: Pick<EventStreamOptions, 'maxEventSize' | 'terminator'> & { stream: EventStreamInput }): AsyncGenerator<TData> {
   const tooLarge = `JSON line exceeds maxEventSize of ${maxEventSize} characters`
-  async function* lines(): AsyncGenerator<string> {
+  async function* lines(): AsyncGenerator<string, void, undefined> {
     let last = ''
     for await (const chunk of readLines(stream)) {
       yield* chunk.lines
@@ -171,7 +177,7 @@ export const eventStream: MediaType = {
       const source = current
       let failure: unknown
       // Keeps the error of a failed read, which tells a dropped connection from an error of the parser or of `transform`.
-      async function* bytes(): AsyncGenerator<Uint8Array> {
+      async function* bytes(): AsyncGenerator<Uint8Array, void, undefined> {
         try {
           yield* readBytes(source)
         } catch (error) {
