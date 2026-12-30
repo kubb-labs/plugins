@@ -6,7 +6,7 @@ import type { PluginReactQuery } from '../types.ts'
 import { hookOptionsOperations } from './hookOptions.tsx'
 import { resolverClient } from '@kubb/plugin-client'
 import type { ClientResolvedOptions } from '@kubb/plugin-client'
-import { createMockedAdapter, createMockedPlugin, createMultiPluginDriver, renderTemplate, testConfig } from '#mocks'
+import { createMockedAdapter, createMockedPlugin, createMultiPluginDriver, rawSources, renderTemplate, testConfig } from '#mocks'
 
 function createOptions(overrides: Partial<PluginReactQuery['resolvedOptions']> = {}): PluginReactQuery['resolvedOptions'] {
   return {
@@ -52,7 +52,7 @@ async function renderHookOptionsSource(options: PluginReactQuery['resolvedOption
     resolver: resolverReactQuery,
   })
 
-  return driver.fileManager.files.flatMap((file) => file.sources.flatMap((source) => ast.node.getText(source.nodes ?? []))).join('\n')
+  return rawSources(driver.fileManager.files).join('\n')
 }
 
 describe('hookOptionsGenerator operations', () => {
