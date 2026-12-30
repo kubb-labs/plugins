@@ -217,7 +217,7 @@ function createMockedPluginContext<TOptions extends PluginType>(opts: RenderTemp
   } as unknown as Omit<TemplateContext<TOptions>, 'printer'>
 }
 
-type Visitor = Record<'start' | 'end', (visitContext: unknown) => Promise<void> | void>
+type Visitor = Record<'start' | 'end', (visitContext: unknown) => unknown>
 
 /**
  * Runs `render` as a template of `ctx.plugin` through kit's own visitor, so it gets the `ctx` and the JSX rendering of a
@@ -252,11 +252,15 @@ async function renderInBuild({
   const { hooks } = plugin as unknown as { hooks: Record<string, Visitor['start']> }
   const start = returned?.visitor?.start ?? hooks['kubb:plugin:visit:start']!
   const end = returned?.visitor?.end ?? hooks['kubb:plugin:visit:end']!
-  const visitContext = { hooks: noHooks, dispatch: () => {}, ...ctx }
-  await start(visitContext)
+  const visitContext = { hooks: noHooks, dispatch: (_options: { result: Array<ast.FileNode> }) => {}, ...ctx }
+  // Kit on v5 hands its files to `ctx.dispatch`. Kit on v6 returns them from each step of the visitor.
+  const collect = (result: unknown) => {
+    if (Array.isArray(result)) visitContext.dispatch({ result })
+  }
+  collect(await start(visitContext))
   // Without registered templates, kit on v5 takes the plugin for one that also writes schema files.
   ctx.memo.set(`${name}:templates`, undefined)
-  await end(visitContext)
+  collect(await end(visitContext))
 }
 
 /**
