@@ -88,16 +88,20 @@
     "@kubb/kit": "catalog:",
     "@kubb/plugin-client": "workspace:*",
     "@kubb/renderer-jsx": "catalog:",
-    "@tanstack/react-query": "^5.108.9"
+    "@tanstack/react-query": "^5.108.9",
+    "kubb": "catalog:"
   },
   "peerDependencies": {
-    "@kubb/ast": "catalog:peers",
     "@kubb/kit": "catalog:peers",
     "@kubb/renderer-jsx": "catalog:peers",
-    "@tanstack/react-query": "^5.82.0"
+    "@tanstack/react-query": "^5.82.0",
+    "kubb": "catalog:peers"
   },
   "peerDependenciesMeta": {
     "@tanstack/react-query": {
+      "optional": true
+    },
+    "kubb": {
       "optional": true
     }
   },

@@ -79,20 +79,24 @@
     "@kubb/plugin-valibot": "workspace:^",
     "@kubb/plugin-zod": "workspace:^",
     "@kubb/renderer-jsx": "catalog:",
+    "kubb": "catalog:",
     "typescript": "catalog:"
   },
   "peerDependencies": {
-    "@kubb/ast": "catalog:peers",
     "@kubb/kit": "catalog:peers",
     "@kubb/plugin-valibot": "workspace:^",
     "@kubb/plugin-zod": "workspace:^",
-    "@kubb/renderer-jsx": "catalog:peers"
+    "@kubb/renderer-jsx": "catalog:peers",
+    "kubb": "catalog:peers"
   },
   "peerDependenciesMeta": {
     "@kubb/plugin-valibot": {
       "optional": true
     },
     "@kubb/plugin-zod": {
+      "optional": true
+    },
+    "kubb": {
       "optional": true
     }
   },

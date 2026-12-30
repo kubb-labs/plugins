@@ -85,15 +85,19 @@
     "@kubb/kit": "catalog:",
     "@kubb/plugin-client": "workspace:*",
     "@kubb/renderer-jsx": "catalog:",
+    "kubb": "catalog:",
     "swr": "^2.5.1"
   },
   "peerDependencies": {
-    "@kubb/ast": "catalog:peers",
     "@kubb/kit": "catalog:peers",
     "@kubb/renderer-jsx": "catalog:peers",
+    "kubb": "catalog:peers",
     "swr": "^2.2.0"
   },
   "peerDependenciesMeta": {
+    "kubb": {
+      "optional": true
+    },
     "swr": {
       "optional": true
     }

@@ -82,17 +82,21 @@
     "@kubb/ast": "catalog:",
     "@kubb/kit": "catalog:",
     "@kubb/renderer-jsx": "catalog:",
+    "kubb": "catalog:",
     "typescript": "catalog:"
   },
   "peerDependencies": {
-    "@kubb/ast": "catalog:peers",
     "@kubb/kit": "catalog:peers",
     "@kubb/renderer-jsx": "catalog:peers",
     "@typescript/typescript6": "^6.0.2",
+    "kubb": "catalog:peers",
     "typescript": ">=5.0.0"
   },
   "peerDependenciesMeta": {
     "@typescript/typescript6": {
+      "optional": true
+    },
+    "kubb": {
       "optional": true
     },
     "typescript": {

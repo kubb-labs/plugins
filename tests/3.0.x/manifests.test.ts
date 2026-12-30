@@ -33,25 +33,28 @@ const rows = plugins.flatMap(({ manifest, pkg }) =>
 )
 
 // Optional peers a project keeps in `devDependencies`, or that the generated code never imports
-const notRuntime = new Set(['@faker-js/faker', 'cypress', 'msw', 'typescript', '@typescript/typescript6'])
+const notRuntime = new Set(['@faker-js/faker', 'cypress', 'kubb', 'msw', 'typescript', '@typescript/typescript6'])
 
 describe('Kubb version range', () => {
   const workspace = readFileSync(new URL('../../pnpm-workspace.yaml', import.meta.url), 'utf8')
   // The `catalog` entry this repository installs, then the `peers` entry the plugins publish.
   const [installedRange, peerRange] = [...workspace.matchAll(/^ +'@kubb\/kit': (.+)$/gm)].map((match) => match[1]!)
-  const kubbPackages = ['@kubb/ast', '@kubb/kit', '@kubb/renderer-jsx']
+  const kubbPackages = ['@kubb/kit', '@kubb/renderer-jsx', 'kubb']
 
   test('publishes one range that covers the installed Kubb', () => {
-    expect(kubbPackages.map((name) => workspace.includes(`    '${name}': ${peerRange}\n`))).toStrictEqual([true, true, true])
+    expect(kubbPackages.map((name) => workspace.replaceAll("'", '').includes(`    ${name}: ${peerRange}\n`))).toStrictEqual([true, true, true])
     expect(isRangeSubset(installedRange!, peerRange!)).toBe(true)
   })
 
   test.each(plugins)('$manifest.name runs on the Kubb version of the project', ({ manifest, pkg }) => {
     expect(manifest.compatibility.kubb).toBe(peerRange)
-    expect(pkg.peerDependencies?.['@kubb/kit']).toBe('catalog:peers')
+    expect(pkg.peerDependencies).toHaveProperty(['@kubb/kit'])
+    expect(kubbPackages.filter((name) => pkg.peerDependencies?.[name] && pkg.peerDependencies[name] !== 'catalog:peers')).toStrictEqual([])
     // A dependency can install the other Kubb major inside the plugin
     expect(kubbPackages.filter((name) => pkg.dependencies?.[name])).toStrictEqual([])
-    expect(pkg.peerDependencies?.kubb).toBeUndefined()
+    // A required peer installs the CLI, Studio and the bundler integrations in a project that only uses `@kubb/core`
+    expect(pkg.peerDependencies).toHaveProperty('kubb')
+    expect(pkg.peerDependenciesMeta?.kubb?.optional).toBe(true)
   })
 })
 

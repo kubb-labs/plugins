@@ -81,15 +81,19 @@
     "@kubb/kit": "catalog:",
     "@kubb/plugin-ts": "workspace:^",
     "@kubb/renderer-jsx": "catalog:",
+    "kubb": "catalog:",
     "zod": "^4.6.7"
   },
   "peerDependencies": {
-    "@kubb/ast": "catalog:peers",
     "@kubb/kit": "catalog:peers",
     "@kubb/renderer-jsx": "catalog:peers",
+    "kubb": "catalog:peers",
     "zod": "^4.0.0"
   },
   "peerDependenciesMeta": {
+    "kubb": {
+      "optional": true
+    },
     "zod": {
       "optional": true
     }

@@ -91,17 +91,21 @@
     "@kubb/plugin-client": "workspace:*",
     "@kubb/renderer-jsx": "catalog:",
     "@tanstack/vue-query": "^5.108.9",
+    "kubb": "catalog:",
     "vue": "^3.5.48"
   },
   "peerDependencies": {
-    "@kubb/ast": "catalog:peers",
     "@kubb/kit": "catalog:peers",
     "@kubb/renderer-jsx": "catalog:peers",
     "@tanstack/vue-query": "^5.41.0",
+    "kubb": "catalog:peers",
     "vue": ">=3.3.0"
   },
   "peerDependenciesMeta": {
     "@tanstack/vue-query": {
+      "optional": true
+    },
+    "kubb": {
       "optional": true
     },
     "vue": {

@@ -84,16 +84,20 @@
     "@internals/utils": "workspace:*",
     "@kubb/ast": "catalog:",
     "@kubb/kit": "catalog:",
-    "@kubb/renderer-jsx": "catalog:"
+    "@kubb/renderer-jsx": "catalog:",
+    "kubb": "catalog:"
   },
   "peerDependencies": {
     "@faker-js/faker": "^10.0.0",
-    "@kubb/ast": "catalog:peers",
     "@kubb/kit": "catalog:peers",
-    "@kubb/renderer-jsx": "catalog:peers"
+    "@kubb/renderer-jsx": "catalog:peers",
+    "kubb": "catalog:peers"
   },
   "peerDependenciesMeta": {
     "@faker-js/faker": {
+      "optional": true
+    },
+    "kubb": {
       "optional": true
     }
   },

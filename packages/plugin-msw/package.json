@@ -86,15 +86,19 @@
     "@kubb/ast": "catalog:",
     "@kubb/kit": "catalog:",
     "@kubb/renderer-jsx": "catalog:",
+    "kubb": "catalog:",
     "msw": "^3.0.13"
   },
   "peerDependencies": {
-    "@kubb/ast": "catalog:peers",
     "@kubb/kit": "catalog:peers",
     "@kubb/renderer-jsx": "catalog:peers",
+    "kubb": "catalog:peers",
     "msw": "^3.0.0"
   },
   "peerDependenciesMeta": {
+    "kubb": {
+      "optional": true
+    },
     "msw": {
       "optional": true
     }

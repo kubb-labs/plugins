@@ -92,14 +92,19 @@
   "devDependencies": {
     "@kubb/kit": "catalog:",
     "axios": "^1.23.0",
+    "kubb": "catalog:",
     "typescript": "catalog:"
   },
   "peerDependencies": {
     "@kubb/kit": "catalog:peers",
-    "axios": "^1.20.0"
+    "axios": "^1.20.0",
+    "kubb": "catalog:peers"
   },
   "peerDependenciesMeta": {
     "axios": {
+      "optional": true
+    },
+    "kubb": {
       "optional": true
     }
   },

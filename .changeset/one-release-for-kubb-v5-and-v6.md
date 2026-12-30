@@ -19,8 +19,9 @@
 Run the same release on Kubb v5 and on the v6 beta, from `6.0.0-beta.1`.
 
 - The generated code is the same.
-- `@kubb/ast`, `@kubb/kit`, and `@kubb/renderer-jsx` are now peer dependencies, so a plugin always runs on the Kubb version of your project. The `kubb` package brings them along.
-- With Yarn Plug'n'Play, add the three packages to your project yourself, in the same version as `kubb`.
+- `@kubb/kit` and `@kubb/renderer-jsx` are now peer dependencies, so a plugin always runs on the Kubb version of your project. `kubb` and `@kubb/adapter-oas` bring them along, so you install nothing extra. Yarn can warn about an unmet peer, which you can ignore.
+- `kubb` is an optional peer. A project that only uses `@kubb/core` still does not install it.
+- With Yarn Plug'n'Play, add `@kubb/ast`, `@kubb/kit`, and `@kubb/renderer-jsx` to your project yourself, in the same version as Kubb.
 
 ```bash
 npm install kubb@beta @kubb/plugin-ts@latest

@@ -81,15 +81,19 @@
     "@kubb/kit": "catalog:",
     "@kubb/plugin-ts": "workspace:^",
     "@kubb/renderer-jsx": "catalog:",
+    "kubb": "catalog:",
     "valibot": "^1.6.0"
   },
   "peerDependencies": {
-    "@kubb/ast": "catalog:peers",
     "@kubb/kit": "catalog:peers",
     "@kubb/renderer-jsx": "catalog:peers",
+    "kubb": "catalog:peers",
     "valibot": "^1.2.0"
   },
   "peerDependenciesMeta": {
+    "kubb": {
+      "optional": true
+    },
     "valibot": {
       "optional": true
     }
