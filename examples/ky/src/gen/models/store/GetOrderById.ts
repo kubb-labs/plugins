@@ -46,6 +46,6 @@ export type GetOrderByIdResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type GetOrderByIdResponse = GetOrderByIdStatus200

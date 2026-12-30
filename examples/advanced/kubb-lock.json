@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "inputs": {
     "gen": {
-      "hash": "29a225f83d0bdce797597e50aed59b51d80ae66d706cb3b28bc8492197763f0f",
+      "hash": "322ac0fad0fa277443dc29474d018d8e49f7d19f40f3511aa4b69b804a2ac2bc",
       "sources": ["petStore.yaml"]
     }
   },
@@ -12,24 +12,24 @@
       "output": "5c6028d46a485a3879bfb45bb16a3b9ff98b2a7f59e3fa1917542562a0425b34"
     },
     "src/gen/.kubb/client.ts": {
-      "source": "e43c099a4f1ea7cd572e63b87004304b50313ef350d7354e200c616baf27ec56",
-      "output": "0c2ba59d8c480dc77c4d46a97ce48fe427e4471a327e64a617198bf9d15714a0"
+      "source": "3968c960d80cad2fed860435067a9f13d6b6bea4e528fefd808127f4747909e1",
+      "output": "e8263f02c4d66543def5dc7356ad54ebcb7517ff747bace6f95af222056f0656"
     },
     "src/gen/.kubb/config.ts": {
       "source": "04a6618939c9ad7a70afee35a2a00bb1bb6c2e6a803f45dbf2b24bc4ca7ee8e9",
       "output": "321647726e8e21650aeb2ea1faf7538d43ef31e5b687f8a10824d583ea0983ea"
     },
     "src/gen/.kubb/core.ts": {
-      "source": "001a847e9dad159a8a5315a070d266fd36bf81c1ef0c6c224e2511749c21bbfb",
-      "output": "a2867e33509d7cebf8bbdada542ea2957191236b4691d32d978ac86821a95f08"
+      "source": "ee6981ff6ba4d0e18f39b991d840c385e50fea2d8420d7ce463a8fb9fef3b9ca",
+      "output": "c0456fcb4c520b9cf1340ba9b73ac7cf59184846e4d2b6d5bae53406d6814615"
     },
     "src/gen/.kubb/mediaTypes.ts": {
       "source": "ed4fdd9e186fd29aec0cc3593907b3078ee272ab2e2359fa541353df5b200fb8",
       "output": "9f8a79be36149d25306b1826e4d63a286120cd01738df97c9de6a7126e45be1c"
     },
     "src/gen/.kubb/mediaTypes/formData.ts": {
-      "source": "8ee15bf131d3906392b10aa5563c5de1809ab580025859845dc688927b9badb1",
-      "output": "28ae00f43282c06dc7c645126aa119f8ce4aa3862873ccf7f290a3c48a5ba7b5"
+      "source": "8787b382270d5736f6fb267e23c379a237b0e33850a05836a010b3ab6677bf65",
+      "output": "b37d830026cc37fceec8e2bbba6309945c7277e6ee7804d6b5efb846cacfe084"
     },
     "src/gen/.kubb/mediaTypes/urlencoded.ts": {
       "source": "2981bf261cc96f8150c33b523734c8cadba7af8aac071194ff9f4a5679cf3f73",
@@ -64,8 +64,8 @@
       "output": "f3156aebf53f3f835ea89e88a1f6c4d36e7d97cb7de5b25d144a3958e642f2a5"
     },
     "src/gen/.kubb/sse.ts": {
-      "source": "6c6ab833c21af80c906353bde4644c731e531dd042ad3772ca6d76adf465f838",
-      "output": "0c17a28aa43560905bc6adc6982626de75bab6b9f6d4df913c48c7236dffe7c7"
+      "source": "1a3de0198565d8bfdc94a35e907c249db4a80041f3708f3cb78999185b7cc9b5",
+      "output": "af81847ddc320fb9d6a0729b5b8ea2629fe02cd950a7dcd74ae0ec90b231d8c6"
     },
     "src/gen/.kubb/standardSchema.ts": {
       "source": "54dc00c98eff1279aae087236d94e8389737176a3b655d0548ca58f90b20ddda",

@@ -368,7 +368,7 @@ export interface UpdatePetResponses {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type UpdatePetResponse = UpdatePetStatus200
 
@@ -452,7 +452,7 @@ export interface AddPetResponses {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type AddPetResponse = AddPetStatus200
 
@@ -493,7 +493,7 @@ export interface FindPetsByStatusResponses {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type FindPetsByStatusResponse = FindPetsByStatusStatus200
 
@@ -541,7 +541,7 @@ export interface FindPetsByTagsResponses {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type FindPetsByTagsResponse = FindPetsByTagsStatus200
 
@@ -586,7 +586,7 @@ export interface GetPetByIdResponses {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type GetPetByIdResponse = GetPetByIdStatus200
 
@@ -658,7 +658,7 @@ export interface DeletePetResponses {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type DeletePetResponse = DeletePetStatus200
 
@@ -697,7 +697,7 @@ export interface UploadFileResponses {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type UploadFileResponse = UploadFileStatus200
 
@@ -717,7 +717,7 @@ export interface GetInventoryResponses {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type GetInventoryResponse = GetInventoryStatus200
 
@@ -777,7 +777,7 @@ export interface PlaceOrderResponses {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type PlaceOrderResponse = PlaceOrderStatus200
 
@@ -834,7 +834,7 @@ export interface PlaceOrderPatchResponses {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type PlaceOrderPatchResponse = PlaceOrderPatchStatus200
 
@@ -879,7 +879,7 @@ export interface GetOrderByIdResponses {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type GetOrderByIdResponse = GetOrderByIdStatus200
 
@@ -962,7 +962,7 @@ export interface ListPaymentsResponses {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type ListPaymentsResponse = ListPaymentsStatus2xx
 
@@ -990,7 +990,7 @@ export interface CreatePaymentResponses {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type CreatePaymentResponse = CreatePaymentStatus201
 
@@ -1010,7 +1010,7 @@ export interface CreatePaymentBatchResponses {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type CreatePaymentBatchResponse = CreatePaymentBatchStatus204
 
@@ -1036,6 +1036,6 @@ export interface GetPaymentByIdResponses {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type GetPaymentByIdResponse = GetPaymentByIdStatus200

@@ -4,6 +4,7 @@ import type { AxiosRequestConfig, AxiosResponse, AxiosInstance } from 'axios'
 import { defaultConfig } from './config'
 import { createClientCore, createLazyClient, getHeader } from './core'
 export * from './core'
+export * from './sse'
 
 /**
  * The native request and response that every result and error carries.
@@ -227,4 +228,3 @@ export const securitySchemes = {
     metadataUrl: 'https://petstore3.swagger.io/.well-known/oauth-authorization-server',
   },
 } as const
-export * from './sse.ts'
