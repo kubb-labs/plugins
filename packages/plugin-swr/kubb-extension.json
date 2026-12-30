@@ -18,7 +18,6 @@
     }
   ],
   "optionalDependencies": ["plugin-ts", "plugin-zod"],
-  "requires": ["types"],
   "runtimeDependencies": {
     "swr": "^2.2.0"
   },

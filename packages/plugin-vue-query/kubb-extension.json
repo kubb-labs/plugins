@@ -18,7 +18,6 @@
     }
   ],
   "optionalDependencies": ["plugin-ts", "plugin-zod"],
-  "requires": ["types"],
   "runtimeDependencies": {
     "@tanstack/vue-query": "^5.41.0",
     "vue": "^3.3.0"
