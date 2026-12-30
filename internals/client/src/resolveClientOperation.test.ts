@@ -26,16 +26,19 @@ function createContext(pluginOptions: Record<string, unknown> | undefined, resol
       throw new Diagnostics.Error({ code: Diagnostics.code.pluginNotFound, severity: 'error', message: `Plugin "${name}" not found` })
     return { options: pluginOptions }
   }
-  return createTemplateContext({
-    root: '/root',
-    memo: createTestMemo(),
-    schemas: [],
-    config: { output: { path: '.' } },
-    meta: {},
-    plugin: { name: 'plugin-react-query', options: { output: { path: '.' } } },
-    getResolver: (name: string) => (name === 'plugin-react-query' ? ownResolver : resolver),
-    requirePlugin,
-  } as Parameters<typeof createTemplateContext>[0])
+  return createTemplateContext(
+    {
+      root: '/root',
+      memo: createTestMemo(),
+      schemas: [],
+      config: { output: { path: '.' } },
+      meta: {},
+      plugin: { name: 'plugin-react-query', options: { output: { path: '.' } } },
+      getResolver: (name: string) => (name === 'plugin-react-query' ? ownResolver : resolver),
+      requirePlugin,
+    } as Parameters<typeof createTemplateContext>[0],
+    ['plugin-axios', 'plugin-fetch'],
+  )
 }
 
 const run = (ctx: object, node: ast.OperationNode, pluginName = 'plugin-axios') => resolveClientOperation({ ctx: ctx as never, node, pluginName })

@@ -219,19 +219,139 @@ function createMockedPluginContext<TOptions extends PluginType>(opts: RenderTemp
 
 type Visitor = Record<'start' | 'end', (visitContext: unknown) => unknown>
 
-/**
- * Runs `render` as a template of `ctx.plugin` through kit's own visitor, so it gets the `ctx` and the JSX rendering of a
- * build on every Kubb version. `ctx` is what core passes to the visitor, with kit's `getResolver`.
- */
-async function renderInBuild({
-  ctx,
-  printer,
-  render,
-}: {
-  ctx: { plugin: { name: string }; memo: Memo; getResolver?: (name: string) => unknown }
+type RenderInBuildOptions = {
+  ctx: { plugin: { name: string; options?: object }; memo: Memo; resolver?: unknown; getResolver?: (name: string) => unknown }
   printer?: PrinterFactory
   render: (ctx: TemplateContext) => ReturnType<Template['render']>
-}): Promise<void> {
+}
+
+// The members core defines on the context of a plugin itself. They read the plugins of the build, so a test cannot replace them.
+const coreMembers = new Set(['plugin', 'getResolver', 'resolver', 'options', 'from', 'file', 'printer'])
+
+type BuildPlugin = { name: string; options: object; resolver?: unknown }
+
+/**
+ * Runs `render` in a build of Kubb v6, where core runs the templates. The build has the plugin under test and one empty
+ * plugin for every other name the test reads, and its context gets the members of `ctx`.
+ */
+async function renderInCoreBuild({ ctx, printer, render }: RenderInBuildOptions, others: Array<string> = []): Promise<void> {
+  const { name } = ctx.plugin
+  const missing = new Set<string>()
+  const failures: Array<unknown> = []
+  const paths = new Set<string>()
+  const files: Array<ast.FileNode> = []
+  const rendered = new AbortController()
+
+  // Core builds the printer before the first `render`, so this is the first place that has the context of the build.
+  const withMocks = (real: TemplateContext) => {
+    const plugins = real.plugins as unknown as Array<BuildPlugin>
+    const requirePlugin = (ctx as { requirePlugin?: (name: string) => unknown }).requirePlugin ?? real.requirePlugin
+    const mocks = Object.fromEntries(Object.entries(Object.getOwnPropertyDescriptors(ctx)).filter(([key]) => !coreMembers.has(key)))
+    Object.defineProperties(real, {
+      ...mocks,
+      requirePlugin: {
+        configurable: true,
+        enumerable: true,
+        value(pluginName: string) {
+          const plugin = requirePlugin(pluginName)
+          if (plugins.some((item) => item.name === pluginName)) return plugin
+          // The build has no plugin of that name yet, so it runs again with one.
+          missing.add(pluginName)
+          throw new Error(`"${pluginName}" is not in the build`)
+        },
+      },
+    })
+    for (const plugin of plugins) {
+      const own = plugin.name === name
+      // The resolver and the options under test as they are, where a build would merge them over its defaults.
+      const resolver = (own ? ctx.resolver : undefined) ?? ctx.getResolver?.(plugin.name)
+      if (resolver) plugin.resolver = resolver
+      if (own && ctx.plugin.options) plugin.options = ctx.plugin.options
+    }
+    ;(real.resolver as { setTags?: (tags: unknown) => void }).setTags?.(real.meta.tags)
+  }
+  const attempt = async <T>(run: () => T): Promise<Awaited<T> | undefined> => {
+    try {
+      return await run()
+    } catch (error) {
+      failures.push(error)
+      return undefined
+    }
+  }
+
+  const stub = (pluginName: string) => defineExtension({ kind: 'plugin', meta: { name: pluginName } })()
+  // Kit sets the JSX renderer on every plugin it defines.
+  const { renderer } = stub(name) as { renderer?: (output: unknown) => unknown }
+  const plugin = defineExtension({
+    kind: 'plugin',
+    meta: { name },
+    renderer(output: unknown) {
+      const result = renderer ? renderer(output) : output
+      for (const file of [result].flat() as Array<ast.FileNode | null | undefined>) if (file?.path) paths.add(file.path)
+      return result
+    },
+    setup: () => ({
+      // A printer factory is not async, so its failure is kept here.
+      printer(real) {
+        try {
+          withMocks(real as unknown as TemplateContext)
+          return printer?.(real as never) as never
+        } catch (error) {
+          failures.push(error)
+          return undefined as never
+        }
+      },
+      // Core runs an `Operations` template once, without schemas or operations in the document.
+      templates: [defineTemplate({ kind: 'Operations', render: (_node, real) => attempt(() => render(real as unknown as TemplateContext)) as never })],
+    }),
+  } as Parameters<typeof defineExtension>[0])()
+  // Runs after the plugin under test, so it reads the files as core keeps them, before the build inlines, prints and copies them.
+  const collector = defineExtension({
+    kind: 'plugin',
+    meta: { name: 'plugin-mock-files' },
+    setup: () => ({
+      templates: [
+        defineTemplate({
+          kind: 'Operations',
+          render(_node, real) {
+            for (const filePath of paths) files.push(real.getFile(filePath)!)
+            rendered.abort()
+            return null
+          },
+        }),
+      ],
+    }),
+  })()
+  const config = {
+    root: '.',
+    input: {},
+    output: { path: '.', write: false },
+    adapter: createMockedAdapter(),
+    plugins: [...others.map(stub), plugin, collector],
+  }
+  const result = await createKubb(config as unknown as Config, { signal: rendered.signal })
+    .generate({ throwOnError: false })
+    .catch((error: unknown) => {
+      if (!rendered.signal.aborted) throw error
+      return { diagnostics: [] }
+    })
+  const diagnostics: ReadonlyArray<object> = result.diagnostics
+
+  if (missing.size) return renderInCoreBuild({ ctx, printer, render }, [...others, ...missing])
+  if (failures.length) throw failures[0]
+  const problem = diagnostics.find((diagnostic) => 'severity' in diagnostic && diagnostic.severity === 'error')
+  if (problem) throw new Diagnostics.Error(problem as ConstructorParameters<typeof Diagnostics.Error>[0])
+
+  const { dispatch } = ctx as { dispatch?: MockedFileManager['dispatch'] }
+  dispatch?.({ result: files })
+}
+
+/**
+ * Runs `render` as a template of `ctx.plugin` in the build of the installed Kubb, so it gets the `ctx` and the JSX
+ * rendering of a build on every Kubb version. `ctx` is what the template reads, with the `getResolver` of the test.
+ * `plugins` names the other plugins `ctx` is read for after the build, which Kubb v6 needs to know before it.
+ */
+async function renderInBuild({ ctx, printer, render }: RenderInBuildOptions, plugins?: Array<string>): Promise<void> {
   const { name } = ctx.plugin
   const plugin = defineExtension({
     kind: 'plugin',
@@ -248,10 +368,13 @@ async function renderInBuild({
   const record = (ctx.memo.get('kit:records') as Map<string, { resolver: unknown }> | undefined)?.get(name)
   if (record && ctx.getResolver) record.resolver = ctx.getResolver(name) ?? record.resolver
 
-  // Kubb v6 returns the visitor from `setup`. v5 registers its two ends as hooks.
-  const { hooks } = plugin as unknown as { hooks: Record<string, Visitor['start']> }
-  const start = returned?.visitor?.start ?? hooks['kubb:plugin:visit:start']!
-  const end = returned?.visitor?.end ?? hooks['kubb:plugin:visit:end']!
+  // Kit on v5 registers the two ends of its visitor as hooks. The first betas of v6 return the visitor from `setup`.
+  const { hooks } = plugin as unknown as { hooks?: Record<string, Visitor['start']> }
+  const start = returned?.visitor?.start ?? hooks?.['kubb:plugin:visit:start']
+  const end = returned?.visitor?.end ?? hooks?.['kubb:plugin:visit:end']
+  // Later, core runs the templates itself, so only a build renders one.
+  if (!start || !end) return renderInCoreBuild({ ctx, printer, render }, plugins)
+
   const visitContext = { hooks: noHooks, dispatch: (_options: { result: Array<ast.FileNode> }) => {}, ...ctx }
   // Kit on v5 hands its files to `ctx.dispatch`. Kit on v6 returns them from each step of the visitor.
   const collect = (result: unknown) => {
@@ -264,17 +387,21 @@ async function renderInBuild({
 }
 
 /**
- * The context a template of `ctx.plugin` gets, with the `file` and `from` of the installed kit.
+ * The context a template of `ctx.plugin` gets, with the `file` and `from` of the installed Kubb. `plugins` names the other
+ * plugins the test reads from that context.
  */
-export async function createTemplateContext(ctx: { plugin: { name: string }; memo: Memo }): Promise<TemplateContext> {
+export async function createTemplateContext(ctx: { plugin: { name: string }; memo: Memo }, plugins?: Array<string>): Promise<TemplateContext> {
   const { promise, resolve: resolveContext } = Promise.withResolvers<TemplateContext>()
-  await renderInBuild({
-    ctx,
-    render(templateContext) {
-      resolveContext(templateContext)
-      return null
+  await renderInBuild(
+    {
+      ctx,
+      render(templateContext) {
+        resolveContext(templateContext)
+        return null
+      },
     },
-  })
+    plugins,
+  )
   return promise
 }
 
