@@ -2,62 +2,62 @@
   "lockfileVersion": 1,
   "inputs": {
     "src/legacy": {
-      "hash": "1046b89d5a0381a5be2b344acd6e093966ceb2a61664f0b91b2c6f183d2e9890",
+      "hash": "b8e2a344bd6754436bc545d615f5bf56b8760536ba4636b27a96550a8ea5be91",
       "sources": ["petStore.yaml"]
     },
     "src/gen": {
-      "hash": "eb3ab3739a5f4369edf80fa77c88bdc4d75f3a92b191e424011f5ee917c06f9f",
+      "hash": "fc2a7fbeacfe7ab78aa66327706862da7dc1862ab61f9aba4d7730640a560044",
       "sources": ["petStore.yaml"]
     },
     "src/gen2": {
-      "hash": "70b54d76a1392de8a692f8d607bab93ce58218d9ba4a50902795f3cf712b9bae",
+      "hash": "6d68ba0a3b4fd5caf87cbf9da2b467b7f793b6dbb7680a6074f4f5b4d8271e1e",
       "sources": ["petStore.yaml"]
     },
     "src/gen3": {
-      "hash": "15a4c90f37bbc29589232bb29844ace786c18171739cf71db0d4b8337fa6b7c9",
+      "hash": "0e64b9cb9e1c962f869722bdc20a4be4c779b67b854dfb1661fb04b640d5accc",
       "sources": ["petStore.yaml"]
     },
     "src/gen4": {
-      "hash": "d749fa84704f5fdf774e77de217daea34bfefe26ad3a28833a13040bc94562b9",
+      "hash": "7007aab43dd29dbfe6200f1174f6e6654f6b1b105b7bbabc5ae1de6bd0916081",
       "sources": ["petStore.yaml"]
     },
     "src/gen5": {
-      "hash": "297e008ff7fed8b749d1343e66bf3d82250d3b78cadea40bd6bd651e27cc1603",
+      "hash": "7137dd9a4e885e2f3f982999911be36ceee1687784e85614f10ce1e8f07b7cbd",
       "sources": ["petStore.yaml"]
     },
     "src/gen6": {
-      "hash": "4351160cd84f5cd7b0262c194c969c4c459d8eb40bd3a879eb2d790a408e9434",
+      "hash": "1ace0a5c28eb5feff99da871a3d76e4783f0a76e0cdc1a80c19274afed9c90b5",
       "sources": ["petStore.yaml"]
     },
     "src/gen7": {
-      "hash": "8c45f0839f7f74e76f98ffd70c8c291f2dd17f4391c8d91072be8c824d210eba",
+      "hash": "52e9e29c638a4161ed418bc3a3771812e93da872d42913fbfd887788979a6981",
       "sources": ["petStore.yaml"]
     },
     "src/gen8": {
-      "hash": "c458894bf9187d05d3f5649108a45c64e8030078253ac996db660e54dfe521f2",
+      "hash": "23b7c4b85f1b2e32a55f5a683acac1c6e9b07af818212deeb1d387c2efb17db9",
       "sources": ["petStore.yaml"]
     },
     "src/gen9": {
-      "hash": "76e1e535f5fadcd9a3b5c7e9dbf42f80ea9a9e61db404f8a1d297bf16c676576",
+      "hash": "d952be01a32b2c942b979b12e079f550c5b676103c44b3a3b3d41ca9fc4627cf",
       "sources": ["petStore.yaml"]
     },
     "src/gen10": {
-      "hash": "ffa54d8f910c110f36cc0ac9443cb8308c5fa290b70a5210dcccc6d2e69e5eaa",
+      "hash": "773077dc30221debbd10c0e1df94711cd510405ea2d07f29210da99b5ee30d0d",
       "sources": ["petStore.yaml"]
     },
     "src/gen11": {
-      "hash": "a7b76c066bbdbcbb08cb5a335f992dfc8477a0f07703f9ee30846ec316c80bdb",
+      "hash": "f20e1e441e28a6b4a8d2b2a5b0a2e5c7ddbaf33544d081b4b15b638abdc24321",
       "sources": ["petStore.yaml"]
     },
     "src/gen12": {
-      "hash": "282549f49bcc55b8f970c5182e5f8e4e2d1e044b580fb6a060d66f6df647fc6a",
+      "hash": "280817c442f3b0d6c194704705d6f9899d9ab0612d37e9823cd6421dc8088cc7",
       "sources": ["petStore.yaml"]
     }
   },
   "files": {
     "src/gen/models.ts": {
-      "source": "aa515c78e23683a396d9ed7b3fd910196c6510a0ba8404ae0a996d93ab3c338d",
-      "output": "05da3d095137ecac6271b870569d69a666250a3c084e35d863df93905b75a044"
+      "source": "c32c33d2cfdce1489a6807638093799f3672d9c949354b213d83a36834e49cb0",
+      "output": "ba8a3ba3ae41847aa3e7a130b4ba3d11148465a10359e41668d6f132f64bfe50"
     },
     "src/gen10/models/AddPetRequest.ts": {
       "source": "724317bc0cbb9a5e6004b0c88febbf402ad0abd7672f9e63f935ce3507e24fdb",
@@ -164,28 +164,28 @@
       "output": "d8ddabbe66f83e4cfc7f72c9b4588a7059841c0f08a0ed30ecdcf0cd6fbd1cbf"
     },
     "src/gen11/modelsPascalCaseKeys.ts": {
-      "source": "d544b0cc473885c761c4897d873fd16cac8974700b6ee23f87e24205a5b47213",
-      "output": "eec115f311a0e29beb0848ae407e4c8c07d8aa0fb6a5ff0e307ef437d9b3a0c7"
+      "source": "fed17865e14fd1a9795d90345069d3cf6e4f6eb1371e0fc198cf666f26d3c058",
+      "output": "185c7227c170ab7f21e3b3c070d809c414a93e45d40c232ead0d7603c78d78ad"
     },
     "src/gen12/modelsCamelCaseKeys.ts": {
-      "source": "70c6ac4127f48147fea23f42479d0a3e6695a4c251da8cf1b2f1ef672d08c8e7",
-      "output": "1227df8fa30d6b413f3d2d9eb317f3f1f8db899c95849080381ec694a4b5df45"
+      "source": "b92d2bd698a9b92d457554ecd6bbf3d09f77683e8fb1f4836ee28060a8335c18",
+      "output": "64e3cc6c64e366a08810d67be3e94e1a186c82d58c659e0bbf08d98c97d68713"
     },
     "src/gen2/modelsConst.ts": {
-      "source": "ec6b076e227f92a6707475fab2662c51f9b528385757ca3f28f57fa432f9d568",
-      "output": "6fc9aea86a05927f5a4ba88d0aceb235c936744d2f23d5efef32d9e3648f0258"
+      "source": "5e258cd81aa32c8660ae25bfe414bb4569f90be56b512f7c55353a0c79900edf",
+      "output": "7bd9e3221ba16c691225b0c09e671c6cc863c90b1deccff0225c296c473afe63"
     },
     "src/gen3/modelsPascalConst.ts": {
-      "source": "ec2663fa51875385ac1209677390406970a0bf8531e57c79a10f69ecfbc252b0",
-      "output": "e19c4c37bf821b07ee007ea63fb5b7d2ce2b833f0f1e3690c4657ada5d58883e"
+      "source": "6ce8454fa637822b96937ae38982e60bd5702642339c3fa25bbeb39cbf60a53c",
+      "output": "a9ecab3d8e3df98cc478a32ee2cd8eeb6e982df2b66208ecfc3dbf634a93d157"
     },
     "src/gen4/modelsConstEnum.ts": {
-      "source": "a1a10055a512808a2ef722dce16317b21e4b95741b156b4b330b7262aa0aa529",
-      "output": "0721be9715d987769a82ee14cf39318833feb757a86e4a6093d008843588006a"
+      "source": "fd49c8f15cb7eb288340e0937f30bcda904bd61d1f8b4c820d9703ee07ddbf48",
+      "output": "7b27ea3572fda69f845fffe52855229d2bda54a999c7f0e6bab6c564fa044640"
     },
     "src/gen5/modelsLiteral.ts": {
-      "source": "87d7713cbff9d9583111e868b504ffe2822ae75b78758a8ea5896e79029a7b27",
-      "output": "c84471c44ebad43f858594fb160588ad2dd1b1be6328c9b438dad686a052c4a6"
+      "source": "f91190d3dddc496a1daaf9f9fb415af4cae9dc0b9dd4c0e2567a33a785a0a86e",
+      "output": "c157d4b3757fdf4a2ffd38a42221a4521047bdd6aa5bf4ff00edaa30cc838a3c"
     },
     "src/gen6/ts/models/AddPetRequest.ts": {
       "source": "60cc76ac972f012ee4ab83951c5d1d972ce208d94b8bd8bdfa90e48ab93c2d64",
@@ -292,20 +292,20 @@
       "output": "d8ddabbe66f83e4cfc7f72c9b4588a7059841c0f08a0ed30ecdcf0cd6fbd1cbf"
     },
     "src/gen7/modelsInlineLiteral.ts": {
-      "source": "69e5aead8d6360ab57eea68c11cbf0578a04d19e71269ee67433f0ba40451167",
-      "output": "68849ddee9c4b3fbb33aeb4884e56c565175d532e9ed79d67c3c7974875eff32"
+      "source": "0ee95e0395223702665c832905ba6f4365e273f200c57ec98be7fe5108e4be6d",
+      "output": "b1097f6d5dd7d4c05930e3824ae791435fff2c68e62b4a8ee41b5cc9b34f087b"
     },
     "src/gen8/modelsOptionalUndefined.ts": {
-      "source": "5f2cd4740edb62cb62227464ad970e592c7138bf9ef8bf51ce04bd5802efa1c4",
-      "output": "e47bab5ae390180b23b1e7d0f4ffb991e5a7068f86727f3f911ea57af2ffb0b4"
+      "source": "b37d6933864ad8bde4c038def0029c779cccdaa1fb77bb8c3bf94f5cdff2a3ac",
+      "output": "a7b772705cb3e9e1a4c09f9ac52f1faebcea551af020800e1992d89b43ff069d"
     },
     "src/gen9/modelsOptionalBoth.ts": {
-      "source": "0c27cbc9d95157bc8f75483a5d39eaa636a3df2bf8bd828ba2e8d7fe01981b3e",
-      "output": "8a4b7564e395d84441e82a7812a115e8e93ed0af60dc96d454c4789bc1b72ca1"
+      "source": "59a465a395faade6cc56691576c319eb6ba8678ce961bf861589be05c6a8572b",
+      "output": "30969206cd70577c1d180920162d436fcd783f243064f96520b365194098521f"
     },
     "src/legacy/models.ts": {
-      "source": "34f444d56bb4c68436a291c63af9901f071c700828470c9560b2c9ebb0339065",
-      "output": "89f08c8b734b9c6713a87ff3a8ff8602d04b92709c242d9648c8b9c03f751e78"
+      "source": "58b26648bae4abcce684ef45ddb4593f03f495fe8ec5293c8bcb444f4c5a0843",
+      "output": "edd89c8ae283e1af12c680956dc366a041360e04abc70ebf61b85de8b4d20030"
     }
   }
 }
