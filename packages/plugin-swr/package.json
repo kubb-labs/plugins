@@ -75,22 +75,35 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@kubb/ast": "catalog:",
-    "@kubb/kit": "catalog:",
-    "@kubb/plugin-ts": "workspace:^",
-    "@kubb/renderer-jsx": "catalog:"
+    "@kubb/plugin-ts": "workspace:^"
   },
   "devDependencies": {
     "@internals/client": "workspace:*",
     "@internals/shared": "workspace:*",
     "@internals/tanstack-query": "workspace:*",
+    "@kubb/ast": "catalog:",
+    "@kubb/kit": "catalog:",
     "@kubb/plugin-client": "workspace:*",
+    "@kubb/renderer-jsx": "catalog:",
+    "kubb": "catalog:",
     "swr": "^2.5.1"
   },
   "peerDependencies": {
+    "@kubb/kit": "catalog:peers",
+    "@kubb/renderer-jsx": "catalog:peers",
+    "kubb": "catalog:peers",
     "swr": "^2.2.0"
   },
   "peerDependenciesMeta": {
+    "@kubb/kit": {
+      "optional": true
+    },
+    "@kubb/renderer-jsx": {
+      "optional": true
+    },
+    "kubb": {
+      "optional": true
+    },
     "swr": {
       "optional": true
     }

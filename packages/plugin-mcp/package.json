@@ -74,27 +74,40 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@kubb/ast": "catalog:",
-    "@kubb/kit": "catalog:",
     "@kubb/plugin-ts": "workspace:^",
-    "@kubb/plugin-zod": "workspace:^",
-    "@kubb/renderer-jsx": "catalog:"
+    "@kubb/plugin-zod": "workspace:^"
   },
   "devDependencies": {
     "@internals/ast": "workspace:*",
     "@internals/client": "workspace:*",
     "@internals/shared": "workspace:*",
     "@internals/utils": "workspace:*",
+    "@kubb/ast": "catalog:",
+    "@kubb/kit": "catalog:",
     "@kubb/plugin-client": "workspace:*",
+    "@kubb/renderer-jsx": "catalog:",
     "@modelcontextprotocol/server": "^2.6.0",
+    "kubb": "catalog:",
     "zod": "^4.6.7"
   },
   "peerDependencies": {
+    "@kubb/kit": "catalog:peers",
+    "@kubb/renderer-jsx": "catalog:peers",
     "@modelcontextprotocol/server": "^2.0.0",
+    "kubb": "catalog:peers",
     "zod": "^4.2.0"
   },
   "peerDependenciesMeta": {
+    "@kubb/kit": {
+      "optional": true
+    },
+    "@kubb/renderer-jsx": {
+      "optional": true
+    },
     "@modelcontextprotocol/server": {
+      "optional": true
+    },
+    "kubb": {
       "optional": true
     },
     "zod": {

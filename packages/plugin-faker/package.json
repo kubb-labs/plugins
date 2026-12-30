@@ -75,22 +75,35 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@kubb/ast": "catalog:",
-    "@kubb/kit": "catalog:",
-    "@kubb/plugin-ts": "workspace:^",
-    "@kubb/renderer-jsx": "catalog:"
+    "@kubb/plugin-ts": "workspace:^"
   },
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",
     "@internals/ast": "workspace:*",
     "@internals/shared": "workspace:*",
-    "@internals/utils": "workspace:*"
+    "@internals/utils": "workspace:*",
+    "@kubb/ast": "catalog:",
+    "@kubb/kit": "catalog:",
+    "@kubb/renderer-jsx": "catalog:",
+    "kubb": "catalog:"
   },
   "peerDependencies": {
-    "@faker-js/faker": "^10.0.0"
+    "@faker-js/faker": "^10.0.0",
+    "@kubb/kit": "catalog:peers",
+    "@kubb/renderer-jsx": "catalog:peers",
+    "kubb": "catalog:peers"
   },
   "peerDependenciesMeta": {
     "@faker-js/faker": {
+      "optional": true
+    },
+    "@kubb/kit": {
+      "optional": true
+    },
+    "@kubb/renderer-jsx": {
+      "optional": true
+    },
+    "kubb": {
       "optional": true
     }
   },

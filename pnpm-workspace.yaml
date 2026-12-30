@@ -12,8 +12,7 @@ allowBuilds:
   vue-demi: true
 
 catalog:
-  # Ranges, not pins: these end up in the published dependencies and peerDependencies of every
-  # plugin, and a pin there conflicts with any newer Kubb release the user installs.
+  # What this repository builds and tests on.
   '@kubb/adapter-oas': ^5.45.2
   '@kubb/ast': ^5.45.2
   '@kubb/build': ^5.45.2
@@ -31,6 +30,15 @@ catalog:
   tsdown: ^0.23.11
   typescript: ^7.1.2
   vitest: ^5.1.2
+
+catalogs:
+  # The Kubb versions every published plugin accepts. They are optional peers, so a plugin runs on the Kubb version of the
+  # project. As a dependency, pnpm and Yarn can install the other major next to it. Keep the range equal to
+  # `compatibility.kubb` in each `kubb-extension.json`.
+  peers:
+    '@kubb/kit': ^5.45.2 || ^6.0.0-beta.1
+    '@kubb/renderer-jsx': ^5.45.2 || ^6.0.0-beta.1
+    kubb: ^5.45.2 || ^6.0.0-beta.1
 
 #overrides:
 #  '@kubb/adapter-oas': link:../kubb/packages/adapter-oas

@@ -73,22 +73,33 @@
     "start": "tsdown --watch",
     "typecheck": "tsc"
   },
-  "dependencies": {
-    "@kubb/ast": "catalog:",
-    "@kubb/kit": "catalog:",
-    "@kubb/renderer-jsx": "catalog:"
-  },
   "devDependencies": {
     "@internals/ast": "workspace:*",
     "@internals/shared": "workspace:*",
     "@internals/utils": "workspace:*",
+    "@kubb/ast": "catalog:",
+    "@kubb/kit": "catalog:",
     "@kubb/plugin-ts": "workspace:^",
+    "@kubb/renderer-jsx": "catalog:",
+    "kubb": "catalog:",
     "zod": "^4.6.7"
   },
   "peerDependencies": {
+    "@kubb/kit": "catalog:peers",
+    "@kubb/renderer-jsx": "catalog:peers",
+    "kubb": "catalog:peers",
     "zod": "^4.0.0"
   },
   "peerDependenciesMeta": {
+    "@kubb/kit": {
+      "optional": true
+    },
+    "@kubb/renderer-jsx": {
+      "optional": true
+    },
+    "kubb": {
+      "optional": true
+    },
     "zod": {
       "optional": true
     }

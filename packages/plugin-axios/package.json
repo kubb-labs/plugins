@@ -87,18 +87,27 @@
     "typecheck": "tsc && tsc -p tsconfig.templates.json"
   },
   "dependencies": {
-    "@kubb/kit": "catalog:",
     "@kubb/plugin-client": "workspace:^"
   },
   "devDependencies": {
+    "@kubb/kit": "catalog:",
     "axios": "^1.23.0",
+    "kubb": "catalog:",
     "typescript": "catalog:"
   },
   "peerDependencies": {
-    "axios": "^1.20.0"
+    "@kubb/kit": "catalog:peers",
+    "axios": "^1.20.0",
+    "kubb": "catalog:peers"
   },
   "peerDependenciesMeta": {
+    "@kubb/kit": {
+      "optional": true
+    },
     "axios": {
+      "optional": true
+    },
+    "kubb": {
       "optional": true
     }
   },

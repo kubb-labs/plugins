@@ -35,7 +35,7 @@ Want to build your own plugin? See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Official plugins
 
-Maintained by the Kubb team. The plugins run on Kubb v5.45 or later and on v6. OpenAPI configs use [`@kubb/adapter-oas`](https://npmx.dev/package/@kubb/adapter-oas) as the adapter layer.
+Maintained by the Kubb team. The same release of a plugin runs on Kubb v5 (5.45.2 or later) and on the v6 beta. OpenAPI configs use [`@kubb/adapter-oas`](https://npmx.dev/package/@kubb/adapter-oas) as the adapter layer.
 
 ### TypeScript
 
