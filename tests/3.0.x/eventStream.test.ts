@@ -2,7 +2,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable } from '@kubb/core'
+import { Hookable, createKubb } from '@kubb/core'
 import { pluginAxios } from '@kubb/plugin-axios'
 import { pluginFetch } from '@kubb/plugin-fetch'
 import { pluginReactQuery } from '@kubb/plugin-react-query'
@@ -11,7 +11,6 @@ import { pluginTs } from '@kubb/plugin-ts'
 import { pluginVueQuery } from '@kubb/plugin-vue-query'
 import { pluginZod } from '@kubb/plugin-zod'
 import { type Config, Diagnostics, type KubbHooks } from 'kubb/kit'
-import { build } from '#mocks'
 import { describe, expect, test } from 'vitest'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -23,7 +22,7 @@ describe('event stream hooks', () => {
   ])('skips streaming hooks and preserves $name clients and JSON hooks', async ({ clientPlugin }) => {
     const output = await fs.mkdtemp(path.join(dirname, '.event-stream-'))
     try {
-      const { diagnostics } = await build(
+      const { diagnostics } = await createKubb(
         {
           root: dirname,
           input: '../../schemas/3.0.x/eventStream.yaml',
@@ -44,7 +43,7 @@ describe('event stream hooks', () => {
           ],
         } as Config,
         { hooks: new Hookable<KubbHooks>() },
-      )
+      ).generate({ lockfile: false })
       expect(Diagnostics.hasError(diagnostics), JSON.stringify(diagnostics)).toBe(false)
 
       for (const operation of ['streamGet', 'streamPost']) {
@@ -71,7 +70,7 @@ describe('event stream runtime', () => {
   test('is not written for a document without an event stream', async () => {
     const output = await fs.mkdtemp(path.join(dirname, '.no-event-stream-'))
     try {
-      const { diagnostics } = await build(
+      const { diagnostics } = await createKubb(
         {
           root: dirname,
           input: '../../schemas/3.0.x/petStore.yaml',
@@ -83,7 +82,7 @@ describe('event stream runtime', () => {
           ],
         } as Config,
         { hooks: new Hookable<KubbHooks>() },
-      )
+      ).generate({ lockfile: false })
       expect(Diagnostics.hasError(diagnostics), JSON.stringify(diagnostics)).toBe(false)
 
       // The only form body in petStore is urlencoded.
@@ -110,7 +109,7 @@ describe('event stream runtime', () => {
 
 describe('a response that offers JSON or an event stream', () => {
   async function generate({ output, clientPlugin }: { output: string; clientPlugin: typeof pluginFetch | typeof pluginAxios }) {
-    const { diagnostics } = await build(
+    const { diagnostics } = await createKubb(
       {
         root: dirname,
         input: '../../schemas/3.0.x/eventStreamMixed.yaml',
@@ -122,7 +121,7 @@ describe('a response that offers JSON or an event stream', () => {
         ],
       } as Config,
       { hooks: new Hookable<KubbHooks>() },
-    )
+    ).generate({ lockfile: false })
     expect(Diagnostics.hasError(diagnostics), JSON.stringify(diagnostics)).toBe(false)
   }
 
@@ -198,7 +197,7 @@ describe('OpenAPI 3.2 item schemas', () => {
   ])('types each $name event by name, validates per event, keeps a payload-only item, and streams JSON Lines', async ({ clientPlugin }) => {
     const output = await fs.mkdtemp(path.join(dirname, '.event-stream-3-2-'))
     try {
-      const { diagnostics } = await build(
+      const { diagnostics } = await createKubb(
         {
           root: dirname,
           input: '../../schemas/3.0.x/eventStream3_2.yaml',
@@ -211,7 +210,7 @@ describe('OpenAPI 3.2 item schemas', () => {
           ],
         } as Config,
         { hooks: new Hookable<KubbHooks>() },
-      )
+      ).generate({ lockfile: false })
       expect(Diagnostics.hasError(diagnostics), JSON.stringify(diagnostics)).toBe(false)
 
       const runtime = await fs.readFile(path.join(output, '.kubb', 'sse.ts'), 'utf8')

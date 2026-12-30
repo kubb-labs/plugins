@@ -3,11 +3,10 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable } from '@kubb/core'
+import { Hookable, createKubb } from '@kubb/core'
 import { type Config, Diagnostics, type KubbHooks } from 'kubb/kit'
 import { pluginClient } from '@kubb/plugin-client'
 import { pluginZod } from '@kubb/plugin-zod'
-import { build } from '#mocks'
 import { describe, expect, test } from 'vitest'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -18,7 +17,7 @@ const version = '3.0.x'
 async function generate(name: string, validator: NonNullable<Parameters<typeof pluginClient>[0]>['validator']) {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-client-${name}-`))
   const output = path.join(tmpDir, 'gen')
-  const { files, diagnostics } = await build(
+  const { files, diagnostics } = await createKubb(
     {
       root: __dirname,
       input: '../../schemas/3.0.x/codecParams.yaml',
@@ -30,7 +29,7 @@ async function generate(name: string, validator: NonNullable<Parameters<typeof p
       ],
     } as Config,
     { hooks: new Hookable<KubbHooks>() },
-  )
+  ).generate({ lockfile: false })
 
   const putEvent = await fs.readFile(path.join(output, 'clients/putEvent.ts'), 'utf-8')
   await fs.rm(tmpDir, { recursive: true, force: true })

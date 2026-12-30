@@ -5,14 +5,13 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable } from '@kubb/core'
-import { type Config, Diagnostics, type KubbHooks } from 'kubb/kit'
+import { Hookable, createKubb, type UserConfig } from '@kubb/core'
+import { Diagnostics, type KubbHooks } from 'kubb/kit'
 import { pluginBarrel } from '@kubb/plugin-barrel'
 import { pluginFetch } from '@kubb/plugin-fetch'
 import { pluginTs } from '@kubb/plugin-ts'
 import { pluginValibot } from '@kubb/plugin-valibot'
 import { pluginZod } from '@kubb/plugin-zod'
-import { build } from '#mocks'
 import { describe, expect, test } from 'vitest'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -20,9 +19,7 @@ const __dirname = path.dirname(__filename)
 
 const version = '3.0.x'
 
-type BuildConfig = Omit<Config, 'plugins' | 'storage'> & { plugins: unknown }
-
-const configs: Array<{ name: string; config: BuildConfig }> = [
+const configs: Array<{ name: string; config: UserConfig }> = [
   // ─── sdk class with composed root ───────────────────────────────────────
   {
     name: 'sdkClassWithName',
@@ -128,18 +125,18 @@ describe(`plugin-fetch options ${version}`, () => {
   test.each(configs)('config testing with config as $name', async ({ name, config }) => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-fetch-${name}-`))
     const output = path.join(tmpDir, name)
-    const { files, diagnostics } = await build(
+    const { files, diagnostics } = await createKubb(
       {
         ...config,
         output: {
           ...config.output,
           path: output,
         },
-      } as Config,
+      },
       {
         hooks: new Hookable<KubbHooks>(),
       },
-    )
+    ).generate({ lockfile: false })
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
@@ -158,7 +155,7 @@ describe(`plugin-fetch options ${version}`, () => {
   test('Node imports the client runtime with .ts specifiers', async () => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-fetch-ts-extension-`))
     const output = path.join(tmpDir, 'gen')
-    const { diagnostics } = await build(
+    const { diagnostics } = await createKubb(
       {
         root: __dirname,
         input: '../../schemas/3.0.x/petStore.yaml',
@@ -167,7 +164,7 @@ describe(`plugin-fetch options ${version}`, () => {
         plugins: [pluginTs({ output: { path: './types', barrel: false } }), pluginFetch({ output: { path: './clients', barrel: false } })],
       },
       { hooks: new Hookable<KubbHooks>() },
-    )
+    ).generate({ lockfile: false })
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
@@ -199,7 +196,7 @@ describe(`plugin-fetch options ${version}`, () => {
   ])('emits $name baseURL in the client config', async ({ name, baseURL, expected }) => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-fetch-base-url-${name}-`))
     const output = path.join(tmpDir, 'gen')
-    const { files, diagnostics } = await build(
+    const { files, diagnostics } = await createKubb(
       {
         root: __dirname,
         input: '../../schemas/3.0.x/petStore.yaml',
@@ -212,9 +209,9 @@ describe(`plugin-fetch options ${version}`, () => {
             baseURL,
           }),
         ],
-      } as Config,
+      },
       { hooks: new Hookable<KubbHooks>() },
-    )
+    ).generate({ lockfile: false })
 
     expect(files.length).toBeGreaterThan(0)
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
@@ -236,7 +233,7 @@ describe(`plugin-fetch options ${version}`, () => {
   test('sdk classes keep a distinct name from schema models in the barrel', async () => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-fetch-barrel-`))
     const output = path.join(tmpDir, 'gen')
-    const { files, diagnostics } = await build(
+    const { files, diagnostics } = await createKubb(
       {
         root: __dirname,
         input: '../../schemas/3.0.x/petStore.yaml',
@@ -247,9 +244,9 @@ describe(`plugin-fetch options ${version}`, () => {
           pluginTs({ output: { path: './types', barrel: { type: 'named' }, mode: 'directory' } }),
           pluginFetch({ output: { path: './clients', barrel: { type: 'named' }, mode: 'directory' }, sdk: {} }),
         ],
-      } as Config,
+      },
       { hooks: new Hookable<KubbHooks>() },
-    )
+    ).generate({ lockfile: false })
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 

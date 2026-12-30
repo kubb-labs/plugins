@@ -3,11 +3,10 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, type UserConfig } from '@kubb/core'
+import { Hookable, createKubb, type UserConfig } from '@kubb/core'
 import { pluginFaker } from '@kubb/plugin-faker'
 import { pluginTs } from '@kubb/plugin-ts'
 import { Diagnostics, type KubbHooks } from 'kubb/kit'
-import { build } from '#mocks'
 import { afterEach, describe, expect, test } from 'vitest'
 
 type Override = NonNullable<NonNullable<Parameters<typeof pluginTs>[0]>['override']>
@@ -41,7 +40,7 @@ const input = {
 async function generate(plugins: Array<unknown>) {
   const output = await fs.mkdtemp(path.join(__dirname, '.enum-override-'))
   outputs.push(output)
-  const { diagnostics } = await build(
+  const { diagnostics } = await createKubb(
     {
       root: __dirname,
       input,
@@ -50,7 +49,7 @@ async function generate(plugins: Array<unknown>) {
       plugins,
     } as UserConfig,
     { hooks: new Hookable<KubbHooks>() },
-  )
+  ).generate({ lockfile: false })
   expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
   return { output, read: (file: string) => fs.readFile(path.join(output, file), 'utf8') }

@@ -4,10 +4,9 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable } from '@kubb/core'
-import { ast, type Config, defineMacro, Diagnostics, type KubbHooks } from 'kubb/kit'
+import { Hookable, createKubb, type UserConfig } from '@kubb/core'
+import { ast, defineMacro, Diagnostics, type KubbHooks } from 'kubb/kit'
 import { pluginTs } from '@kubb/plugin-ts'
-import { build } from '#mocks'
 import { describe, expect, test } from 'vitest'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -15,9 +14,7 @@ const __dirname = path.dirname(__filename)
 
 const version = '3.0.x'
 
-type BuildConfig = Omit<Config, 'plugins' | 'storage'> & { plugins: unknown }
-
-const configs: Array<{ name: string; config: BuildConfig }> = [
+const configs: Array<{ name: string; config: UserConfig }> = [
   // ─── group ───────────────────────────────────────────────────────────────
   {
     /**
@@ -123,18 +120,18 @@ describe(`plugin-ts options ${version}`, () => {
   test.each(configs)('config testing with config as $name', async ({ name, config }) => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-${name}-`))
     const output = path.join(tmpDir, name)
-    const { files, diagnostics } = await build(
+    const { files, diagnostics } = await createKubb(
       {
         ...config,
         output: {
           ...config.output,
           path: output,
         },
-      } as Config,
+      },
       {
         hooks: new Hookable<KubbHooks>(),
       },
-    )
+    ).generate({ lockfile: false })
 
     expect(files.length).toBeGreaterThan(0)
     expect(Diagnostics.hasError(diagnostics)).toBe(false)

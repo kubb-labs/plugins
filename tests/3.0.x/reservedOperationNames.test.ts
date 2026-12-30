@@ -4,7 +4,7 @@ import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable } from '@kubb/core'
+import { Hookable, createKubb } from '@kubb/core'
 import { pluginAxios } from '@kubb/plugin-axios'
 import { pluginCypress } from '@kubb/plugin-cypress'
 import { pluginFetch } from '@kubb/plugin-fetch'
@@ -13,7 +13,6 @@ import { pluginSwr } from '@kubb/plugin-swr'
 import { pluginTs } from '@kubb/plugin-ts'
 import { pluginVueQuery } from '@kubb/plugin-vue-query'
 import { type Config, Diagnostics, type KubbHooks } from 'kubb/kit'
-import { build } from '#mocks'
 import { describe, expect, test } from 'vitest'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -25,7 +24,7 @@ describe('reserved operation names', () => {
   ])('generates valid clients and hooks with $name', async ({ name, clientPlugin }) => {
     const output = await fs.mkdtemp(path.join(dirname, '.reserved-operations-'))
     try {
-      const { diagnostics } = await build(
+      const { diagnostics } = await createKubb(
         {
           root: dirname,
           input: '../../schemas/3.0.x/reservedOperations.yaml',
@@ -41,7 +40,7 @@ describe('reserved operation names', () => {
           ],
         } as Config,
         { hooks: new Hookable<KubbHooks>() },
-      )
+      ).generate({ lockfile: false })
       expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
       for (const name of ['export', 'import', 'await']) {

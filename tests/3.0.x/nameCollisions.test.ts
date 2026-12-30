@@ -4,7 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable } from '@kubb/core'
+import { Hookable, createKubb, type UserConfig } from '@kubb/core'
 import { pluginClient } from '@kubb/plugin-client'
 import { pluginCypress } from '@kubb/plugin-cypress'
 import { pluginFaker } from '@kubb/plugin-faker'
@@ -16,8 +16,7 @@ import { pluginSwr } from '@kubb/plugin-swr'
 import { pluginTs, resolverTs } from '@kubb/plugin-ts'
 import { pluginVueQuery } from '@kubb/plugin-vue-query'
 import { pluginZod } from '@kubb/plugin-zod'
-import { type Config, Diagnostics, type KubbHooks } from 'kubb/kit'
-import { build } from '#mocks'
+import { Diagnostics, type KubbHooks, type Plugin } from 'kubb/kit'
 import { describe, expect, test } from 'vitest'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -25,10 +24,8 @@ const __dirname = path.dirname(__filename)
 
 const version = '3.0.x'
 
-type BuildConfig = Omit<Config, 'plugins' | 'storage'> & { plugins: unknown }
-
 /** Every generator that emits an operation, so a renamed declaration shows up in each of them. */
-function allGenerators(client: unknown) {
+function allGenerators(client: Plugin) {
   return [
     pluginTs(),
     pluginZod(),
@@ -43,7 +40,7 @@ function allGenerators(client: unknown) {
   ]
 }
 
-const configs: Array<{ name: string; config: BuildConfig }> = [
+const configs: Array<{ name: string; config: UserConfig }> = [
   // ─── operation declarations that collide with each other ─────────────────
   {
     name: 'operationsWithCustomClient',
@@ -87,22 +84,22 @@ describe(`name collisions ${version}`, () => {
   test.each(configs)('config testing with config as $name', async ({ name, config }) => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-${name}-`))
     const output = path.join(tmpDir, name)
-    const { files, diagnostics } = await build(
+    const { files, diagnostics } = await createKubb(
       {
         ...config,
         // Root the build in the temp dir, as in a real project, so the `.mcp.json` path to
         // `start.ts` (relative to `root`) stays the same between runs.
         root: tmpDir,
-        input: path.resolve(config.root, config.input as string),
+        input: path.resolve(__dirname, config.input as string),
         output: {
           ...config.output,
           path: output,
         },
-      } as Config,
+      },
       {
         hooks: new Hookable<KubbHooks>(),
       },
-    )
+    ).generate({ lockfile: false })
 
     expect(files.length).toBeGreaterThan(0)
     expect(Diagnostics.hasError(diagnostics)).toBe(false)

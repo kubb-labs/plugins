@@ -4,12 +4,11 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable } from '@kubb/core'
-import { ast, type Config, defineMacro, Diagnostics, type KubbHooks } from 'kubb/kit'
+import { Hookable, createKubb, type UserConfig } from '@kubb/core'
+import { ast, defineMacro, Diagnostics, type KubbHooks } from 'kubb/kit'
 import { pluginFaker } from '@kubb/plugin-faker'
 import { pluginMsw } from '@kubb/plugin-msw'
 import { pluginTs } from '@kubb/plugin-ts'
-import { build } from '#mocks'
 import { describe, expect, test } from 'vitest'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -17,9 +16,7 @@ const __dirname = path.dirname(__filename)
 
 const version = '3.0.x'
 
-type BuildConfig = Omit<Config, 'plugins' | 'storage'> & { plugins: unknown }
-
-const configs: Array<{ name: string; config: BuildConfig }> = [
+const configs: Array<{ name: string; config: UserConfig }> = [
   // ─── parser: faker ──────────────────────────────────────────────────────
   {
     name: 'parserFaker',
@@ -117,18 +114,18 @@ describe(`plugin-msw options ${version}`, () => {
   test.each(configs)('config testing with config as $name', async ({ name, config }) => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-${name}-`))
     const output = path.join(tmpDir, name)
-    const { files, diagnostics } = await build(
+    const { files, diagnostics } = await createKubb(
       {
         ...config,
         output: {
           ...config.output,
           path: output,
         },
-      } as Config,
+      },
       {
         hooks: new Hookable<KubbHooks>(),
       },
-    )
+    ).generate({ lockfile: false })
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
@@ -151,7 +148,7 @@ describe(`plugin-msw options ${version}`, () => {
       name: 'get-as-post',
       operation: (node) => (ast.http.isOperation(node) && node.method === 'GET' ? { ...node, method: 'POST' } : undefined),
     })
-    const { diagnostics } = await build(
+    const { diagnostics } = await createKubb(
       {
         root: __dirname,
         input: '../../schemas/3.0.x/petStore.yaml',
@@ -162,11 +159,11 @@ describe(`plugin-msw options ${version}`, () => {
           pluginFaker({ output: { path: './faker', barrel: false, mode: 'directory' } }),
           pluginMsw({ output: { path: './msw', barrel: false, mode: 'directory' }, parser: 'faker', handlers: true, macros: [getAsPost] }),
         ],
-      } as Config,
+      },
       {
         hooks: new Hookable<KubbHooks>(),
       },
-    )
+    ).generate({ lockfile: false })
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
