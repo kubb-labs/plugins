@@ -67,23 +67,26 @@
     "typecheck": "tsc && tsc -p tsconfig.templates.json"
   },
   "dependencies": {
-    "@kubb/ast": "catalog:",
-    "@kubb/kit": "catalog:",
-    "@kubb/plugin-ts": "workspace:^",
-    "@kubb/renderer-jsx": "catalog:"
+    "@kubb/plugin-ts": "workspace:^"
   },
   "devDependencies": {
     "@internals/ast": "workspace:*",
     "@internals/client": "workspace:*",
     "@internals/shared": "workspace:*",
     "@internals/utils": "workspace:*",
+    "@kubb/ast": "catalog:",
+    "@kubb/kit": "catalog:",
     "@kubb/plugin-valibot": "workspace:^",
     "@kubb/plugin-zod": "workspace:^",
+    "@kubb/renderer-jsx": "catalog:",
     "typescript": "catalog:"
   },
   "peerDependencies": {
+    "@kubb/ast": "catalog:peers",
+    "@kubb/kit": "catalog:peers",
     "@kubb/plugin-valibot": "workspace:^",
-    "@kubb/plugin-zod": "workspace:^"
+    "@kubb/plugin-zod": "workspace:^",
+    "@kubb/renderer-jsx": "catalog:peers"
   },
   "peerDependenciesMeta": {
     "@kubb/plugin-valibot": {
