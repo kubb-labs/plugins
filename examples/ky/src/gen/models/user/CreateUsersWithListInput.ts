@@ -36,6 +36,6 @@ export type CreateUsersWithListInputResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type CreateUsersWithListInputResponse = CreateUsersWithListInputStatus200
