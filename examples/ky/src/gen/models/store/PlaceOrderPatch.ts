@@ -58,6 +58,6 @@ export type PlaceOrderPatchResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type PlaceOrderPatchResponse = PlaceOrderPatchStatus200
