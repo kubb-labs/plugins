@@ -14,6 +14,7 @@ import { defineConfig } from 'kubb/config'
 import { type Config, Diagnostics } from 'kubb/kit'
 import { Rolldown } from 'tsdown'
 import { describe, expect, test } from 'vitest'
+import { generateOptions } from './generateOptions.ts'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const compiler = path.join(path.dirname(createRequire(import.meta.url).resolve('typescript/package.json')), 'bin/tsc')
@@ -29,7 +30,7 @@ async function generate(clientPlugin: unknown, input: string) {
       adapter: adapterOas({ validate: false }),
       plugins: [pluginTs({ output: { path: './types', barrel: { type: 'named' } } }), clientPlugin],
     } as Config),
-  ).generate({ lockfile: false })
+  ).generate(generateOptions)
   expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
   return output

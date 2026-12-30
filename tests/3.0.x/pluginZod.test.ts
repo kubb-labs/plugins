@@ -9,6 +9,7 @@ import { Diagnostics } from 'kubb/kit'
 import { pluginZod } from '@kubb/plugin-zod'
 import type { PrinterZodNodes } from '@kubb/plugin-zod'
 import { describe, expect, test } from 'vitest'
+import { generateOptions } from './generateOptions.ts'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -123,7 +124,7 @@ describe(`plugin-zod options ${version}`, () => {
         ...config.output,
         path: output,
       },
-    }).generate({ lockfile: false })
+    }).generate(generateOptions)
 
     expect(files.length).toBeGreaterThan(0)
     expect(Diagnostics.hasError(diagnostics)).toBe(false)

@@ -19,6 +19,7 @@ import { pluginZod } from '@kubb/plugin-zod'
 import { defineConfig } from 'kubb/config'
 import { Diagnostics, type Plugin } from 'kubb/kit'
 import { describe, expect, test } from 'vitest'
+import { generateOptions } from './generateOptions.ts'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -98,7 +99,7 @@ describe(`name collisions ${version}`, () => {
           path: output,
         },
       }),
-    ).generate({ lockfile: false })
+    ).generate(generateOptions)
 
     expect(files.length).toBeGreaterThan(0)
     expect(Diagnostics.hasError(diagnostics)).toBe(false)

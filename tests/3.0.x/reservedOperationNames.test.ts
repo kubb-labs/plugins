@@ -14,6 +14,7 @@ import { pluginTs } from '@kubb/plugin-ts'
 import { pluginVueQuery } from '@kubb/plugin-vue-query'
 import { type Config, Diagnostics } from 'kubb/kit'
 import { describe, expect, test } from 'vitest'
+import { generateOptions } from './generateOptions.ts'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -37,7 +38,7 @@ describe('reserved operation names', () => {
           pluginSwr({ output: { path: './swr', barrel: false } }),
           pluginCypress({ output: { path: './cypress', barrel: false } }),
         ],
-      } as Config).generate({ lockfile: false })
+      } as Config).generate(generateOptions)
       expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
       for (const name of ['export', 'import', 'await']) {

@@ -13,6 +13,7 @@ import { pluginFaker } from '@kubb/plugin-faker'
 import { pluginTs } from '@kubb/plugin-ts'
 import { pluginZod } from '@kubb/plugin-zod'
 import { describe, expect, onTestFinished, test } from 'vitest'
+import { generateOptions } from './generateOptions.ts'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -201,7 +202,7 @@ describe(`plugin-faker options ${version}`, () => {
         ...config.output,
         path: output,
       },
-    }).generate({ lockfile: false })
+    }).generate(generateOptions)
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
@@ -261,7 +262,7 @@ test('preserves required properties in contextual factory calls and infers overr
     adapter: adapterOas(),
     output: { path: 'generated', clean: true, format: false, lint: false },
     plugins: [pluginTs({ output: { path: 'types' } }), pluginFaker({ output: { path: 'mocks' } })],
-  }).generate({ lockfile: false })
+  }).generate(generateOptions)
 
   expect(Diagnostics.hasError(diagnostics)).toBe(false)
   const catSource = await fs.readFile(path.join(root, 'generated/mocks/createCat.ts'), 'utf8')
@@ -346,7 +347,7 @@ test.each(['inferred', 'schema'] as const)('accepts array and string response ov
     adapter: adapterOas(),
     output: { path: 'generated', clean: true, format: false, lint: false },
     plugins: [pluginTs({ output: { path: 'types' } }), pluginFaker({ output: { path: 'mocks' }, typeMode })],
-  }).generate({ lockfile: false })
+  }).generate(generateOptions)
 
   expect(Diagnostics.hasError(diagnostics)).toBe(false)
   const usagePath = path.join(root, 'usage.ts')
@@ -396,7 +397,7 @@ test.each(['inferred', 'schema'] as const)('merges object overrides into union f
     adapter: adapterOas(),
     output: { path: 'generated', clean: true, format: false, lint: false, extension: { '.ts': '.ts' } },
     plugins: [pluginTs({ output: { path: 'types' } }), pluginFaker({ output: { path: 'mocks' }, typeMode })],
-  }).generate({ lockfile: false })
+  }).generate(generateOptions)
 
   expect(Diagnostics.hasError(diagnostics)).toBe(false)
   const usagePath = path.join(root, 'usage.ts')
@@ -429,7 +430,7 @@ test('creates mutable schema-typed fixtures and rejects unknown overrides', asyn
     adapter: adapterOas(),
     output: { path: 'generated', clean: true, format: false, lint: false },
     plugins: [pluginTs({ output: { path: 'types' } }), pluginFaker({ output: { path: 'mocks' }, typeMode: 'schema' })],
-  }).generate({ lockfile: false })
+  }).generate(generateOptions)
 
   expect(Diagnostics.hasError(diagnostics)).toBe(false)
   const orderSource = await fs.readFile(path.join(root, 'generated/mocks/createOrder.ts'), 'utf8')
@@ -465,7 +466,7 @@ async function expectMocksToParse(schemas: Record<string, unknown>) {
     adapter: adapterOas(),
     output: { path: 'generated', clean: true, format: false, lint: false },
     plugins: [pluginTs({ output: { path: 'types' } }), pluginZod({ output: { path: 'zod' } }), pluginFaker({ output: { path: 'mocks' } })],
-  }).generate({ lockfile: false })
+  }).generate(generateOptions)
   expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
   for (const name of Object.keys(schemas)) {

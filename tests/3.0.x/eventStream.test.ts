@@ -12,6 +12,7 @@ import { pluginVueQuery } from '@kubb/plugin-vue-query'
 import { pluginZod } from '@kubb/plugin-zod'
 import { type Config, Diagnostics } from 'kubb/kit'
 import { describe, expect, test } from 'vitest'
+import { generateOptions } from './generateOptions.ts'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -40,7 +41,7 @@ describe('event stream hooks', () => {
           pluginVueQuery({ output: { path: './vue', barrel: false }, hooks: true, infinite: { queryParam: 'page', initialPageParam: 0 } }),
           pluginSwr({ output: { path: './swr', barrel: false } }),
         ],
-      } as Config).generate({ lockfile: false })
+      } as Config).generate(generateOptions)
       expect(Diagnostics.hasError(diagnostics), JSON.stringify(diagnostics)).toBe(false)
 
       for (const operation of ['streamGet', 'streamPost']) {
@@ -76,7 +77,7 @@ describe('event stream runtime', () => {
           pluginTs({ output: { path: './types', barrel: false }, operations: 'export' }),
           pluginFetch({ output: { path: './clients', barrel: false } }),
         ],
-      } as Config).generate({ lockfile: false })
+      } as Config).generate(generateOptions)
       expect(Diagnostics.hasError(diagnostics), JSON.stringify(diagnostics)).toBe(false)
 
       // The only form body in petStore is urlencoded.
@@ -117,7 +118,7 @@ describe('a response that offers JSON or an event stream', () => {
       output: { path: output, barrel: false, extension },
       adapter: adapterOas({ validate: false }),
       plugins: [pluginTs({ output: { path: './types', barrel: false }, operations: 'export' }), clientPlugin({ output: { path: './clients', barrel: false } })],
-    } as Config).generate({ lockfile: false })
+    } as Config).generate(generateOptions)
     expect(Diagnostics.hasError(diagnostics), JSON.stringify(diagnostics)).toBe(false)
   }
 
@@ -217,7 +218,7 @@ describe('OpenAPI 3.2 item schemas', () => {
           pluginZod({ output: { path: './zod', barrel: false } }),
           clientPlugin({ output: { path: './clients', barrel: false }, validator: 'zod' }),
         ],
-      } as Config).generate({ lockfile: false })
+      } as Config).generate(generateOptions)
       expect(Diagnostics.hasError(diagnostics), JSON.stringify(diagnostics)).toBe(false)
 
       const runtime = await fs.readFile(path.join(output, '.kubb', 'sse.ts'), 'utf8')

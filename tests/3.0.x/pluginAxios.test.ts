@@ -10,6 +10,7 @@ import { Diagnostics } from 'kubb/kit'
 import { pluginAxios } from '@kubb/plugin-axios'
 import { pluginTs } from '@kubb/plugin-ts'
 import { describe, expect, test } from 'vitest'
+import { generateOptions } from './generateOptions.ts'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -43,7 +44,7 @@ describe(`plugin-axios options ${version}`, () => {
         ...config.output,
         path: output,
       },
-    }).generate({ lockfile: false })
+    }).generate(generateOptions)
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
@@ -85,7 +86,7 @@ describe(`plugin-axios options ${version}`, () => {
           baseURL,
         }),
       ],
-    }).generate({ lockfile: false })
+    }).generate(generateOptions)
 
     expect(files.length).toBeGreaterThan(0)
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
@@ -119,7 +120,7 @@ describe(`plugin-axios options ${version}`, () => {
           pluginAxios({ output: { path: './clients', barrel: { type: 'named' }, mode: 'directory' }, sdk: {} }),
         ],
       }),
-    ).generate({ lockfile: false })
+    ).generate(generateOptions)
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 

@@ -10,6 +10,7 @@ import { pluginFaker } from '@kubb/plugin-faker'
 import { pluginMsw } from '@kubb/plugin-msw'
 import { pluginTs } from '@kubb/plugin-ts'
 import { describe, expect, test } from 'vitest'
+import { generateOptions } from './generateOptions.ts'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -120,7 +121,7 @@ describe(`plugin-msw options ${version}`, () => {
         ...config.output,
         path: output,
       },
-    }).generate({ lockfile: false })
+    }).generate(generateOptions)
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
@@ -153,7 +154,7 @@ describe(`plugin-msw options ${version}`, () => {
         pluginFaker({ output: { path: './faker', barrel: false, mode: 'directory' } }),
         pluginMsw({ output: { path: './msw', barrel: false, mode: 'directory' }, parser: 'faker', handlers: true, macros: [getAsPost] }),
       ],
-    }).generate({ lockfile: false })
+    }).generate(generateOptions)
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 

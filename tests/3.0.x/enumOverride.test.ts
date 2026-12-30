@@ -8,6 +8,7 @@ import { pluginFaker } from '@kubb/plugin-faker'
 import { pluginTs } from '@kubb/plugin-ts'
 import { Diagnostics } from 'kubb/kit'
 import { afterEach, describe, expect, test } from 'vitest'
+import { generateOptions } from './generateOptions.ts'
 
 type Override = NonNullable<NonNullable<Parameters<typeof pluginTs>[0]>['override']>
 
@@ -46,7 +47,7 @@ async function generate(plugins: Array<unknown>) {
     output: { path: output, barrel: false },
     adapter: adapterOas({ validate: false }),
     plugins,
-  } as UserConfig).generate({ lockfile: false })
+  } as UserConfig).generate(generateOptions)
   expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
   return { output, read: (file: string) => fs.readFile(path.join(output, file), 'utf8') }
