@@ -26,8 +26,8 @@ const formMediaTypes = {
 /**
  * Writes the runtime a document needs into `.kubb/`: the optional media type, serializer and `sse.ts` files, and a
  * `config.ts` that imports them, which `client.ts` passes to `setConfig`. The footer of `client.ts` gets the named
- * `servers` and `securitySchemes` and the `sse.ts` re-export. `templates` is the folder the runtime is copied from, set
- * by the plugins that ship it, so a custom client from `@kubb/plugin-client` gets none of this.
+ * `servers` and `securitySchemes`, and `client.ts` re-exports `sse.ts`. `templates` is the folder the runtime is copied
+ * from, set by the plugins that ship it, so a custom client from `@kubb/plugin-client` gets none of this.
  */
 export function ClientRuntime({
   nodes,
@@ -85,7 +85,7 @@ export function ClientRuntime({
     mediaTypes.length ? `mediaTypes: { ${mediaTypes.join(', ')} }` : null,
     `serializer: { ${serializers.map(({ key, name }) => `${key}: ${name}`).join(', ')} }`,
   ].filter(Boolean)
-  const footer = [buildServersExport(servers), buildSecuritySchemes(auth), streams ? `export * from './sse.ts'` : null].filter(Boolean).join('\n')
+  const footer = [buildServersExport(servers), buildSecuritySchemes(auth)].filter(Boolean).join('\n') || undefined
   const configPath = path.resolve(root, '.kubb/config.ts')
   const runtimePath = (file: string) => path.resolve(root, '.kubb', `${file}.ts`)
 
@@ -103,7 +103,11 @@ export function ClientRuntime({
           {`/**\n * The config \`client.ts\` starts with: what this spec needs from the runtime.\n */\nexport const defaultConfig: ClientConfig = { ${config.join(', ')} }`}
         </Code>
       </File>
-      {footer && <File baseName="client.ts" path={path.resolve(root, '.kubb/client.ts')} footer={footer} />}
+      {(footer || streams) && (
+        <File baseName="client.ts" path={path.resolve(root, '.kubb/client.ts')} footer={footer}>
+          {streams && <File.Export names={[{ name: '*', space: 'value' }]} path="./sse.ts" />}
+        </File>
+      )}
     </>
   )
 }

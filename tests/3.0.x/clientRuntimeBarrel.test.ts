@@ -82,7 +82,6 @@ describe('client runtime barrel', () => {
           '--noEmit',
           '--strict',
           '--skipLibCheck',
-          '--allowImportingTsExtensions',
           '--module',
           'preserve',
           '--moduleResolution',
