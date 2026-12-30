@@ -19,6 +19,6 @@ export type GetInventoryResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type GetInventoryResponse = GetInventoryStatus200
