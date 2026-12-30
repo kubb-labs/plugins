@@ -398,6 +398,45 @@ describe('built-in media types encode', () => {
     expect((part as Blob).type).toBe('application/json')
     expect(await (part as Blob).text()).toBe('{"a":1}')
   })
+
+  const readParts = (body: FormData, key: string) =>
+    Promise.all(body.getAll(key).map(async (part) => (typeof part === 'string' ? part : { type: part.type, name: part.name, text: await part.text() })))
+
+  test.each([
+    { name: 'each item of an array', value: ['a,b', 'c,d'], expected: ['a,b', 'c,d'] },
+    { name: 'a single value', value: 'a,b', expected: ['a,b'] },
+    { name: 'each number of an array', value: [1, null, 2], expected: ['1', '2'] },
+  ])('labels $name with the content type of a multipart encoding', async ({ value, expected }) => {
+    const body = encodeBody({
+      body: { rows: value },
+      contentType: 'multipart/form-data',
+      encoding: { rows: { contentType: 'text/csv' } },
+    }) as FormData
+    expect(await readParts(body, 'rows')).toStrictEqual(expected.map((text) => ({ type: 'text/csv', name: 'blob', text })))
+  })
+
+  test('gives a file without a type the content type of a multipart encoding, and keeps its name', async () => {
+    const body = encodeBody({
+      body: { files: [new Blob(['1']), new File(['2'], 'b.csv'), new File(['3'], 'c.tsv', { type: 'text/tab-separated-values' })] },
+      contentType: 'multipart/form-data',
+      encoding: { files: { contentType: 'text/csv' } },
+    }) as FormData
+    expect(await readParts(body, 'files')).toStrictEqual([
+      { type: 'text/csv', name: 'blob', text: '1' },
+      { type: 'text/csv', name: 'b.csv', text: '2' },
+      { type: 'text/tab-separated-values', name: 'c.tsv', text: '3' },
+    ])
+  })
+
+  test.each([
+    { name: 'text/plain, the default of a part', encoding: { contentType: 'text/plain; charset=utf-8' } },
+    { name: 'a list, which leaves the choice to the caller', encoding: { contentType: 'text/csv, application/json' } },
+    { name: 'a wildcard', encoding: { contentType: 'text/*' } },
+    { name: 'a content type next to a style field, which overrides it', encoding: { contentType: 'text/csv', style: 'form' as const, explode: true } },
+  ])('sends a multipart array as plain fields for $name', ({ encoding }) => {
+    const body = encodeBody({ body: { rows: ['a', 'b'] }, contentType: 'multipart/form-data', encoding: { rows: encoding } }) as FormData
+    expect(body.getAll('rows')).toStrictEqual(['a', 'b'])
+  })
 })
 
 describe('serializeCookies', () => {
