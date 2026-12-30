@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
+import { createKubb } from '@kubb/core'
 import { defineExtension, Diagnostics } from '@kubb/kit'
 import { clientDependencies } from '@kubb/plugin-client'
-import { build, inMemory } from '#mocks'
 import { describe, expect, test } from 'vitest'
 import { pluginFetch } from './plugin.ts'
 import type { PluginFetchOptions } from './types.ts'
@@ -9,7 +9,9 @@ import type { PluginFetchOptions } from './types.ts'
 function buildWith(options: PluginFetchOptions, pluginNames: Array<string>) {
   const plugins = pluginNames.map((name) => defineExtension({ kind: 'plugin', meta: { name } })())
 
-  return build(inMemory({ input: './petStore.yaml', output: { path: './gen' }, plugins: [...plugins, pluginFetch(options)] }))
+  return createKubb({ input: './petStore.yaml', output: { path: './gen', write: false }, plugins: [...plugins, pluginFetch(options)] }).generate({
+    throwOnError: false,
+  })
 }
 
 describe('pluginFetch setup', () => {

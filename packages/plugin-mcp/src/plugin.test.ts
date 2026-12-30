@@ -1,12 +1,12 @@
+import { createKubb } from '@kubb/core'
 import { defineExtension, Diagnostics } from '@kubb/kit'
-import { build, inMemory } from '#mocks'
 import { describe, expect, test } from 'vitest'
 import { pluginMcp } from './plugin.ts'
 
 function buildWith(pluginNames: Array<string>) {
   const plugins = pluginNames.map((name) => defineExtension({ kind: 'plugin', meta: { name } })())
 
-  return build(inMemory({ input: './petStore.yaml', output: { path: './gen' }, plugins: [...plugins, pluginMcp()] }))
+  return createKubb({ input: './petStore.yaml', output: { path: './gen', write: false }, plugins: [...plugins, pluginMcp()] }).generate({ throwOnError: false })
 }
 
 describe('pluginMcp setup', () => {

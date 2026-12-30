@@ -1,57 +1,13 @@
-import { readFile } from 'node:fs/promises'
 import path, { resolve } from 'node:path'
 import { createFilePrinter, createKubb } from '@kubb/core'
-import type { GenerateOptions, GenerateResult, KubbOptions, UserConfig } from '@kubb/core'
-import * as kit from '@kubb/kit'
-import type {
-  Adapter,
-  AdapterType,
-  Config,
-  TemplateContext,
-  PrinterFactory,
-  KubbHooks,
-  KubbPluginSetupContext,
-  Memo,
-  NormalizedPlugin,
-  Plugin,
-  PluginType,
-  Template,
-} from '@kubb/kit'
+import type { Adapter, AdapterType, Config, TemplateContext, PrinterFactory, KubbHooks, Memo, NormalizedPlugin, PluginType, Template } from '@kubb/kit'
 import { ast, casing, defineExtension, defineTemplate, Diagnostics, Hookable, memo } from '@kubb/kit'
 import type { Options } from 'prettier'
 import { format as prettierFormat } from 'prettier'
 import pluginTypescript from 'prettier/plugins/typescript'
-import { expect, type Mock, vi } from 'vitest'
+import { expect } from 'vitest'
 
 // Test helpers copied from kubb's former `kubb/kit/testing` entry, so kubb ships no Vitest-backed API.
-
-// Only Kubb v5 has it. Read from the namespace, since a named import of it fails to load on v6.
-const { memoryStorage } = kit as unknown as { memoryStorage?: () => unknown }
-
-/**
- * `TConfig` with what {@link inMemory} adds. `storage` is a key of `Config` on Kubb v5 only, so that
- * is `{ storage }` there and nothing on v6.
- */
-export type InMemory<TConfig> = TConfig & Pick<Config, Extract<keyof Config, 'storage'>>
-
-/**
- * Makes a build keep its output in memory: `memoryStorage()` on Kubb v5, `output.write: false` on v6.
- */
-export function inMemory<TConfig extends UserConfig>(config: TConfig): InMemory<TConfig> {
-  if (memoryStorage) return { ...config, storage: memoryStorage() } as InMemory<TConfig>
-
-  return { ...config, output: { ...config.output, write: false } } as InMemory<TConfig>
-}
-
-/**
- * Runs a build without `kubb-lock.json` and returns its result, also when the run failed.
- */
-export async function build(config: UserConfig, options?: KubbOptions): Promise<GenerateResult> {
-  // Kubb v6 throws for a failed run unless `throwOnError` is `false`. v5 has no such option and never throws.
-  const generateOptions: GenerateOptions & { throwOnError?: boolean } = { lockfile: false, throwOnError: false }
-
-  return createKubb(config, options).generate(generateOptions)
-}
 
 function memoOn(store: Map<string, unknown>): Memo {
   const cached = (key: string, compute: () => unknown) => memo(store, key, compute)
@@ -71,8 +27,6 @@ export type MockedPlugin<TOptions extends PluginType = PluginType> = NormalizedP
   macros?: Array<ast.Macro>
 }
 
-const printer = createFilePrinter()
-
 // A barrel sorts last among paths of the same length, as in Kubb's file manager.
 function compareFiles(a: ast.FileNode, b: ast.FileNode): number {
   const isIndex = (file: ast.FileNode) => /(?:^|[\\/])index\.[^\\/]+$/.test(file.path)
@@ -91,26 +45,6 @@ function mergeFile(a: ast.FileNode, b: ast.FileNode): ast.FileNode {
     imports: [...a.imports, ...b.imports],
     exports: [...a.exports, ...b.exports],
   }
-}
-
-// Prints a file the way Kubb's file manager does: a copied file keeps its content, any other file is printed.
-async function parseFile(file: ast.FileNode): Promise<string> {
-  if (!file.copy) {
-    return printer.isPrintable(file)
-      ? printer.print(file)
-      : file.sources
-          .map((source) => ast.node.getText(source.nodes))
-          .filter(Boolean)
-          .join('\n\n')
-  }
-
-  const content = await readFile(file.copy, 'utf8')
-  if (printer.isPrintable(file)) return printer.copy(file, content)
-
-  return [file.banner, content, file.footer]
-    .filter((segment): segment is string => Boolean(segment))
-    .map((segment) => segment.trimEnd())
-    .join('\n')
 }
 
 /**
@@ -166,20 +100,6 @@ export type MockedPluginDriver = {
   input?: { node: ast.InputNode; document: unknown; sources: Array<string> | undefined } | null
 }
 
-function pluginNotFoundError({ pluginName, requiredBy }: { pluginName: string; requiredBy?: string }) {
-  const by = requiredBy ? ` by "${requiredBy}"` : ''
-  const help = requiredBy ? ` (required by "${requiredBy}")` : ''
-
-  return new Diagnostics.Error({
-    code: Diagnostics.code.pluginNotFound,
-    severity: 'error',
-    message: `Plugin "${pluginName}" is required${by} but not found. Make sure it is included in your Kubb config.`,
-    help: `Add "${pluginName}" to the \`plugins\` array in kubb.config.ts${help}, or remove the dependency on it.`,
-    location: { kind: 'config' },
-    ...(requiredBy ? { plugin: requiredBy } : {}),
-  })
-}
-
 /**
  * Creates a driver for template tests. `getPlugin` and `getResolver` return `options.plugin` and
  * its resolver for any name, and files land in a {@link MockedFileManager}.
@@ -194,75 +114,6 @@ export function createMockedPluginDriver(options: MockedPluginDriverOptions = {}
     memo: memoOn(new Map()),
     fileManager: createMockedFileManager(),
   }
-}
-
-/**
- * A `setup` context. `setOptions` and `injectFile` are spies, for Kubb v5, where `setup` calls them.
- */
-export type MockedSetupContext<TFactory extends PluginType = PluginType> = KubbPluginSetupContext<TFactory> & {
-  plugin: { name: string }
-  memo: { get(key: string): unknown }
-  setOptions: Mock<(options: unknown) => void>
-  injectFile: Mock<(file: ast.FileNode) => void>
-}
-
-/**
- * Creates a `setup` context for the plugin `plugin-mock`. `requirePlugin` fails for names `plugins` does not list.
- */
-export type MockedSetupContextOptions<TFactory extends PluginType = PluginType> = { plugins?: Array<string>; options?: TFactory['options'] }
-
-export function createMockedSetupContext<TFactory extends PluginType = PluginType>({
-  plugins = [],
-  options = {} as TFactory['options'],
-}: MockedSetupContextOptions<TFactory> = {}): MockedSetupContext<TFactory> {
-  const registered = plugins.map((name) => ({ name, meta: { name } }) as unknown as Plugin)
-  const ctx = {
-    config: { root: '.', output: { path: './gen' }, plugins: registered } as unknown as Config,
-    options,
-    plugin: { name: 'plugin-mock', meta: { name: 'plugin-mock' } },
-    setOptions: vi.fn(),
-    injectFile: vi.fn(),
-    requirePlugin: vi.fn((pluginName: string) => {
-      const plugin = registered.find((entry) => entry.name === pluginName)
-      if (!plugin) throw pluginNotFoundError({ pluginName })
-      return plugin
-    }) as KubbPluginSetupContext<TFactory>['requirePlugin'],
-    memo: memoOn(new Map()),
-  }
-  return ctx as unknown as MockedSetupContext<TFactory>
-}
-
-/**
- * Runs the `setup` of `plugin` with `ctx`, and returns the options and files it registered.
- */
-export async function runSetup(
-  plugin: { setup?: unknown; options?: unknown },
-  ctx: Pick<MockedSetupContext, 'setOptions' | 'injectFile'> = createMockedSetupContext(),
-): Promise<{ options: unknown; files: Array<ast.FileNode> }> {
-  const setup = plugin.setup as ((options: unknown, ctx: unknown) => unknown) | undefined
-  const returned = (await setup?.(plugin.options ?? {}, ctx)) as { options?: unknown; files?: Array<ast.FileNode> } | undefined
-
-  // Kubb v6 returns both from `setup`. v5 hands them to `ctx.setOptions` and `ctx.injectFile`.
-  return {
-    options: returned?.options ?? ctx.setOptions.mock.lastCall?.[0],
-    files: returned?.files ?? ctx.injectFile.mock.calls.map(([file]) => file),
-  }
-}
-
-type PluginRecord = { resolver: unknown; templates: Array<Template> }
-
-// Kubb v6 keeps what a plugin registered on its record, in the memo of the build. v5 has no record.
-function pluginRecord(memo: { get(key: string): unknown }, name: string): PluginRecord | undefined {
-  return (memo.get('kit:records') as Map<string, PluginRecord> | undefined)?.get(name)
-}
-
-/**
- * Returns the templates a plugin registered during a mocked setup, in the order it added them.
- */
-export function registeredTemplates(ctx: Pick<MockedSetupContext, 'plugin' | 'memo'>): Array<Template> {
-  const { name } = ctx.plugin
-
-  return pluginRecord(ctx.memo, name)?.templates ?? (ctx.memo.get(`${name}:templates`) as Array<Template> | undefined) ?? []
 }
 
 /**
@@ -333,7 +184,16 @@ function createMockedPluginContext<TOptions extends PluginType>(opts: RenderTemp
     getResolver: (name: string) => (name === opts.plugin.name ? opts.resolver : opts.driver.getResolver(name)),
     requirePlugin: (pluginName: string) => {
       const plugin = getPlugin(pluginName)
-      if (!plugin) throw pluginNotFoundError({ pluginName, requiredBy: opts.plugin.name })
+      if (!plugin) {
+        throw new Diagnostics.Error({
+          code: Diagnostics.code.pluginNotFound,
+          severity: 'error',
+          message: `Plugin "${pluginName}" is required by "${opts.plugin.name}" but not found. Make sure it is included in your Kubb config.`,
+          help: `Add "${pluginName}" to the \`plugins\` array in kubb.config.ts (required by "${opts.plugin.name}"), or remove the dependency on it.`,
+          location: { kind: 'config' },
+          plugin: opts.plugin.name,
+        })
+      }
       return plugin
     },
     meta: opts.meta ?? {},
@@ -373,10 +233,12 @@ async function renderInBuild({
     setup: () => ({ printer, templates: [defineTemplate({ kind: 'Operations', render: (_node, templateContext) => render(templateContext) })] }),
   })()
   const setup = plugin.setup as ((options: object, ctx: unknown) => unknown) | undefined
-  const returned = (await setup?.({}, { ...createMockedSetupContext(), plugin: { name }, memo: ctx.memo })) as { visitor?: Visitor } | undefined
+  // Kit on v5 hands the options and files it got to `setOptions` and `injectFile`. Kit on v6 returns them.
+  const setupContext = { config: { plugins: [] }, plugin: { name }, memo: ctx.memo, setOptions() {}, injectFile() {} }
+  const returned = (await setup?.({}, setupContext)) as { visitor?: Visitor } | undefined
 
-  // Kubb v6 reads the resolver from the record. v5 asks `ctx.getResolver`, which already returns the one under test.
-  const record = pluginRecord(ctx.memo, name)
+  // Kubb v6 reads the resolver from the record of the plugin. v5 asks `ctx.getResolver`, which already returns the one under test.
+  const record = (ctx.memo.get('kit:records') as Map<string, { resolver: unknown }> | undefined)?.get(name)
   if (record && ctx.getResolver) record.resolver = ctx.getResolver(name) ?? record.resolver
 
   // Kubb v6 returns the visitor from `setup`. v5 registers its two ends as hooks.
@@ -432,13 +294,16 @@ async function matchFilesBase(
 ): Promise<Map<string, string> | undefined> {
   if (!files?.length) return
 
+  // A build prints every file, also the ones `printFile` cannot, such as JSON.
+  const plugin = defineExtension({ kind: 'plugin', meta: { name: 'plugin-mock' }, setup: () => ({ options: {}, files }) })()
+  const { files: printed } = await createKubb({ output: { path: '.', write: false }, plugins: [plugin] }).generate({ throwOnError: true })
   const processed = new Map<string, string>()
 
   for (const file of files) {
     if (!file?.path || processed.has(file.path)) continue
 
-    const parsed = await parseFile(file)
-    const code = file.baseName.endsWith('.json') || !format ? parsed : await format(parsed)
+    const text = printed.find((entry) => entry.path === file.path)!.text!
+    const code = file.baseName.endsWith('.json') || !format ? text : await format(text)
     processed.set(file.path, code)
 
     const snapshotPath = path.join('__snapshots__', ...(pre ? [casing.camel(pre)] : []), file.baseName)
@@ -447,6 +312,8 @@ async function matchFilesBase(
 
   return processed
 }
+
+const printer = createFilePrinter()
 
 /**
  * Prints a generated file the way Kubb writes it.
@@ -497,13 +364,14 @@ export function matchFiles(files: Array<ast.FileNode> | undefined, pre?: string)
   return matchFilesBase(files, { format, pre })
 }
 
-export const testConfig: Config = inMemory({
+// The cast stands in for `storage`, which `Config` requires on Kubb v5 and does not have on v6.
+export const testConfig = {
   root: '.',
   input: {},
   output: { path: 'test' },
   plugins: [],
   adapter: createMockedAdapter(),
-})
+} as unknown as Config
 
 /**
  * Dispatches on plugin name (the built-in mock is name-agnostic); unknown names fall back to `plugin-ts`.
