@@ -333,14 +333,14 @@ importers:
         specifier: ^2.6.0
         version: 2.6.0
       '@tanstack/query-core':
-        specifier: ^5.108.9
-        version: 5.108.9
+        specifier: ^5.109.0
+        version: 5.109.0
       '@tanstack/react-query':
-        specifier: ^5.108.9
-        version: 5.108.9(@types/react@19.3.4)(react@19.3.1)
+        specifier: ^5.109.0
+        version: 5.109.0(@types/react@19.3.4)(react@19.3.1)
       '@tanstack/vue-query':
-        specifier: ^5.108.9
-        version: 5.108.9(vue@3.5.48(typescript@7.1.2))
+        specifier: ^5.109.0
+        version: 5.109.0(vue@3.5.48(typescript@7.1.2))
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.4
@@ -606,8 +606,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/plugin-ts
       '@tanstack/react-query':
-        specifier: ^5.108.9
-        version: 5.108.9(@types/react@19.3.4)(react@19.3.1)
+        specifier: ^5.109.0
+        version: 5.109.0(@types/react@19.3.4)(react@19.3.1)
       kubb:
         specifier: 'catalog:'
         version: 5.45.3(@kubb/build@5.45.3)(@scalar/openapi-types@0.9.10)(rolldown@1.6.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
@@ -662,8 +662,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/plugin-zod
       '@tanstack/react-query':
-        specifier: ^5.108.9
-        version: 5.108.9(@types/react@19.3.4)(react@19.3.1)
+        specifier: ^5.109.0
+        version: 5.109.0(@types/react@19.3.4)(react@19.3.1)
       axios:
         specifier: ^1.23.0
         version: 1.23.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -763,8 +763,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/plugin-vue-query
       '@tanstack/vue-query':
-        specifier: ^5.108.9
-        version: 5.108.9(vue@3.5.48(typescript@7.1.2))
+        specifier: ^5.109.0
+        version: 5.109.0(vue@3.5.48(typescript@7.1.2))
       kubb:
         specifier: 'catalog:'
         version: 5.45.3(@kubb/build@5.45.3)(@scalar/openapi-types@0.9.10)(rolldown@1.6.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
@@ -1172,8 +1172,8 @@ importers:
         specifier: 'catalog:'
         version: 5.45.3(@kubb/ast@5.45.3)
       '@tanstack/react-query':
-        specifier: ^5.108.9
-        version: 5.108.9(@types/react@19.3.4)(react@19.3.1)
+        specifier: ^5.109.0
+        version: 5.109.0(@types/react@19.3.4)(react@19.3.1)
       kubb:
         specifier: 'catalog:'
         version: 5.45.3(@kubb/build@5.45.3)(@scalar/openapi-types@0.9.10)(rolldown@1.6.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
@@ -1316,8 +1316,8 @@ importers:
         specifier: 'catalog:'
         version: 5.45.3(@kubb/ast@5.45.3)
       '@tanstack/vue-query':
-        specifier: ^5.108.9
-        version: 5.108.9(vue@3.5.48(typescript@7.1.2))
+        specifier: ^5.109.0
+        version: 5.109.0(vue@3.5.48(typescript@7.1.2))
       kubb:
         specifier: 'catalog:'
         version: 5.45.3(@kubb/build@5.45.3)(@scalar/openapi-types@0.9.10)(rolldown@1.6.0)(vite@8.4.0(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
@@ -1473,11 +1473,11 @@ importers:
         specifier: ^2.6.0
         version: 2.6.0
       '@tanstack/react-query':
-        specifier: ^5.108.9
-        version: 5.108.9(@types/react@19.3.4)(react@19.3.1)
+        specifier: ^5.109.0
+        version: 5.109.0(@types/react@19.3.4)(react@19.3.1)
       '@tanstack/vue-query':
-        specifier: ^5.108.9
-        version: 5.108.9(vue@3.5.48(typescript@7.1.2))
+        specifier: ^5.109.0
+        version: 5.109.0(vue@3.5.48(typescript@7.1.2))
       axios:
         specifier: ^1.23.0
         version: 1.23.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -2441,11 +2441,11 @@ packages:
     resolution: {integrity: sha512-DIpUSOhPfQ7u/qfUi/Wgm0wBO56MyBYXGvnlI0NcauDRPqdBUlAZZjW2Dxm92m+k1UWVhKw8YJ4f47+75Aujyw==}
     engines: {node: '>=20'}
 
-  '@tanstack/query-core@5.108.9':
-    resolution: {integrity: sha512-ymbA7PTXmWQPAxCnw6FyOzsQuUQih6RbA0SE3hUIVitjIbgR0uni2RBg/hmCs5TiPJlQTidtDfwK6DRUrb7zRw==}
+  '@tanstack/query-core@5.109.0':
+    resolution: {integrity: sha512-D4HU6uqb2+PQfew0sr2nPJNrN3r10DNohrrlRoqaPXu8UznIt0VlIpfVRAlihfnmt3J0clIc/inD5qja5c2Weg==}
 
-  '@tanstack/react-query@5.108.9':
-    resolution: {integrity: sha512-YXyY8FDAJhBCoHvvHjbNCHsjIOgUMNMMmzrV+SMGzkMrLtxFOgPP7C0bvtEOQhYFmNqWVQa07xf93IbaX8aiww==}
+  '@tanstack/react-query@5.109.0':
+    resolution: {integrity: sha512-qjyRLMe2kAm2yfoKdj+epKcQ/OcFggVDvDAr1MHxrOnoRKTx9oHqdynnVXjuIG8NsP861td1QvwD4OTesUSdwg==}
     peerDependencies:
       '@types/react': ^18 || ^19
       react: ^18 || ^19
@@ -2453,8 +2453,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@tanstack/vue-query@5.108.9':
-    resolution: {integrity: sha512-6waIEFRcj09qv88CiU0W2HVI+w2YVxDxFnHDi4Hamaep40AWFvZj+/7/33TITBhZVpqscdfhK3KlllIoKetm+w==}
+  '@tanstack/vue-query@5.109.0':
+    resolution: {integrity: sha512-uF+OYujmNQ1XuJVyrNCAyA0SOK+UMjmPMM9Oh/aHjDXsPOZ+FDHUnMMzdFgCmqbGcDHpyOgHi8D4XQmAKLtchA==}
     peerDependencies:
       '@vue/composition-api': ^1.1.2
       vue: ^2.6.0 || ^3.3.0
@@ -5056,19 +5056,19 @@ snapshots:
     dependencies:
       remove-accents: 0.5.0
 
-  '@tanstack/query-core@5.108.9': {}
+  '@tanstack/query-core@5.109.0': {}
 
-  '@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1)':
+  '@tanstack/react-query@5.109.0(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
-      '@tanstack/query-core': 5.108.9
+      '@tanstack/query-core': 5.109.0
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.4
 
-  '@tanstack/vue-query@5.108.9(vue@3.5.48(typescript@7.1.2))':
+  '@tanstack/vue-query@5.109.0(vue@3.5.48(typescript@7.1.2))':
     dependencies:
       '@tanstack/match-sorter-utils': 9.2.6
-      '@tanstack/query-core': 5.108.9
+      '@tanstack/query-core': 5.109.0
       '@vue/devtools-api': 6.6.4
       vue: 3.5.48(typescript@7.1.2)
       vue-demi: 0.14.10(vue@3.5.48(typescript@7.1.2))
