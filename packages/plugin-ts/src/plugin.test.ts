@@ -1,6 +1,6 @@
 import path from 'node:path'
 import { createKubb } from '@kubb/core'
-import { ast } from '@kubb/kit'
+import { ast, defineExtension } from '@kubb/kit'
 import { createMockedAdapter } from '#mocks'
 import { describe, expect, test } from 'vitest'
 import { pluginTs } from './plugin.ts'
@@ -14,17 +14,22 @@ const node = ast.factory.createInput({
 
 // Runs the plugin in a build, and returns its resolved options with the names of the files it wrote.
 async function buildWith(options: PluginTsOptions) {
-  const kubb = createKubb({
+  let resolved: unknown
+  const reader = defineExtension({
+    kind: 'plugin',
+    meta: { name: 'reader' },
+    setup: () => ({
+      finalize(_files, ctx) {
+        resolved = ctx.getPlugin('plugin-ts')?.options
+      },
+    }),
+  })
+  const { files } = await createKubb({
     input: {},
     adapter: createMockedAdapter({ parse: async () => ({ node, document: null }) }),
     output: { path: './gen', write: false },
-    plugins: [pluginTs(options)],
-  })
-  let resolved: unknown
-  kubb.hooks.hook('kubb:plugin:end', ({ plugin }) => {
-    resolved = plugin.options
-  })
-  const { files } = await kubb.generate({ throwOnError: true })
+    plugins: [pluginTs(options), reader()],
+  }).generate({ throwOnError: true })
 
   return { options: resolved, files: files.map((file) => path.basename(file.path)) }
 }
