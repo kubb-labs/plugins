@@ -123,6 +123,7 @@
       "label": "Exclude Tags",
       "description": "Comma-separated OpenAPI tags to exclude from generation",
       "type": "list",
+      "placeholder": "pets, stores",
       "item": {
         "type": "tag",
         "pattern": "$item"
@@ -134,6 +135,7 @@
       "label": "Include Tags",
       "description": "Comma-separated OpenAPI tags to include. Only operations with these tags are generated",
       "type": "list",
+      "placeholder": "pets, stores",
       "item": {
         "type": "tag",
         "pattern": "$item"
@@ -190,7 +192,8 @@
       "path": ["seed"],
       "label": "Seed",
       "description": "Fixed seed for consistent output",
-      "type": "number"
+      "type": "number",
+      "placeholder": "100"
     },
     {
       "key": "typeMode",
@@ -213,14 +216,18 @@
       "path": ["output", "banner"],
       "label": "Banner",
       "description": "Text added at the top of every generated file",
-      "type": "text"
+      "type": "text",
+      "placeholder": "/* eslint-disable */",
+      "multiline": true
     },
     {
       "key": "footer",
       "path": ["output", "footer"],
       "label": "Footer",
       "description": "Text added at the end of every generated file",
-      "type": "text"
+      "type": "text",
+      "placeholder": "/* eslint-enable */",
+      "multiline": true
     }
   ]
 }
