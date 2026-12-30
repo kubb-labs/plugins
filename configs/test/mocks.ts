@@ -242,7 +242,7 @@ async function renderInBuild({
   if (record && ctx.getResolver) record.resolver = ctx.getResolver(name) ?? record.resolver
 
   // Kubb v6 returns the visitor from `setup`. v5 registers its two ends as hooks.
-  const hooks = plugin.hooks as unknown as Record<string, Visitor['start'] | undefined>
+  const { hooks } = plugin as unknown as { hooks: Record<string, Visitor['start']> }
   const start = returned?.visitor?.start ?? hooks['kubb:plugin:visit:start']!
   const end = returned?.visitor?.end ?? hooks['kubb:plugin:visit:end']!
   const visitContext = { hooks: new Hookable<KubbHooks>(), dispatch: () => {}, ...ctx }
