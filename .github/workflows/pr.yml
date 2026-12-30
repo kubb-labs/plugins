@@ -61,7 +61,7 @@ jobs:
 
       - &setup
         name: Setup Tools
-        uses: kubb-labs/config/.github/setup@581bb7927752df62f5fd1d392414116b790c63e9 # main
+        uses: kubb-labs/config/.github/setup@57642b8d5499ca7eb78169d685b71c8aac46b4bf # main
 
       - &build
         name: Build
@@ -101,7 +101,7 @@ jobs:
 
       - name: Upload coverage reports to Codecov
         if: ${{ !cancelled() }}
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 

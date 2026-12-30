@@ -41,13 +41,13 @@ jobs:
           persist-credentials: false
 
       - name: Setup Tools
-        uses: kubb-labs/config/.github/setup@581bb7927752df62f5fd1d392414116b790c63e9 # main
+        uses: kubb-labs/config/.github/setup@57642b8d5499ca7eb78169d685b71c8aac46b4bf # main
 
       - name: Build plugins
         run: pnpm build --concurrency=3
 
       - name: Generate Kubb Studio build
-        uses: kubb-labs/action@5c8bd54336488e0be06ba4191f5b13938a738d93 # v0.12.0
+        uses: kubb-labs/action@1f20cc30520d33ae34cd655194b3d7087abcf138 # v0.14.1
         continue-on-error: ${{ github.event_name == 'pull_request' }}
         with:
           token: ${{ secrets.KUBB_TOKEN }}
