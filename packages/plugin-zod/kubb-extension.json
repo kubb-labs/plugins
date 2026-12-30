@@ -17,11 +17,6 @@
       "github": "stijnvanhulle"
     }
   ],
-  "provides": [
-    { "name": "types", "when": { "inferred": true } },
-    { "name": "types", "when": { "inferred": "codec" } },
-    { "name": "types", "when": { "inferred": "direction" } }
-  ],
   "runtimeDependencies": {
     "zod": "^4.0.0"
   },
