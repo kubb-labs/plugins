@@ -2,7 +2,7 @@ import path from 'node:path'
 import { ast, type Group } from '@kubb/kit'
 import { casing, Resolver } from '@kubb/kit'
 import { describe, expect, test } from 'vitest'
-import { createMockedAdapter, createMockedPlugin, createMockedPluginDriver, matchFiles, rawSources, renderTemplate, testConfig } from '#mocks'
+import { createMockedAdapter, createMockedPlugin, createMockedPluginDriver, matchFiles, printFile, rawSources, renderTemplate, testConfig } from '#mocks'
 import { createPrinterTs } from '../printers/printerTs.ts'
 import { resolverTs } from '../resolvers/resolverTs.ts'
 import type { PluginTs } from '../types.ts'
@@ -287,10 +287,7 @@ describe("typeGenerator — operations: 'inline'", () => {
 
     const [file] = driver.fileManager.files
     expect(file!.inline).toBe(true)
-    const body = (source: ast.SourceNode) => {
-      const declaration = source.nodes?.[0]
-      return declaration && 'nodes' in declaration ? ast.node.getText(declaration.nodes) : undefined
-    }
+    const body = (source: ast.SourceNode) => printFile({ ...file!, imports: [], sources: [source] }).split(`export type ${source.name} = `)[1]
     expect(Object.fromEntries(file!.sources.map((source) => [source.name, body(source)]))).toMatchInlineSnapshot(`
       {
         "ApiCreatePetBody": "ApiCreatePetBodyJson",

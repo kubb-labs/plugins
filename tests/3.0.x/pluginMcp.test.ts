@@ -4,8 +4,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, createKubb } from '@kubb/core'
-import { type Config, Diagnostics, type KubbHooks, fsStorage } from 'kubb/kit'
+import { Hookable, createKubb, type UserConfig } from '@kubb/core'
+import { Diagnostics, type KubbHooks } from 'kubb/kit'
 import { pluginAxios } from '@kubb/plugin-axios'
 import { pluginKy } from '@kubb/plugin-ky'
 import { pluginMcp } from '@kubb/plugin-mcp'
@@ -18,9 +18,7 @@ const __dirname = path.dirname(__filename)
 
 const version = '3.0.x'
 
-type BuildConfig = Omit<Config, 'plugins'> & { plugins: unknown }
-
-const configs: Array<{ name: string; config: BuildConfig }> = [
+const configs: Array<{ name: string; config: UserConfig }> = [
   // ─── basic ──────────────────────────────────────────────────────────────
   {
     name: 'petStore',
@@ -29,7 +27,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      storage: fsStorage(),
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
         pluginZod({ output: { path: './zod', barrel: false, mode: 'directory' } }),
@@ -49,7 +46,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/paramsCasing.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      storage: fsStorage(),
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
         pluginZod({ output: { path: './zod', barrel: false, mode: 'directory' } }),
@@ -69,7 +65,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      storage: fsStorage(),
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
         pluginZod({ output: { path: './zod', barrel: false, mode: 'directory' } }),
@@ -91,7 +86,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      storage: fsStorage(),
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
         pluginZod({ output: { path: './zod', barrel: false, mode: 'directory' } }),
@@ -112,7 +106,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      storage: fsStorage(),
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
         pluginZod({ output: { path: './zod', barrel: false, mode: 'directory' } }),
@@ -135,7 +128,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/petStore.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false, enums: 'root' }),
-      storage: fsStorage(),
       plugins: [
         pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
         pluginZod({ output: { path: './zod', barrel: false, mode: 'directory' } }),
@@ -159,16 +151,16 @@ describe(`plugin-mcp options ${version}`, () => {
         // Root the build in the temp dir, as in a real project, so the `.mcp.json` path to
         // `start.ts` (relative to `root`) stays the same between runs.
         root: tmpDir,
-        input: path.resolve(config.root, config.input as string),
+        input: path.resolve(__dirname, config.input as string),
         output: {
           ...config.output,
           path: output,
         },
-      } as Config,
+      },
       {
         hooks: new Hookable<KubbHooks>(),
       },
-    ).safeBuild()
+    ).generate({ lockfile: false })
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 

@@ -3,10 +3,10 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, createKubb } from '@kubb/core'
+import { Hookable, createKubb, type UserConfig } from '@kubb/core'
 import { pluginFaker } from '@kubb/plugin-faker'
 import { pluginTs } from '@kubb/plugin-ts'
-import { type Config, Diagnostics, fsStorage, type KubbHooks } from 'kubb/kit'
+import { Diagnostics, type KubbHooks } from 'kubb/kit'
 import { afterEach, describe, expect, test } from 'vitest'
 
 type Override = NonNullable<NonNullable<Parameters<typeof pluginTs>[0]>['override']>
@@ -46,11 +46,10 @@ async function generate(plugins: Array<unknown>) {
       input,
       output: { path: output, barrel: false },
       adapter: adapterOas({ validate: false }),
-      storage: fsStorage(),
       plugins,
-    } as Config,
+    } as UserConfig,
     { hooks: new Hookable<KubbHooks>() },
-  ).safeBuild()
+  ).generate({ lockfile: false })
   expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
   return { output, read: (file: string) => fs.readFile(path.join(output, file), 'utf8') }

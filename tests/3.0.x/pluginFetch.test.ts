@@ -5,8 +5,8 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, createKubb } from '@kubb/core'
-import { type Config, Diagnostics, fsStorage, type KubbHooks } from 'kubb/kit'
+import { Hookable, createKubb, type UserConfig } from '@kubb/core'
+import { Diagnostics, type KubbHooks } from 'kubb/kit'
 import { pluginBarrel } from '@kubb/plugin-barrel'
 import { pluginFetch } from '@kubb/plugin-fetch'
 import { pluginTs } from '@kubb/plugin-ts'
@@ -19,9 +19,7 @@ const __dirname = path.dirname(__filename)
 
 const version = '3.0.x'
 
-type BuildConfig = Omit<Config, 'plugins' | 'storage'> & { plugins: unknown }
-
-const configs: Array<{ name: string; config: BuildConfig }> = [
+const configs: Array<{ name: string; config: UserConfig }> = [
   // ─── sdk class with composed root ───────────────────────────────────────
   {
     name: 'sdkClassWithName',
@@ -130,16 +128,15 @@ describe(`plugin-fetch options ${version}`, () => {
     const { files, diagnostics } = await createKubb(
       {
         ...config,
-        storage: fsStorage(),
         output: {
           ...config.output,
           path: output,
         },
-      } as Config,
+      },
       {
         hooks: new Hookable<KubbHooks>(),
       },
-    ).safeBuild()
+    ).generate({ lockfile: false })
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
@@ -164,11 +161,10 @@ describe(`plugin-fetch options ${version}`, () => {
         input: '../../schemas/3.0.x/petStore.yaml',
         output: { path: output, barrel: false, extension: { '.ts': '.ts' } },
         adapter: adapterOas({ validate: false, enums: 'root' }),
-        storage: fsStorage(),
         plugins: [pluginTs({ output: { path: './types', barrel: false } }), pluginFetch({ output: { path: './clients', barrel: false } })],
-      } as Config,
+      },
       { hooks: new Hookable<KubbHooks>() },
-    ).safeBuild()
+    ).generate({ lockfile: false })
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
@@ -206,7 +202,6 @@ describe(`plugin-fetch options ${version}`, () => {
         input: '../../schemas/3.0.x/petStore.yaml',
         output: { path: output, barrel: false },
         adapter: adapterOas({ validate: false, enums: 'root' }),
-        storage: fsStorage(),
         plugins: [
           pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
           pluginFetch({
@@ -214,9 +209,9 @@ describe(`plugin-fetch options ${version}`, () => {
             baseURL,
           }),
         ],
-      } as Config,
+      },
       { hooks: new Hookable<KubbHooks>() },
-    ).safeBuild()
+    ).generate({ lockfile: false })
 
     expect(files.length).toBeGreaterThan(0)
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
@@ -244,15 +239,14 @@ describe(`plugin-fetch options ${version}`, () => {
         input: '../../schemas/3.0.x/petStore.yaml',
         output: { path: output, barrel: { type: 'named' } },
         adapter: adapterOas({ validate: false, enums: 'root' }),
-        storage: fsStorage(),
         plugins: [
           pluginBarrel(),
           pluginTs({ output: { path: './types', barrel: { type: 'named' }, mode: 'directory' } }),
           pluginFetch({ output: { path: './clients', barrel: { type: 'named' }, mode: 'directory' }, sdk: {} }),
         ],
-      } as Config,
+      },
       { hooks: new Hookable<KubbHooks>() },
-    ).safeBuild()
+    ).generate({ lockfile: false })
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 

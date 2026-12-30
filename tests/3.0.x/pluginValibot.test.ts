@@ -4,8 +4,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, createKubb } from '@kubb/core'
-import { type Config, Diagnostics, type KubbHooks, fsStorage } from 'kubb/kit'
+import { Hookable, createKubb, type UserConfig } from '@kubb/core'
+import { Diagnostics, type KubbHooks } from 'kubb/kit'
 import { pluginValibot } from '@kubb/plugin-valibot'
 import { describe, expect, test } from 'vitest'
 
@@ -14,16 +14,13 @@ const __dirname = path.dirname(__filename)
 
 const version = '3.0.x'
 
-type BuildConfig = Omit<Config, 'plugins'> & { plugins: unknown }
-
 const base = {
   root: __dirname,
   input: '../../schemas/3.0.x/petStore.yaml',
   adapter: adapterOas({ validate: false }),
-  storage: fsStorage(),
 }
 
-const configs: Array<{ name: string; config: BuildConfig }> = [
+const configs: Array<{ name: string; config: UserConfig }> = [
   {
     name: 'inferredIncludeByTag',
     config: {
@@ -76,11 +73,11 @@ describe(`plugin-valibot options ${version}`, () => {
           ...config.output,
           path: output,
         },
-      } as Config,
+      },
       {
         hooks: new Hookable<KubbHooks>(),
       },
-    ).safeBuild()
+    ).generate({ lockfile: false })
 
     expect(files.length).toBeGreaterThan(0)
     expect(Diagnostics.hasError(diagnostics)).toBe(false)

@@ -1,9 +1,8 @@
-import { ast, type Config, type PluginType } from '@kubb/kit'
-import { Diagnostics, memoryStorage } from '@kubb/kit'
+import { ast, type Config, Diagnostics, type PluginType } from '@kubb/kit'
 import type { PluginTs } from '@kubb/plugin-ts'
 import { resolverTs } from '@kubb/plugin-ts'
 import { describe, expect, test } from 'vitest'
-import { createMockedAdapter, createMockedPlugin, createMockedPluginDriver, matchFiles, renderTemplate } from '#mocks'
+import { createMockedAdapter, createMockedPlugin, createMockedPluginDriver, matchFiles, renderTemplate, testConfig as baseConfig } from '#mocks'
 import type { MockedPlugin } from '#mocks'
 import { resolverClient } from '../resolvers/resolverClient.ts'
 import type { ClientOptions, ClientResolvedOptions, ResolverClient } from '../types.ts'
@@ -11,14 +10,7 @@ import { createSdkTemplate } from './sdk.tsx'
 
 type PluginFetch = PluginType<'plugin-fetch', ClientOptions, ClientResolvedOptions, ResolverClient>
 
-const testConfig: Config = {
-  root: '.',
-  input: '',
-  output: { path: 'test' },
-  plugins: [],
-  adapter: createMockedAdapter(),
-  storage: memoryStorage(),
-}
+const testConfig: Config = { ...baseConfig, input: '' }
 
 const defaultOptions: PluginFetch['resolvedOptions'] = {
   output: { path: '.', mode: 'directory', banner: '/* eslint-disable no-alert, no-console */' },

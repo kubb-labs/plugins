@@ -4,7 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, createKubb } from '@kubb/core'
+import { Hookable, createKubb, type UserConfig } from '@kubb/core'
 import { pluginClient } from '@kubb/plugin-client'
 import { pluginCypress } from '@kubb/plugin-cypress'
 import { pluginFaker } from '@kubb/plugin-faker'
@@ -16,7 +16,7 @@ import { pluginSwr } from '@kubb/plugin-swr'
 import { pluginTs, resolverTs } from '@kubb/plugin-ts'
 import { pluginVueQuery } from '@kubb/plugin-vue-query'
 import { pluginZod } from '@kubb/plugin-zod'
-import { type Config, Diagnostics, type KubbHooks, fsStorage } from 'kubb/kit'
+import { Diagnostics, type KubbHooks, type Plugin } from 'kubb/kit'
 import { describe, expect, test } from 'vitest'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -24,10 +24,8 @@ const __dirname = path.dirname(__filename)
 
 const version = '3.0.x'
 
-type BuildConfig = Omit<Config, 'plugins'> & { plugins: unknown }
-
 /** Every generator that emits an operation, so a renamed declaration shows up in each of them. */
-function allGenerators(client: unknown) {
+function allGenerators(client: Plugin) {
   return [
     pluginTs(),
     pluginZod(),
@@ -42,7 +40,7 @@ function allGenerators(client: unknown) {
   ]
 }
 
-const configs: Array<{ name: string; config: BuildConfig }> = [
+const configs: Array<{ name: string; config: UserConfig }> = [
   // ─── operation declarations that collide with each other ─────────────────
   {
     name: 'operationsWithCustomClient',
@@ -51,7 +49,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/operationNameCollisions.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false }),
-      storage: fsStorage(),
       plugins: allGenerators(pluginClient({ importPath: '@example/client' })),
     },
   },
@@ -65,7 +62,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/fileNameCollisions.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false }),
-      storage: fsStorage(),
       plugins: allGenerators(pluginFetch({ validator: 'zod' })),
     },
   },
@@ -79,7 +75,6 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
       input: '../../schemas/3.0.x/nameCollisions.yaml',
       output: { path: './gen', barrel: false },
       adapter: adapterOas({ validate: false }),
-      storage: fsStorage(),
       plugins: [pluginTs({ resolver: { name: (name) => `Api${resolverTs.name(name)}` } }), pluginZod(), pluginFetch({ validator: 'zod' }), pluginFaker()],
     },
   },
@@ -95,16 +90,16 @@ describe(`name collisions ${version}`, () => {
         // Root the build in the temp dir, as in a real project, so the `.mcp.json` path to
         // `start.ts` (relative to `root`) stays the same between runs.
         root: tmpDir,
-        input: path.resolve(config.root, config.input as string),
+        input: path.resolve(__dirname, config.input as string),
         output: {
           ...config.output,
           path: output,
         },
-      } as Config,
+      },
       {
         hooks: new Hookable<KubbHooks>(),
       },
-    ).safeBuild()
+    ).generate({ lockfile: false })
 
     expect(files.length).toBeGreaterThan(0)
     expect(Diagnostics.hasError(diagnostics)).toBe(false)

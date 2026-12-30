@@ -4,7 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { adapterOas } from '@kubb/adapter-oas'
 import { Hookable, createKubb } from '@kubb/core'
-import { type Config, Diagnostics, fsStorage, type KubbHooks } from 'kubb/kit'
+import { type Config, Diagnostics, type KubbHooks } from 'kubb/kit'
 import { pluginCypress } from '@kubb/plugin-cypress'
 import { pluginFaker } from '@kubb/plugin-faker'
 import { pluginFetch } from '@kubb/plugin-fetch'
@@ -24,7 +24,6 @@ describe("pluginTs({ operations: 'inline' }) with its consumers", () => {
         input: '../../schemas/3.0.x/petStore.yaml',
         output: { path: output, barrel: false },
         adapter: adapterOas({ validate: false }),
-        storage: fsStorage(),
         plugins: [
           pluginTs({ output: { path: './types', barrel: false }, operations: 'inline' }),
           pluginFetch({ output: { path: './clients', barrel: false } }),
@@ -35,7 +34,7 @@ describe("pluginTs({ operations: 'inline' }) with its consumers", () => {
         ],
       } as Config,
       { hooks: new Hookable<KubbHooks>() },
-    ).safeBuild()
+    ).generate({ lockfile: false })
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
   })
 

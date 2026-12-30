@@ -1,22 +1,44 @@
-import { createMockedSetupContext, registeredTemplates } from '#mocks'
+import path from 'node:path'
+import { createKubb } from '@kubb/core'
+import { ast, defineExtension } from '@kubb/kit'
+import { createMockedAdapter } from '#mocks'
 import { describe, expect, test } from 'vitest'
 import { pluginTs } from './plugin.ts'
-import type { EnumOptions, PluginTs, PluginTsOptions, ResolvedEnumOptions } from './types.ts'
+import type { EnumOptions, PluginTsOptions, ResolvedEnumOptions } from './types.ts'
 
-function setup(options: PluginTsOptions) {
-  const plugin = pluginTs(options)
-  const ctx = createMockedSetupContext<PluginTs>()
+const response = ast.factory.createResponse({ statusCode: '200', schema: ast.factory.createSchema({ type: 'string' }) })
+const node = ast.factory.createInput({
+  schemas: [ast.factory.createSchema({ type: 'string', name: 'Pet' })],
+  operations: [ast.factory.createOperation({ operationId: 'listPets', method: 'GET', path: '/pets', responses: [response] })],
+})
 
-  return { run: () => plugin.setup?.(plugin.options ?? {}, ctx), ctx }
+// Runs the plugin in a build, and returns its resolved options with the names of the files it wrote.
+async function buildWith(options: PluginTsOptions) {
+  let resolved: unknown
+  const reader = defineExtension({
+    kind: 'plugin',
+    meta: { name: 'reader' },
+    setup: () => ({
+      finalize(_files, ctx) {
+        resolved = ctx.getPlugin('plugin-ts')?.options
+      },
+    }),
+  })
+  const { files } = await createKubb({
+    input: {},
+    adapter: createMockedAdapter({ parse: async () => ({ node, document: null }) }),
+    output: { path: './gen', write: false },
+    plugins: [pluginTs(options), reader()],
+  }).generate({ throwOnError: true })
+
+  return { options: resolved, files: files.map((file) => path.basename(file.path)) }
 }
 
 describe('pluginTs setup', () => {
   test('accepts the default options and sets them resolved', async () => {
-    const { run, ctx } = setup({})
+    const { options } = await buildWith({})
 
-    await run()
-
-    expect(ctx.setOptions).toHaveBeenCalledExactlyOnceWith(
+    expect(options).toEqual(
       expect.objectContaining({
         output: expect.objectContaining({ path: 'types' }),
         enum: expect.objectContaining({ type: 'asConst' }),
@@ -25,7 +47,12 @@ describe('pluginTs setup', () => {
         optionalType: 'questionToken',
       }),
     )
-    expect(registeredTemplates(ctx)).toHaveLength(2)
+  })
+
+  test("writes the types of schemas and operations when `operations` is 'export'", async () => {
+    const { files } = await buildWith({ operations: 'export' })
+
+    expect(files).toEqual(['Pet.ts', 'ListPets.ts'])
   })
 
   test.each<[name: string, enumOptions: EnumOptions, expected: ResolvedEnumOptions]>([
@@ -34,13 +61,9 @@ describe('pluginTs setup', () => {
     ['keyCasing', { keyCasing: 'pascalCase' }, { type: 'asConst', constCasing: 'camelCase', typeSuffix: 'Key', keyCasing: 'pascalCase' }],
     ['type', { type: 'asConst' }, { type: 'asConst', constCasing: 'camelCase', typeSuffix: 'Key', keyCasing: 'none' }],
   ])('resolves an override that sets only enum.%s like the plugin option', async (_name, enumOptions, expected) => {
-    const { run, ctx } = setup({ enum: enumOptions, override: [{ type: 'tag', pattern: 'pet', options: { enum: enumOptions } }] })
+    const { options } = await buildWith({ enum: enumOptions, override: [{ type: 'tag', pattern: 'pet', options: { enum: enumOptions } }] })
 
-    await run()
-
-    expect(ctx.setOptions).toHaveBeenCalledExactlyOnceWith(
-      expect.objectContaining({ enum: expected, override: [{ type: 'tag', pattern: 'pet', options: { enum: expected } }] }),
-    )
+    expect(options).toEqual(expect.objectContaining({ enum: expected, override: [{ type: 'tag', pattern: 'pet', options: { enum: expected } }] }))
   })
 
   test('keeps an override that sets every enum field, or no enum', async () => {
@@ -48,10 +71,9 @@ describe('pluginTs setup', () => {
       { type: 'tag', pattern: 'pet', options: { enum: { type: 'enum', constCasing: 'camelCase', typeSuffix: 'Key', keyCasing: 'none' } } },
       { type: 'tag', pattern: 'store', options: { syntaxType: 'interface' } },
     ]
-    const { run, ctx } = setup({ override })
 
-    await run()
+    const { options } = await buildWith({ override })
 
-    expect(ctx.setOptions).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ override }))
+    expect(options).toEqual(expect.objectContaining({ override }))
   })
 })

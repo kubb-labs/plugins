@@ -1,5 +1,6 @@
 import { namedFile } from '@internals/shared'
 import { ast, casing, code, defineTemplate } from '@kubb/kit'
+import { Const, File, Function } from '@kubb/renderer-jsx'
 import type { PluginMsw } from '../types'
 
 /**
@@ -17,33 +18,21 @@ export const handlersOperations = defineTemplate<PluginMsw>({
 
     const own = ctx.from().resolver
     const handlerRefs = nodes.map((node) => own.handler.name(node))
-    const imports = code.join(handlerRefs).imports.map((imp) => ({ ...imp, root: file.path }))
+    const { imports } = code.join(handlerRefs)
     const handlers = handlerRefs.map((ref) => `${ref}(undefined, options)`)
 
-    return [
-      ast.factory.createFile({
-        ...file,
-        imports,
-        sources: [
-          ast.factory.createSource({
-            name: createHandlersName,
-            export: true,
-            nodes: [
-              ast.factory.createFunction({
-                name: createHandlersName,
-                export: true,
-                params: 'options?: { baseURL?: string }',
-                nodes: [ast.factory.createText(`return [${handlers.join(', ')}] as const`)],
-              }),
-            ],
-          }),
-          ast.factory.createSource({
-            name: handlersName,
-            export: true,
-            nodes: [ast.factory.createConst({ name: handlersName, export: true, nodes: [ast.factory.createText(`${createHandlersName}()`)] })],
-          }),
-        ],
-      }),
-    ]
+    return (
+      <File {...file}>
+        {imports.map((imp) => (
+          <File.Import key={imp.path} names={ast.file.getNames(imp)} root={file.path} path={imp.path} />
+        ))}
+        <Function name={createHandlersName} export params="options?: { baseURL?: string }">
+          {`return [${handlers.join(', ')}] as const`}
+        </Function>
+        <Const name={handlersName} export>
+          {`${createHandlersName}()`}
+        </Const>
+      </File>
+    )
   },
 })

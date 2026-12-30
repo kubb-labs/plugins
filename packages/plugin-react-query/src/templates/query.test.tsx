@@ -322,21 +322,9 @@ describe('queryGenerator queryKey', () => {
       resolver: resolverReactQuery,
     })
 
-    const file = driver.fileManager.files[0]
-    const keySource = file?.sources.find((s) => 'name' in s && s.name === 'findPetsByTagsQueryKey')
-    expect(keySource).toMatchObject({
-      name: 'findPetsByTagsQueryKey',
-      export: true,
-      nodes: [
-        expect.objectContaining({
-          kind: 'ArrowFunction',
-          nodes: [
-            expect.objectContaining({
-              value: "['customPrefix', { url: '/pet/findByTags' }, ...(query ? [query] : [])] as const",
-            }),
-          ],
-        }),
-      ],
-    })
+    const source = rawSources(driver.fileManager.files).join('\n')
+    expect(source).toContain(
+      "export const findPetsByTagsQueryKey = ({ query }: Omit<FindPetsByTagsOptions, 'headers'>) => ['customPrefix', { url: '/pet/findByTags' }, ...(query ? [query] : [])] as const",
+    )
   })
 })

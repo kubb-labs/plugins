@@ -341,7 +341,7 @@ describe(`Main OpenAPI ${version}`, () => {
       {
         hooks: new Hookable<KubbHooks>(),
       },
-    ).safeBuild()
+    ).generate({ lockfile: false })
 
     expect(files.length).toBeGreaterThan(1)
     expect(Diagnostics.hasError(diagnostics)).toBe(false)

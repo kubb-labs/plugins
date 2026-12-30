@@ -66,7 +66,7 @@ The source of every plugin runs on Kubb v5 (5.45 or later) and v6. Each Kubb maj
 
 - Import from `@kubb/kit` and `@kubb/renderer-jsx`, never from `kubb/kit` or `kubb/jsx`. A project can run the plugins with only `@kubb/core` installed.
 - Leave out APIs that [v6 removes](https://kubb.dev/docs/5.x/reference/deprecations).
-- To test against a local v6, uncomment `overrides` in `pnpm-workspace.yaml` and run `pnpm install`. Do not commit that change.
+- To test against a local v6, apply the two `sed` commands of the `release-v6` job, uncomment `overrides` in `pnpm-workspace.yaml`, and run `pnpm install --no-frozen-lockfile`, in that order. Do not commit those changes.
 
 ### Plugin docs and metadata
 
