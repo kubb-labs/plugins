@@ -54,14 +54,6 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "imports": {
-    "#kubb/kit": {
-      "types": [
-        "kubb/kit",
-        "@kubb/kit"
-      ]
-    }
-  },
   "exports": {
     ".": {
       "import": {
@@ -104,15 +96,11 @@
     "typescript": "catalog:"
   },
   "peerDependencies": {
-    "@kubb/adapter-oas": "catalog:peers",
     "@kubb/kit": "catalog:peers",
     "kubb": "catalog:peers",
     "ky": "^2.0.0"
   },
   "peerDependenciesMeta": {
-    "@kubb/adapter-oas": {
-      "optional": true
-    },
     "@kubb/kit": {
       "optional": true
     },

@@ -51,20 +51,6 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "imports": {
-    "#kubb/kit": {
-      "types": [
-        "kubb/kit",
-        "@kubb/kit"
-      ]
-    },
-    "#kubb/renderer-jsx": {
-      "types": [
-        "kubb/jsx",
-        "@kubb/renderer-jsx"
-      ]
-    }
-  },
   "exports": {
     ".": {
       "import": {
@@ -104,16 +90,12 @@
     "msw": "^3.0.13"
   },
   "peerDependencies": {
-    "@kubb/adapter-oas": "catalog:peers",
     "@kubb/kit": "catalog:peers",
     "@kubb/renderer-jsx": "catalog:peers",
     "kubb": "catalog:peers",
     "msw": "^3.0.0"
   },
   "peerDependenciesMeta": {
-    "@kubb/adapter-oas": {
-      "optional": true
-    },
     "@kubb/kit": {
       "optional": true
     },

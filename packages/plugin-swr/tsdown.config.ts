@@ -1,4 +1,4 @@
 import { defineConfig } from 'tsdown'
 import { packageBuilds } from '../../configs/tsdown.ts'
 
-export default defineConfig(packageBuilds({ deps: { neverBundle: [/^@kubb\/plugin-/, '@types/react'], alwaysBundle: [/@internals/] } }))
+export default defineConfig(packageBuilds({ deps: { neverBundle: [/^@kubb\//, '@types/react'], alwaysBundle: [/@internals/] } }))

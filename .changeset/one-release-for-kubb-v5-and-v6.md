@@ -19,8 +19,10 @@
 Run the same release on Kubb v5 and on the v6 beta, from `6.0.0-beta.1`.
 
 - The generated code is the same.
-- A plugin now loads the Kubb version of your project instead of installing its own. This works with npm, pnpm, Yarn (including Plug'n'Play), and Bun, without extra installs.
+- A plugin now uses the Kubb version of your project instead of installing its own. With npm, pnpm, Yarn, and Bun you install nothing extra.
 - A project that only uses `@kubb/core` still does not install `kubb`.
+- With Yarn Plug'n'Play, add `@kubb/ast`, `@kubb/kit`, and `@kubb/renderer-jsx` to your project, in the same version as Kubb.
+- In a pnpm monorepo that has both Kubb v5 and v6, add `@kubb/kit` and `@kubb/renderer-jsx` to each package that uses Kubb. Without them, the v5 packages generate no files.
 
 ```bash
 npm install kubb@beta @kubb/plugin-ts@latest

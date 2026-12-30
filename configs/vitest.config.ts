@@ -1,4 +1,3 @@
-import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
@@ -34,8 +33,6 @@ export default defineConfig({
     },
   },
   resolve: {
-    // Vite looks up a `#` name only in the `imports` of a package that has them, so the path in tsconfig.json is not enough.
-    alias: { '#mocks': fileURLToPath(new URL('./test/mocks.ts', import.meta.url)) },
     tsconfigPaths: true,
   },
 })

@@ -4,10 +4,8 @@ import { describe, expect, test } from 'vitest'
 
 type PackageJSON = {
   dependencies?: Record<string, string>
-  devDependencies?: Record<string, string>
   peerDependencies?: Record<string, string>
   peerDependenciesMeta?: Record<string, { optional?: boolean }>
-  imports?: Record<string, { types: Array<string> }>
 }
 type Manifest = { name: string; runtimeDependencies?: Record<string, string>; compatibility: { kubb: string } }
 
@@ -35,47 +33,28 @@ const rows = plugins.flatMap(({ manifest, pkg }) =>
 )
 
 // Optional peers a project keeps in `devDependencies`, or that the generated code never imports
-const notRuntime = new Set([
-  '@faker-js/faker',
-  '@kubb/adapter-oas',
-  '@kubb/kit',
-  '@kubb/renderer-jsx',
-  'cypress',
-  'kubb',
-  'msw',
-  'typescript',
-  '@typescript/typescript6',
-])
+const notRuntime = new Set(['@faker-js/faker', 'cypress', 'kubb', 'msw', 'typescript', '@typescript/typescript6'])
 
 describe('Kubb version range', () => {
   const workspace = readFileSync(new URL('../../pnpm-workspace.yaml', import.meta.url), 'utf8')
   // The `catalog` entry this repository installs, then the `peers` entry the plugins publish.
   const [installedRange, peerRange] = [...workspace.matchAll(/^ +'@kubb\/kit': (.+)$/gm)].map((match) => match[1]!)
-  const kubbPackages = ['@kubb/adapter-oas', '@kubb/kit', '@kubb/renderer-jsx', 'kubb']
+  const kubbPackages = ['@kubb/kit', '@kubb/renderer-jsx', 'kubb']
 
   test('publishes one range that covers the installed Kubb', () => {
-    expect(kubbPackages.map((name) => workspace.replaceAll("'", '').includes(`    ${name}: ${peerRange}\n`))).toStrictEqual([true, true, true, true])
+    expect(kubbPackages.map((name) => workspace.replaceAll("'", '').includes(`    ${name}: ${peerRange}\n`))).toStrictEqual([true, true, true])
     expect(isRangeSubset(installedRange!, peerRange!)).toBe(true)
   })
 
   test.each(plugins)('$manifest.name runs on the Kubb version of the project', ({ manifest, pkg }) => {
     expect(manifest.compatibility.kubb).toBe(peerRange)
-    // The places `loadKubb` looks for Kubb. Yarn Plug'n'Play only lets a plugin load the packages it lists.
-    const peers = kubbPackages.filter((name) => name !== '@kubb/renderer-jsx' || name in (pkg.devDependencies ?? {}))
-    expect(peers.map((name) => [name, pkg.peerDependencies?.[name]])).toStrictEqual(peers.map((name) => [name, 'catalog:peers']))
-    // Required, `kubb` installs the CLI and Studio in a project that only uses `@kubb/core`, and Yarn warns about the others
-    expect(peers.filter((name) => !pkg.peerDependenciesMeta?.[name]?.optional)).toStrictEqual([])
+    expect(pkg.peerDependencies).toHaveProperty(['@kubb/kit'])
+    expect(kubbPackages.filter((name) => pkg.peerDependencies?.[name] && pkg.peerDependencies[name] !== 'catalog:peers')).toStrictEqual([])
     // A dependency can install the other Kubb major inside the plugin
     expect(kubbPackages.filter((name) => pkg.dependencies?.[name])).toStrictEqual([])
-  })
-
-  test.each(plugins)('the types of $manifest.name come from the Kubb version of the project', ({ pkg }) => {
-    const jsx = '@kubb/renderer-jsx' in (pkg.devDependencies ?? {})
-
-    expect(pkg.imports).toStrictEqual({
-      '#kubb/kit': { types: ['kubb/kit', '@kubb/kit'] },
-      ...(jsx ? { '#kubb/renderer-jsx': { types: ['kubb/jsx', '@kubb/renderer-jsx'] } } : {}),
-    })
+    // Required, `kubb` installs the CLI and Studio in a project that only uses `@kubb/core`, and Yarn warns about the others
+    expect(pkg.peerDependencies).toHaveProperty('kubb')
+    expect(kubbPackages.filter((name) => pkg.peerDependencies?.[name] && !pkg.peerDependenciesMeta?.[name]?.optional)).toStrictEqual([])
   })
 })
 
