@@ -1,0 +1,5 @@
+export { createOfficeWeatherStory } from './createOfficeWeatherStory'
+export { createOfficeWeatherstoryResponse, createOfficeWeatherstoryStatus200 } from './createOfficeWeatherstoryOperation'
+export { createPoint } from './createPoint'
+export { createPointGeoJson } from './createPointGeoJson'
+export { createPointPath, createPointResponse, createPointStatus200 } from './createPointOperation'
