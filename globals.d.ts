@@ -1,6 +1,7 @@
 /// <reference no-default-lib="true" />
 /// <reference lib="esnext" />
-/// <reference types="@kubb/plugin-barrel" />
+// On Kubb v5 this loads the `output.barrel` option, which `@kubb/plugin-barrel` adds to the types.
+/// <reference types="kubb/kit" />
 /**
  * Copy of `@total-typescript/ts-reset`
  * @link
