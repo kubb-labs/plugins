@@ -2,9 +2,22 @@
   "$schema": "./node_modules/fallow/schema.json",
   "rules": {
     // Off by default: an exported signature that uses a type its file does not export.
-    "private-type-leaks": "warn",
+    "private-type-leak": "warn",
     // A pull request that adds an import cycle fails.
-    "circular-dependencies": "error"
+    "circular-dependency": "error",
+    // Fallow 4 lowers these to a warning by default. Kept as errors, so they still fail a pull request.
+    "duplicate-export": "error",
+    "dynamic-segment-name-conflict": "error",
+    "high-cognitive-complexity": "error",
+    "high-crap-score": "error",
+    "high-cyclomatic-complexity": "error",
+    "misconfigured-dependency-override": "error",
+    "route-collision": "error",
+    "unresolved-catalog-reference": "error",
+    "unresolved-import": "error",
+    "unused-class-member": "error",
+    "unused-enum-member": "error",
+    "unused-file": "error"
   },
   // Published packages: other repositories import their exports and class members.
   "publicPackages": ["@kubb/*"],
@@ -20,6 +33,11 @@
   ],
   // A type that only its own file uses stays exported, so the signatures that use it can be named.
   "ignoreExportsUsedInFile": { "type": true },
+  // Fallow 4 skips all test files here by default. Kept: only `*.test.*` files are skipped.
+  "duplication": {
+    "tests": { "ignore": false },
+    "ignore": ["**/*.test.*"]
+  },
   "workspaces": {
     "settings": {
       // Only the generated code imports these, and it is ignored above or not committed.

@@ -255,8 +255,10 @@ jobs:
 
       # Fails the job when the pull request adds a finding. Older findings do not fail it.
       - name: Audit changed code
-        uses: fallow-rs/fallow@8487ec685dec4d9abb3b132d1bb54e8ffb36cd6a # v3.55.0
+        uses: fallow-rs/fallow@79cb25b6b597cb95599d61d7afc10c332c29ffbb # v4.1.0
         with:
+          # The same version as `fallow` in package.json, which the action does not read.
+          version: '4.1.0'
           command: audit
           comment: true
           # Fork pull requests get a read-only token, so they keep the line annotations instead.
