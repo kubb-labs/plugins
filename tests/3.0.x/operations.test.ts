@@ -3,8 +3,8 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, createKubb } from '@kubb/core'
-import { type Config, Diagnostics, type KubbHooks } from 'kubb/kit'
+import { createKubb } from '@kubb/core'
+import { type Config, Diagnostics } from 'kubb/kit'
 import { pluginCypress } from '@kubb/plugin-cypress'
 import { pluginFaker } from '@kubb/plugin-faker'
 import { pluginFetch } from '@kubb/plugin-fetch'
@@ -18,23 +18,20 @@ const output = path.join(__dirname, `.operation-types-${Date.now()}`)
 
 describe("pluginTs({ operations: 'inline' }) with its consumers", () => {
   beforeAll(async () => {
-    const { diagnostics } = await createKubb(
-      {
-        root: __dirname,
-        input: '../../schemas/3.0.x/petStore.yaml',
-        output: { path: output, barrel: false },
-        adapter: adapterOas({ validate: false }),
-        plugins: [
-          pluginTs({ output: { path: './types', barrel: false }, operations: 'inline' }),
-          pluginFetch({ output: { path: './clients', barrel: false } }),
-          pluginReactQuery({ output: { path: './hooks', barrel: false }, hooks: true, infinite: { queryParam: 'status', initialPageParam: 'available' } }),
-          pluginFaker({ output: { path: './mocks', barrel: false } }),
-          pluginMsw({ output: { path: './msw', barrel: false }, parser: 'faker' }),
-          pluginCypress({ output: { path: './cypress', barrel: false } }),
-        ],
-      } as Config,
-      { hooks: new Hookable<KubbHooks>() },
-    ).generate({ lockfile: false })
+    const { diagnostics } = await createKubb({
+      root: __dirname,
+      input: '../../schemas/3.0.x/petStore.yaml',
+      output: { path: output, barrel: false },
+      adapter: adapterOas({ validate: false }),
+      plugins: [
+        pluginTs({ output: { path: './types', barrel: false }, operations: 'inline' }),
+        pluginFetch({ output: { path: './clients', barrel: false } }),
+        pluginReactQuery({ output: { path: './hooks', barrel: false }, hooks: true, infinite: { queryParam: 'status', initialPageParam: 'available' } }),
+        pluginFaker({ output: { path: './mocks', barrel: false } }),
+        pluginMsw({ output: { path: './msw', barrel: false }, parser: 'faker' }),
+        pluginCypress({ output: { path: './cypress', barrel: false } }),
+      ],
+    } as Config).generate({ lockfile: false })
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
   })
 

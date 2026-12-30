@@ -5,13 +5,13 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, createKubb } from '@kubb/core'
+import { createKubb } from '@kubb/core'
 import { pluginAxios } from '@kubb/plugin-axios'
 import { pluginBarrel } from '@kubb/plugin-barrel'
 import { pluginFetch } from '@kubb/plugin-fetch'
 import { pluginKy } from '@kubb/plugin-ky'
 import { pluginTs } from '@kubb/plugin-ts'
-import { type Config, Diagnostics, type KubbHooks } from 'kubb/kit'
+import { type Config, Diagnostics } from 'kubb/kit'
 import { Rolldown } from 'tsdown'
 import { describe, expect, test } from 'vitest'
 
@@ -20,16 +20,13 @@ const compiler = path.join(path.dirname(createRequire(import.meta.url).resolve('
 
 async function generate(clientPlugin: unknown, input: string) {
   const output = await fs.mkdtemp(path.join(os.tmpdir(), 'kubb-test-runtime-barrel-'))
-  const { diagnostics } = await createKubb(
-    {
-      root: dirname,
-      input: `../../schemas/3.0.x/${input}`,
-      output: { path: output, barrel: { type: 'named' } },
-      adapter: adapterOas({ validate: false }),
-      plugins: [pluginBarrel(), pluginTs({ output: { path: './types', barrel: { type: 'named' } } }), clientPlugin],
-    } as Config,
-    { hooks: new Hookable<KubbHooks>() },
-  ).generate({ lockfile: false })
+  const { diagnostics } = await createKubb({
+    root: dirname,
+    input: `../../schemas/3.0.x/${input}`,
+    output: { path: output, barrel: { type: 'named' } },
+    adapter: adapterOas({ validate: false }),
+    plugins: [pluginBarrel(), pluginTs({ output: { path: './types', barrel: { type: 'named' } } }), clientPlugin],
+  } as Config).generate({ lockfile: false })
   expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
   return output
