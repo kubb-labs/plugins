@@ -252,7 +252,7 @@ async function renderInBuild({
   const { hooks } = plugin as unknown as { hooks: Record<string, Visitor['start']> }
   const start = returned?.visitor?.start ?? hooks['kubb:plugin:visit:start']!
   const end = returned?.visitor?.end ?? hooks['kubb:plugin:visit:end']!
-  const visitContext: { dispatch: (options: { result: Array<ast.FileNode> }) => void } = { hooks: noHooks, dispatch: () => {}, ...ctx }
+  const visitContext = { hooks: noHooks, dispatch: (_options: { result: Array<ast.FileNode> }) => {}, ...ctx }
   // Kit on v5 hands its files to `ctx.dispatch`. Kit on v6 returns them from each step of the visitor.
   const collect = (result: unknown) => {
     if (Array.isArray(result)) visitContext.dispatch({ result })
