@@ -6,8 +6,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
 import { createKubb, type UserConfig } from '@kubb/core'
+import { defineConfig } from 'kubb/config'
 import { Diagnostics } from 'kubb/kit'
-import { pluginBarrel } from '@kubb/plugin-barrel'
 import { pluginFetch } from '@kubb/plugin-fetch'
 import { pluginTs } from '@kubb/plugin-ts'
 import { pluginValibot } from '@kubb/plugin-valibot'
@@ -222,17 +222,19 @@ describe(`plugin-fetch options ${version}`, () => {
   test('sdk classes keep a distinct name from schema models in the barrel', async () => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-fetch-barrel-`))
     const output = path.join(tmpDir, 'gen')
-    const { files, diagnostics } = await createKubb({
-      root: __dirname,
-      input: '../../schemas/3.0.x/petStore.yaml',
-      output: { path: output, barrel: { type: 'named' } },
-      adapter: adapterOas({ validate: false, enums: 'root' }),
-      plugins: [
-        pluginBarrel(),
-        pluginTs({ output: { path: './types', barrel: { type: 'named' }, mode: 'directory' } }),
-        pluginFetch({ output: { path: './clients', barrel: { type: 'named' }, mode: 'directory' }, sdk: {} }),
-      ],
-    }).generate({ lockfile: false })
+    const { files, diagnostics } = await createKubb(
+      // `defineConfig` adds the barrel plugin on Kubb v5. Kubb v6 writes the barrels itself.
+      defineConfig({
+        root: __dirname,
+        input: '../../schemas/3.0.x/petStore.yaml',
+        output: { path: output, barrel: { type: 'named' } },
+        adapter: adapterOas({ validate: false, enums: 'root' }),
+        plugins: [
+          pluginTs({ output: { path: './types', barrel: { type: 'named' }, mode: 'directory' } }),
+          pluginFetch({ output: { path: './clients', barrel: { type: 'named' }, mode: 'directory' }, sdk: {} }),
+        ],
+      }),
+    ).generate({ lockfile: false })
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 

@@ -5,9 +5,9 @@ import { fileURLToPath } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
 import { createKubb, type UserConfig } from '@kubb/core'
+import { defineConfig } from 'kubb/config'
 import { Diagnostics } from 'kubb/kit'
 import { pluginKy } from '@kubb/plugin-ky'
-import { pluginBarrel } from '@kubb/plugin-barrel'
 import { pluginTs } from '@kubb/plugin-ts'
 import { describe, expect, test } from 'vitest'
 
@@ -107,17 +107,19 @@ describe(`plugin-ky options ${version}`, () => {
   test('sdk classes keep a distinct name from schema models in the barrel', async () => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-ky-barrel-`))
     const output = path.join(tmpDir, 'gen')
-    const { files, diagnostics } = await createKubb({
-      root: __dirname,
-      input: '../../schemas/3.0.x/petStore.yaml',
-      output: { path: output, barrel: { type: 'named' } },
-      adapter: adapterOas({ validate: false, enums: 'root' }),
-      plugins: [
-        pluginBarrel(),
-        pluginTs({ output: { path: './types', barrel: { type: 'named' }, mode: 'directory' } }),
-        pluginKy({ output: { path: './clients', barrel: { type: 'named' }, mode: 'directory' }, sdk: {} }),
-      ],
-    }).generate({ lockfile: false })
+    const { files, diagnostics } = await createKubb(
+      // `defineConfig` adds the barrel plugin on Kubb v5. Kubb v6 writes the barrels itself.
+      defineConfig({
+        root: __dirname,
+        input: '../../schemas/3.0.x/petStore.yaml',
+        output: { path: output, barrel: { type: 'named' } },
+        adapter: adapterOas({ validate: false, enums: 'root' }),
+        plugins: [
+          pluginTs({ output: { path: './types', barrel: { type: 'named' }, mode: 'directory' } }),
+          pluginKy({ output: { path: './clients', barrel: { type: 'named' }, mode: 'directory' }, sdk: {} }),
+        ],
+      }),
+    ).generate({ lockfile: false })
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 

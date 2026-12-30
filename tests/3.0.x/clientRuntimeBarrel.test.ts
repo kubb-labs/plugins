@@ -7,10 +7,10 @@ import { fileURLToPath } from 'node:url'
 import { adapterOas } from '@kubb/adapter-oas'
 import { createKubb } from '@kubb/core'
 import { pluginAxios } from '@kubb/plugin-axios'
-import { pluginBarrel } from '@kubb/plugin-barrel'
 import { pluginFetch } from '@kubb/plugin-fetch'
 import { pluginKy } from '@kubb/plugin-ky'
 import { pluginTs } from '@kubb/plugin-ts'
+import { defineConfig } from 'kubb/config'
 import { type Config, Diagnostics } from 'kubb/kit'
 import { Rolldown } from 'tsdown'
 import { describe, expect, test } from 'vitest'
@@ -20,13 +20,16 @@ const compiler = path.join(path.dirname(createRequire(import.meta.url).resolve('
 
 async function generate(clientPlugin: unknown, input: string) {
   const output = await fs.mkdtemp(path.join(os.tmpdir(), 'kubb-test-runtime-barrel-'))
-  const { diagnostics } = await createKubb({
-    root: dirname,
-    input: `../../schemas/3.0.x/${input}`,
-    output: { path: output, barrel: { type: 'named' } },
-    adapter: adapterOas({ validate: false }),
-    plugins: [pluginBarrel(), pluginTs({ output: { path: './types', barrel: { type: 'named' } } }), clientPlugin],
-  } as Config).generate({ lockfile: false })
+  const { diagnostics } = await createKubb(
+    // `defineConfig` adds the barrel plugin on Kubb v5. Kubb v6 writes the barrels itself.
+    defineConfig({
+      root: dirname,
+      input: `../../schemas/3.0.x/${input}`,
+      output: { path: output, barrel: { type: 'named' } },
+      adapter: adapterOas({ validate: false }),
+      plugins: [pluginTs({ output: { path: './types', barrel: { type: 'named' } } }), clientPlugin],
+    } as Config),
+  ).generate({ lockfile: false })
   expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
   return output
