@@ -24,6 +24,6 @@ export type FindArtifactsResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type FindArtifactsResponse = FindArtifactsStatus200

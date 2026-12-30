@@ -262,7 +262,8 @@ export const typeOperation = defineTemplate<PluginTs>({
       return renderSchemaType({
         schema: {
           ...(http.responses.getUnion(node, resolver) ?? ast.factory.createSchema({ type: 'unknown' })),
-          description: 'Union of all possible responses',
+          // `getUnion` leaves the other responses out once a success response has a body.
+          description: http.responses.filterSuccess(node).some(hasSchema) ? 'Union of the success response bodies' : 'Union of all possible responses',
         },
         name: responseName,
       })

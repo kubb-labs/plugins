@@ -24,6 +24,6 @@ export type ListUploadsResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type ListUploadsResponse = ListUploadsStatus200

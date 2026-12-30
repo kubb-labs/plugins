@@ -24,6 +24,6 @@ export type GetCookiesResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type GetCookiesResponse = GetCookiesStatus200
