@@ -1,13 +1,21 @@
 import path, { resolve } from 'node:path'
 import { createFilePrinter, createKubb } from '@kubb/core'
-import type { Adapter, AdapterType, Config, TemplateContext, PrinterFactory, KubbHooks, Memo, NormalizedPlugin, PluginType, Template } from '@kubb/kit'
-import { ast, casing, defineExtension, defineTemplate, Diagnostics, Hookable, memo } from '@kubb/kit'
+import type { Adapter, AdapterType, Config, TemplateContext, PrinterFactory, Memo, NormalizedPlugin, PluginType, Template } from '@kubb/kit'
+import { ast, casing, defineExtension, defineTemplate, Diagnostics, memo } from '@kubb/kit'
 import type { Options } from 'prettier'
 import { format as prettierFormat } from 'prettier'
 import pluginTypescript from 'prettier/plugins/typescript'
 import { expect } from 'vitest'
 
 // Test helpers copied from kubb's former `kubb/kit/testing` entry, so kubb ships no Vitest-backed API.
+
+/**
+ * Stands in for the hook emitter that Kubb v5 puts on a context. No test listens to it, and Kubb v6 has none.
+ */
+const noHooks = {
+  hook: () => () => {},
+  callHook: async () => {},
+}
 
 function memoOn(store: Map<string, unknown>): Memo {
   const cached = (key: string, compute: () => unknown) => memo(store, key, compute)
@@ -96,7 +104,7 @@ export type MockedPluginDriver = {
   getResolver: (pluginName: string) => unknown
   memo: Memo
   fileManager: MockedFileManager
-  hooks?: Hookable<KubbHooks>
+  hooks?: typeof noHooks
   input?: { node: ast.InputNode; document: unknown; sources: Array<string> | undefined } | null
 }
 
@@ -201,7 +209,7 @@ function createMockedPluginContext<TOptions extends PluginType>(opts: RenderTemp
     addFile: async (...files: Array<ast.FileNode>) => opts.driver.fileManager.add(...files),
     upsertFile: async (...files: Array<ast.FileNode>) => opts.driver.fileManager.upsert(...files),
     getFile: (path: string) => opts.driver.fileManager.files.find((file) => file.path === path),
-    hooks: opts.driver.hooks ?? new Hookable<KubbHooks>(),
+    hooks: opts.driver.hooks ?? noHooks,
     warn: (message: string) => console.warn(message),
     error: (message: string) => console.error(message),
     info: (message: string) => console.info(message),
@@ -244,7 +252,7 @@ async function renderInBuild({
   const { hooks } = plugin as unknown as { hooks: Record<string, Visitor['start']> }
   const start = returned?.visitor?.start ?? hooks['kubb:plugin:visit:start']!
   const end = returned?.visitor?.end ?? hooks['kubb:plugin:visit:end']!
-  const visitContext = { hooks: new Hookable<KubbHooks>(), dispatch: () => {}, ...ctx }
+  const visitContext = { hooks: noHooks, dispatch: () => {}, ...ctx }
   await start(visitContext)
   // Without registered templates, kit on v5 takes the plugin for one that also writes schema files.
   ctx.memo.set(`${name}:templates`, undefined)

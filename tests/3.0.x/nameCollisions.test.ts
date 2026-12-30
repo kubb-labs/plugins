@@ -4,7 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, createKubb, type UserConfig } from '@kubb/core'
+import { createKubb, type UserConfig } from '@kubb/core'
 import { pluginClient } from '@kubb/plugin-client'
 import { pluginCypress } from '@kubb/plugin-cypress'
 import { pluginFaker } from '@kubb/plugin-faker'
@@ -16,7 +16,7 @@ import { pluginSwr } from '@kubb/plugin-swr'
 import { pluginTs, resolverTs } from '@kubb/plugin-ts'
 import { pluginVueQuery } from '@kubb/plugin-vue-query'
 import { pluginZod } from '@kubb/plugin-zod'
-import { Diagnostics, type KubbHooks, type Plugin } from 'kubb/kit'
+import { Diagnostics, type Plugin } from 'kubb/kit'
 import { describe, expect, test } from 'vitest'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -84,22 +84,17 @@ describe(`name collisions ${version}`, () => {
   test.each(configs)('config testing with config as $name', async ({ name, config }) => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-${name}-`))
     const output = path.join(tmpDir, name)
-    const { files, diagnostics } = await createKubb(
-      {
-        ...config,
-        // Root the build in the temp dir, as in a real project, so the `.mcp.json` path to
-        // `start.ts` (relative to `root`) stays the same between runs.
-        root: tmpDir,
-        input: path.resolve(__dirname, config.input as string),
-        output: {
-          ...config.output,
-          path: output,
-        },
+    const { files, diagnostics } = await createKubb({
+      ...config,
+      // Root the build in the temp dir, as in a real project, so the `.mcp.json` path to
+      // `start.ts` (relative to `root`) stays the same between runs.
+      root: tmpDir,
+      input: path.resolve(__dirname, config.input as string),
+      output: {
+        ...config.output,
+        path: output,
       },
-      {
-        hooks: new Hookable<KubbHooks>(),
-      },
-    ).generate({ lockfile: false })
+    }).generate({ lockfile: false })
 
     expect(files.length).toBeGreaterThan(0)
     expect(Diagnostics.hasError(diagnostics)).toBe(false)

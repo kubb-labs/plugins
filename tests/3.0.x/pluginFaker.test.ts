@@ -7,8 +7,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, createKubb, type UserConfig } from '@kubb/core'
-import { ast, Diagnostics, type KubbHooks } from 'kubb/kit'
+import { createKubb, type UserConfig } from '@kubb/core'
+import { ast, Diagnostics } from 'kubb/kit'
 import { pluginFaker } from '@kubb/plugin-faker'
 import { pluginTs } from '@kubb/plugin-ts'
 import { pluginZod } from '@kubb/plugin-zod'
@@ -195,18 +195,13 @@ describe(`plugin-faker options ${version}`, () => {
   test.each(configs)('config testing with config as $name', async ({ name, config }) => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-${name}-`))
     const output = path.join(tmpDir, name)
-    const { files, diagnostics } = await createKubb(
-      {
-        ...config,
-        output: {
-          ...config.output,
-          path: output,
-        },
+    const { files, diagnostics } = await createKubb({
+      ...config,
+      output: {
+        ...config.output,
+        path: output,
       },
-      {
-        hooks: new Hookable<KubbHooks>(),
-      },
-    ).generate({ lockfile: false })
+    }).generate({ lockfile: false })
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 

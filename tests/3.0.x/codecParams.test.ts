@@ -4,8 +4,8 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, createKubb } from '@kubb/core'
-import { type Config, Diagnostics, type KubbHooks } from 'kubb/kit'
+import { createKubb } from '@kubb/core'
+import { type Config, Diagnostics } from 'kubb/kit'
 import { pluginFetch } from '@kubb/plugin-fetch'
 import { pluginMcp } from '@kubb/plugin-mcp'
 import { pluginReactQuery } from '@kubb/plugin-react-query'
@@ -58,16 +58,13 @@ async function loadClient(
   { adapter = {}, revision = '9007199254740993' }: { adapter?: Parameters<typeof adapterOas>[0]; revision?: unknown } = {},
 ) {
   const output = path.join(__dirname, `.codec-${mode}-${Date.now()}`)
-  const { files, diagnostics } = await createKubb(
-    {
-      root: __dirname,
-      input: '../../schemas/3.0.x/codecParams.yaml',
-      output: { path: output, barrel: false },
-      adapter: adapterOas({ validate: false, ...adapter }),
-      plugins,
-    } as Config,
-    { hooks: new Hookable<KubbHooks>() },
-  ).generate({ lockfile: false })
+  const { files, diagnostics } = await createKubb({
+    root: __dirname,
+    input: '../../schemas/3.0.x/codecParams.yaml',
+    output: { path: output, barrel: false },
+    adapter: adapterOas({ validate: false, ...adapter }),
+    plugins,
+  } as Config).generate({ lockfile: false })
   expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
   const requests: Array<ResolvedRequest> = []

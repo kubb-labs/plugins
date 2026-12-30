@@ -4,8 +4,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, createKubb, type UserConfig } from '@kubb/core'
-import { Diagnostics, type KubbHooks } from 'kubb/kit'
+import { createKubb, type UserConfig } from '@kubb/core'
+import { Diagnostics } from 'kubb/kit'
 import { pluginRedoc } from '@kubb/plugin-redoc'
 import { describe, expect, test } from 'vitest'
 
@@ -36,18 +36,13 @@ describe(`plugin-redoc options ${version}`, () => {
   test.each(configs)('config testing with config as $name', async ({ name, config }) => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-${name}-`))
     const output = path.join(tmpDir, name)
-    const { files, diagnostics } = await createKubb(
-      {
-        ...config,
-        output: {
-          ...config.output,
-          path: output,
-        },
+    const { files, diagnostics } = await createKubb({
+      ...config,
+      output: {
+        ...config.output,
+        path: output,
       },
-      {
-        hooks: new Hookable<KubbHooks>(),
-      },
-    ).generate({ lockfile: false })
+    }).generate({ lockfile: false })
 
     expect(files.length).toBeGreaterThan(0)
     expect(Diagnostics.hasError(diagnostics)).toBe(false)

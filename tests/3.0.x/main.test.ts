@@ -4,8 +4,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, createKubb } from '@kubb/core'
-import { type Config, Diagnostics, type KubbHooks } from 'kubb/kit'
+import { createKubb } from '@kubb/core'
+import { type Config, Diagnostics } from 'kubb/kit'
 import { pluginTs } from '@kubb/plugin-ts'
 import { pluginZod } from '@kubb/plugin-zod'
 import { describe, expect, test } from 'vitest'
@@ -330,18 +330,13 @@ describe(`Main OpenAPI ${version}`, () => {
   test.each(configs)('config testing with config as $name', async ({ name, config }) => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-${name}-`))
     const output = path.join(tmpDir, name)
-    const { files, diagnostics } = await createKubb(
-      {
-        ...config,
-        output: {
-          ...config.output,
-          path: output,
-        },
-      } as unknown as Config,
-      {
-        hooks: new Hookable<KubbHooks>(),
+    const { files, diagnostics } = await createKubb({
+      ...config,
+      output: {
+        ...config.output,
+        path: output,
       },
-    ).generate({ lockfile: false })
+    } as unknown as Config).generate({ lockfile: false })
 
     expect(files.length).toBeGreaterThan(1)
     expect(Diagnostics.hasError(diagnostics)).toBe(false)

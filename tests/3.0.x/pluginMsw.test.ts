@@ -4,8 +4,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, createKubb, type UserConfig } from '@kubb/core'
-import { ast, defineMacro, Diagnostics, type KubbHooks } from 'kubb/kit'
+import { createKubb, type UserConfig } from '@kubb/core'
+import { ast, defineMacro, Diagnostics } from 'kubb/kit'
 import { pluginFaker } from '@kubb/plugin-faker'
 import { pluginMsw } from '@kubb/plugin-msw'
 import { pluginTs } from '@kubb/plugin-ts'
@@ -114,18 +114,13 @@ describe(`plugin-msw options ${version}`, () => {
   test.each(configs)('config testing with config as $name', async ({ name, config }) => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-${name}-`))
     const output = path.join(tmpDir, name)
-    const { files, diagnostics } = await createKubb(
-      {
-        ...config,
-        output: {
-          ...config.output,
-          path: output,
-        },
+    const { files, diagnostics } = await createKubb({
+      ...config,
+      output: {
+        ...config.output,
+        path: output,
       },
-      {
-        hooks: new Hookable<KubbHooks>(),
-      },
-    ).generate({ lockfile: false })
+    }).generate({ lockfile: false })
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
@@ -148,22 +143,17 @@ describe(`plugin-msw options ${version}`, () => {
       name: 'get-as-post',
       operation: (node) => (ast.http.isOperation(node) && node.method === 'GET' ? { ...node, method: 'POST' } : undefined),
     })
-    const { diagnostics } = await createKubb(
-      {
-        root: __dirname,
-        input: '../../schemas/3.0.x/petStore.yaml',
-        output: { path: output, barrel: false },
-        adapter: adapterOas({ validate: false, enums: 'root' }),
-        plugins: [
-          pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
-          pluginFaker({ output: { path: './faker', barrel: false, mode: 'directory' } }),
-          pluginMsw({ output: { path: './msw', barrel: false, mode: 'directory' }, parser: 'faker', handlers: true, macros: [getAsPost] }),
-        ],
-      },
-      {
-        hooks: new Hookable<KubbHooks>(),
-      },
-    ).generate({ lockfile: false })
+    const { diagnostics } = await createKubb({
+      root: __dirname,
+      input: '../../schemas/3.0.x/petStore.yaml',
+      output: { path: output, barrel: false },
+      adapter: adapterOas({ validate: false, enums: 'root' }),
+      plugins: [
+        pluginTs({ output: { path: './types', barrel: false, mode: 'directory' } }),
+        pluginFaker({ output: { path: './faker', barrel: false, mode: 'directory' } }),
+        pluginMsw({ output: { path: './msw', barrel: false, mode: 'directory' }, parser: 'faker', handlers: true, macros: [getAsPost] }),
+      ],
+    }).generate({ lockfile: false })
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 

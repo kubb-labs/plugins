@@ -3,8 +3,8 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, createKubb } from '@kubb/core'
-import { type Config, Diagnostics, type KubbHooks } from 'kubb/kit'
+import { createKubb } from '@kubb/core'
+import { type Config, Diagnostics } from 'kubb/kit'
 import { pluginClient } from '@kubb/plugin-client'
 import { pluginZod } from '@kubb/plugin-zod'
 import { describe, expect, test } from 'vitest'
@@ -17,19 +17,16 @@ const version = '3.0.x'
 async function generate(name: string, validator: NonNullable<Parameters<typeof pluginClient>[0]>['validator']) {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-client-${name}-`))
   const output = path.join(tmpDir, 'gen')
-  const { files, diagnostics } = await createKubb(
-    {
-      root: __dirname,
-      input: '../../schemas/3.0.x/codecParams.yaml',
-      output: { path: output, barrel: false },
-      adapter: adapterOas({ validate: false, dateType: 'date' }),
-      plugins: [
-        pluginZod({ inferred: 'codec', output: { path: './zod', barrel: false } }),
-        pluginClient({ importPath: '../api/client', output: { path: './clients', barrel: false }, validator }),
-      ],
-    } as Config,
-    { hooks: new Hookable<KubbHooks>() },
-  ).generate({ lockfile: false })
+  const { files, diagnostics } = await createKubb({
+    root: __dirname,
+    input: '../../schemas/3.0.x/codecParams.yaml',
+    output: { path: output, barrel: false },
+    adapter: adapterOas({ validate: false, dateType: 'date' }),
+    plugins: [
+      pluginZod({ inferred: 'codec', output: { path: './zod', barrel: false } }),
+      pluginClient({ importPath: '../api/client', output: { path: './clients', barrel: false }, validator }),
+    ],
+  } as Config).generate({ lockfile: false })
 
   const putEvent = await fs.readFile(path.join(output, 'clients/putEvent.ts'), 'utf-8')
   await fs.rm(tmpDir, { recursive: true, force: true })

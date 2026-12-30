@@ -4,8 +4,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getRelativePath } from '@internals/utils'
 import { adapterOas } from '@kubb/adapter-oas'
-import { Hookable, createKubb, type UserConfig } from '@kubb/core'
-import { Diagnostics, type KubbHooks } from 'kubb/kit'
+import { createKubb, type UserConfig } from '@kubb/core'
+import { Diagnostics } from 'kubb/kit'
 import { pluginAxios } from '@kubb/plugin-axios'
 import { pluginKy } from '@kubb/plugin-ky'
 import { pluginMcp } from '@kubb/plugin-mcp'
@@ -145,22 +145,17 @@ describe(`plugin-mcp options ${version}`, () => {
   test.each(configs)('config testing with config as $name', async ({ name, config }) => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `kubb-test-${name}-`))
     const output = path.join(tmpDir, name)
-    const { files, diagnostics } = await createKubb(
-      {
-        ...config,
-        // Root the build in the temp dir, as in a real project, so the `.mcp.json` path to
-        // `start.ts` (relative to `root`) stays the same between runs.
-        root: tmpDir,
-        input: path.resolve(__dirname, config.input as string),
-        output: {
-          ...config.output,
-          path: output,
-        },
+    const { files, diagnostics } = await createKubb({
+      ...config,
+      // Root the build in the temp dir, as in a real project, so the `.mcp.json` path to
+      // `start.ts` (relative to `root`) stays the same between runs.
+      root: tmpDir,
+      input: path.resolve(__dirname, config.input as string),
+      output: {
+        ...config.output,
+        path: output,
       },
-      {
-        hooks: new Hookable<KubbHooks>(),
-      },
-    ).generate({ lockfile: false })
+    }).generate({ lockfile: false })
 
     expect(Diagnostics.hasError(diagnostics)).toBe(false)
 
