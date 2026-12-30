@@ -85,6 +85,6 @@ export type UpdatePetResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type UpdatePetResponse = UpdatePetStatus200

@@ -70,6 +70,6 @@ export type UploadFileResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type UploadFileResponse = UploadFileStatus200

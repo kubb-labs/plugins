@@ -223,7 +223,7 @@ export type UpdatePetResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type UpdatePetResponse = UpdatePetStatus200
 
@@ -307,7 +307,7 @@ export type AddPetResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type AddPetResponse = AddPetStatus200
 
@@ -325,7 +325,7 @@ export type OptionsFindPetsByStatusResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type OptionsFindPetsByStatusResponse = OptionsFindPetsByStatusStatus200
 
@@ -374,7 +374,7 @@ export type FindPetsByStatusResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type FindPetsByStatusResponse = FindPetsByStatusStatus200
 
@@ -422,7 +422,7 @@ export type FindPetsByTagsResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type FindPetsByTagsResponse = FindPetsByTagsStatus200
 
@@ -467,7 +467,7 @@ export type GetPetByIdResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type GetPetByIdResponse = GetPetByIdStatus200
 
@@ -572,7 +572,7 @@ export type UploadFileResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type UploadFileResponse = UploadFileStatus200
 
@@ -592,7 +592,7 @@ export type GetInventoryResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type GetInventoryResponse = GetInventoryStatus200
 
@@ -649,7 +649,7 @@ export type PlaceOrderResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type PlaceOrderResponse = PlaceOrderStatus200
 
@@ -706,7 +706,7 @@ export type PlaceOrderPatchResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type PlaceOrderPatchResponse = PlaceOrderPatchStatus200
 
@@ -751,7 +751,7 @@ export type GetOrderByIdResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type GetOrderByIdResponse = GetOrderByIdStatus200
 

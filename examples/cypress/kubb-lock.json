@@ -2,11 +2,11 @@
   "lockfileVersion": 1,
   "inputs": {
     "src/gen": {
-      "hash": "b354a6d45f61f54ae2204b0c9cb64f5e895196fd0adf6dbf5a5343aa8f135ea0",
+      "hash": "f657593f1203d8b36e3db1557e75822c3df2994b1b3519284e1bcfe11612fe42",
       "sources": ["petStore.yaml"]
     },
     "src/gen-v4": {
-      "hash": "a5a47dfa015ba4a077f1f482c68a0385ee216121d395a2831c7d437c4f128ab5",
+      "hash": "b4ef18dca94fd823056813e53ad5376e1f0525aa319d390aeb632be4e00f46ee",
       "sources": ["petStore.yaml"]
     }
   },
@@ -68,8 +68,8 @@
       "output": "f825214249a4d2d141af19c1923c5fc506973453c861caa05d41dcfe8207adb1"
     },
     "src/gen-v4/models.ts": {
-      "source": "081425c78f3f92397cd5edd2c7f8a3c92824aa734bfc6ef7b859eec35df7e92e",
-      "output": "35ca93eaec102fd44c575ea77c534e0bd15b3183121f227c986b2e4a42a9340e"
+      "source": "3ebf19f72e76b8e0c1269834e6b41a1b90691590749b334ef719439dc11fdab8",
+      "output": "b6104293b149e8ae806d230707ef8433430c290139f0c208dd99d906194c11f8"
     },
     "src/gen/cypress/index.ts": {
       "source": "c5bb87ce153d78506313e5de53b014f121e60a5d1b3712a01426288b7f103bb5",
@@ -144,8 +144,8 @@
       "output": "bd29cd90822aab390b9b1bec23cb27ca0529f5574880edc6c71db531c65699f4"
     },
     "src/gen/models.ts": {
-      "source": "081425c78f3f92397cd5edd2c7f8a3c92824aa734bfc6ef7b859eec35df7e92e",
-      "output": "35ca93eaec102fd44c575ea77c534e0bd15b3183121f227c986b2e4a42a9340e"
+      "source": "3ebf19f72e76b8e0c1269834e6b41a1b90691590749b334ef719439dc11fdab8",
+      "output": "b6104293b149e8ae806d230707ef8433430c290139f0c208dd99d906194c11f8"
     }
   }
 }
