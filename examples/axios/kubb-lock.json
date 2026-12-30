@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "inputs": {
     "src/gen": {
-      "hash": "764dd9dc0977972cffcc189eca8a03aec1968b951da539bd92a3eda7a128b8ff",
+      "hash": "127433d18d5310c452d86b3380b47aa5c228e32e39e21b844dd29ee79dac8a43",
       "sources": ["petStore.yaml"]
     }
   },
@@ -20,16 +20,16 @@
       "output": "b10b821febd6e5edd73001d43954844020586c1178aff3fbb4324f19fad04b9a"
     },
     "src/gen/.kubb/core.ts": {
-      "source": "001a847e9dad159a8a5315a070d266fd36bf81c1ef0c6c224e2511749c21bbfb",
-      "output": "a2f88b42c7033af749fcd3c1c854cd669ecce699e71ce47aeb300f8427f20738"
+      "source": "ee6981ff6ba4d0e18f39b991d840c385e50fea2d8420d7ce463a8fb9fef3b9ca",
+      "output": "f08bff308657d3db737e7d536ea21f686fc7b954d657231470b8109ecda03616"
     },
     "src/gen/.kubb/mediaTypes.ts": {
       "source": "ed4fdd9e186fd29aec0cc3593907b3078ee272ab2e2359fa541353df5b200fb8",
       "output": "9f8a79be36149d25306b1826e4d63a286120cd01738df97c9de6a7126e45be1c"
     },
     "src/gen/.kubb/mediaTypes/formData.ts": {
-      "source": "8ee15bf131d3906392b10aa5563c5de1809ab580025859845dc688927b9badb1",
-      "output": "28ae00f43282c06dc7c645126aa119f8ce4aa3862873ccf7f290a3c48a5ba7b5"
+      "source": "8787b382270d5736f6fb267e23c379a237b0e33850a05836a010b3ab6677bf65",
+      "output": "b37d830026cc37fceec8e2bbba6309945c7277e6ee7804d6b5efb846cacfe084"
     },
     "src/gen/.kubb/mediaTypes/urlencoded.ts": {
       "source": "2981bf261cc96f8150c33b523734c8cadba7af8aac071194ff9f4a5679cf3f73",

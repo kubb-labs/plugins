@@ -5,6 +5,7 @@ import type { ValidateOption } from './standardSchema.ts'
 import type {
   ClientConfig,
   ClientInstance,
+  ContentType,
   DecodedResponse,
   EmptyErrorBody,
   EventStreamOptions,
@@ -247,7 +248,9 @@ async function resolveRequest<TBody, TRequest, TResponse>({
   const headerValues = validatedHeaders as HeadersInit | undefined
   const headers = serializeHeaders(serializers.header ? serializers.header(headerValues, requestConfig.styles?.header) : headerValues)
   const contentType = requestConfig.contentType
-  const { request: requestContentTypeOption, response: responseContentType } = typeof contentType === 'string' ? { request: contentType } : (contentType ?? {})
+  // The annotation is for TypeScript before 5.6, which rejects a destructured name that `{}` does not have.
+  const { request: requestContentTypeOption, response: responseContentType }: Exclude<ContentType, string> =
+    typeof contentType === 'string' ? { request: contentType } : (contentType ?? {})
   if (responseContentType && getHeader(headers, 'accept') === undefined) {
     headers['Accept'] = responseContentType
   }
