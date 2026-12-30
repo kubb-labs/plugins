@@ -22,6 +22,6 @@ export type GetEnterpriseConfigurationsIdV20250Responses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type GetEnterpriseConfigurationsIdV20250Response = GetEnterpriseConfigurationsIdV20250Status200

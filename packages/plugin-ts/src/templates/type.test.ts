@@ -111,6 +111,39 @@ describe('typeGenerator — response alias', () => {
       expect(source).toContain(`export type ${resolverTs.response.status(node, response.statusCode)} = unknown`)
     }
   })
+
+  const withBody = (statusCode: ast.StatusCode) => ast.factory.createResponse({ statusCode, schema: ast.factory.createSchema({ type: 'string' }) })
+
+  test.each([
+    {
+      name: 'only the success responses next to an error response',
+      responses: [withBody('200'), withBody('201'), withBody('404')],
+      expected: 'ProvidersListStatus200 | ProvidersListStatus201',
+      description: 'Union of the success response bodies',
+    },
+    {
+      name: 'every response without a success body',
+      responses: [ast.factory.createResponse({ statusCode: '204' }), withBody('400'), withBody('default')],
+      expected: 'ProvidersListStatus400 | ProvidersListStatusDefault',
+      description: 'Union of all possible responses',
+    },
+  ])('describes the response alias that holds $name', async ({ responses, expected, description }) => {
+    const plugin = createMockedPlugin<PluginTs>({ name: 'plugin-ts', options: defaultOptions, resolver: resolverTs })
+    const driver = createMockedPluginDriver({ name: 'response alias JSDoc' })
+    const node = ast.factory.createOperation({ operationId: 'providers.list', method: 'GET', path: '/v1/providers', responses })
+
+    await renderTemplate(typeOperation, node, {
+      config: testConfig,
+      adapter: createMockedAdapter(),
+      driver,
+      plugin,
+      options: defaultOptions,
+      resolver: resolverTs,
+      printer: createPrinterTs,
+    })
+
+    expect(printFile(driver.fileManager.files[0]!)).toContain(`/**\n * @description ${description}\n */\nexport type ProvidersListResponse = ${expected}`)
+  })
 })
 
 describe('typeGenerator — response headers', () => {

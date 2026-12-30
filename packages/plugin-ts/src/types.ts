@@ -83,7 +83,7 @@ export type ResolverTs = Resolver & {
      */
     responses(node: ast.OperationNode): string
     /**
-     * Resolves the name for the union of all operation responses (`Response`).
+     * Resolves the name for the union of the success response bodies (`Response`), or of every response body when no success response has one.
      *
      * @example Response union names
      * `resolver.response.response(node) // → 'ListPetsResponse'`

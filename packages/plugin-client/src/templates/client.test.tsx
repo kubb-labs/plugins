@@ -408,13 +408,15 @@ describe('clientGenerator without an operation type source', () => {
 
 describe('clientGenerator runtime files', () => {
   const [clientRuntime] = createClientTemplates<PluginFetch>({ templates: '/templates' })
-  // The files copied into `.kubb/`, the generated `config.ts`, and the footer of `client.ts`.
+  // The files copied into `.kubb/`, the generated `config.ts`, and the footer and exports of `client.ts`.
   const readRuntime = (files: Array<ast.FileNode>) => {
     const runtime = files.filter((file) => file.path.includes('.kubb/'))
+    const client = runtime.find((file) => file.baseName === 'client.ts')
     return {
       copied: runtime.flatMap((file) => (file.copy ? [file.path.split('.kubb/')[1]] : [])).sort(),
       config: rawSources(runtime.filter((file) => file.baseName === 'config.ts'))[0],
-      footer: runtime.find((file) => file.baseName === 'client.ts')?.footer,
+      footer: client?.footer,
+      exports: client?.exports.map(({ names, path }) => ({ names, path })),
     }
   }
   const serializerConfig = 'serializer: { query: serializeQuery, path: serializePath }'
@@ -445,19 +447,21 @@ describe('clientGenerator runtime files', () => {
       resolver: resolverClient,
     })
 
-    const { copied, config, footer } = readRuntime(driver.fileManager.files)
+    const { copied, config, footer, exports } = readRuntime(driver.fileManager.files)
     expect(config).toContain("import { serializeQuery } from './serializers/query")
+    expect(footer).toBeUndefined()
     if (!expected) {
       expect(copied).toStrictEqual(['serializers/path.ts', 'serializers/query.ts'])
       expect(config).toContain(`export const defaultConfig: ClientConfig = { ${serializerConfig} }`)
-      return expect(footer).toBeUndefined()
+      return expect(exports).toBeUndefined()
     }
     expect(copied).toStrictEqual(['serializers/path.ts', 'serializers/query.ts', 'sse.ts'])
     expect(config).toContain("import { streamMediaTypes } from './sse")
     expect(config).toContain(
       `export const defaultConfig: ClientConfig = { ${baseURL ? `baseURL: "${baseURL}", ` : ''}mediaTypes: { ...streamMediaTypes }, ${serializerConfig} }`,
     )
-    expect(footer).toBe("export * from './sse.ts'")
+    // An export node, not footer text, so the printer writes the extension `output.extension` asks for.
+    expect(exports).toStrictEqual([{ names: [{ name: '*', space: 'value' }], path: './sse.ts' }])
   })
 
   test('exports the named servers, the first one for a name used twice', async () => {

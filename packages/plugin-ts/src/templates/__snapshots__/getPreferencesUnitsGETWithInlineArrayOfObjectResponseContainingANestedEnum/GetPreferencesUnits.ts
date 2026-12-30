@@ -30,6 +30,6 @@ export type GetPreferencesUnitsResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type GetPreferencesUnitsResponse = GetPreferencesUnitsStatus200

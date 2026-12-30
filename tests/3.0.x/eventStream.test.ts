@@ -108,12 +108,20 @@ describe('event stream runtime', () => {
 })
 
 describe('a response that offers JSON or an event stream', () => {
-  async function generate({ output, clientPlugin }: { output: string; clientPlugin: typeof pluginFetch | typeof pluginAxios }) {
+  async function generate({
+    output,
+    clientPlugin,
+    extension,
+  }: {
+    output: string
+    clientPlugin: typeof pluginFetch | typeof pluginAxios
+    extension?: NonNullable<Config['output']['extension']>
+  }) {
     const { diagnostics } = await createKubb(
       {
         root: dirname,
         input: '../../schemas/3.0.x/eventStreamMixed.yaml',
-        output: { path: output, barrel: false },
+        output: { path: output, barrel: false, extension },
         adapter: adapterOas({ validate: false }),
         plugins: [
           pluginTs({ output: { path: './types', barrel: false }, operations: 'export' }),
@@ -134,7 +142,7 @@ describe('a response that offers JSON or an event stream', () => {
       await generate({ output, clientPlugin })
 
       expect(await fs.readFile(path.join(output, '.kubb', 'sse.ts'), 'utf8')).toContain('export async function* parseEventStream')
-      expect(await fs.readFile(path.join(output, '.kubb', 'client.ts'), 'utf8')).toMatch(/export \* from '\.\/sse\.ts'\s*$/)
+      expect(await fs.readFile(path.join(output, '.kubb', 'client.ts'), 'utf8')).toMatch(/^export \* from '\.\/sse'$/m)
 
       const client = await fs.readFile(path.join(output, 'clients', 'listChanges.ts'), 'utf8')
       expect(client).toContain('RequestResult<ListChangesResponses')
@@ -144,6 +152,20 @@ describe('a response that offers JSON or an event stream', () => {
       const types = await fs.readFile(path.join(output, 'types', 'ListChanges.ts'), 'utf8')
       expect(types).toMatch(/contentType: 'text\/event-stream';?\s+data: ReadableStream<Uint8Array>/)
       expect(types).toMatch(/contentType: 'application\/json';?\s+data: ListChangesStatus200Json/)
+    } finally {
+      await fs.rm(output, { recursive: true, force: true })
+    }
+  })
+
+  test.each([
+    { extension: '.js', specifier: './sse.js' },
+    { extension: '.ts', specifier: './sse.ts' },
+  ] as const)('re-exports sse.ts with the output.extension $extension', async ({ extension, specifier }) => {
+    const output = await fs.mkdtemp(path.join(dirname, '.event-stream-extension-'))
+    try {
+      await generate({ output, clientPlugin: pluginFetch, extension: { '.ts': extension } })
+
+      expect(await fs.readFile(path.join(output, '.kubb', 'client.ts'), 'utf8')).toContain(`export * from '${specifier}'`)
     } finally {
       await fs.rm(output, { recursive: true, force: true })
     }
@@ -217,7 +239,7 @@ describe('OpenAPI 3.2 item schemas', () => {
       expect(runtime).toContain('export const streamMediaTypes')
       const clientRuntime = await fs.readFile(path.join(output, '.kubb', 'client.ts'), 'utf8')
       expect(await fs.readFile(path.join(output, '.kubb', 'config.ts'), 'utf8')).toContain('mediaTypes: { ...streamMediaTypes }')
-      expect(clientRuntime).toMatch(/export \* from '\.\/sse\.ts'\s*$/)
+      expect(clientRuntime).toMatch(/^export \* from '\.\/sse'$/m)
 
       // The runtime validates each item with the response validator, by the event shape the call carries.
       const chat = await fs.readFile(path.join(output, 'clients', 'streamChat.ts'), 'utf8')
