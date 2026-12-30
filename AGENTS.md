@@ -59,9 +59,9 @@ The `internals/` directory provides shared utilities:
 
 One release of every plugin runs on Kubb v5 (5.45.2 or later) and on v6 (from `6.0.0-beta.1`). This repository builds and tests on v5.
 
-- Import from `@kubb/kit` and `@kubb/renderer-jsx`, never from `kubb/kit` or `kubb/jsx`. A project can run the plugins with only `@kubb/core` installed.
-- List `@kubb/kit` in `peerDependencies` with `catalog:peers`, and in `devDependencies` with `catalog:`. A plugin with JSX templates also lists `@kubb/renderer-jsx`. Never list them in `dependencies`: pnpm and Yarn can then install the other major inside the plugin, and the build fails.
-- List `kubb` in both too, as an optional peer. A required one installs the CLI, Studio, and bundler integrations in projects that only use `@kubb/core` ([#1312](https://github.com/kubb-labs/plugins/issues/1312)).
+- Import from `@kubb/kit` and `@kubb/renderer-jsx`, never from `kubb/kit` or `kubb/jsx`. The build (`configs/projectKubb.ts`) makes the published plugin load them through the project's `kubb`, or without `kubb` on their own. So a plugin runs on the Kubb version of the project in every package manager, also with only `@kubb/core` installed.
+- List `kubb`, `@kubb/kit`, and `@kubb/adapter-oas` as optional peers with `catalog:peers`, and the first two in `devDependencies` with `catalog:`. A plugin with JSX templates does the same with `@kubb/renderer-jsx`. The declarations need the matching `imports` in `package.json`.
+- Never list them in `dependencies`: pnpm and Yarn can then install the other major inside the plugin, and the build fails. Never make them required peers: `kubb` then installs the CLI, Studio, and bundler integrations in projects that only use `@kubb/core` ([#1312](https://github.com/kubb-labs/plugins/issues/1312)), and Yarn Plug'n'Play fails until a project lists the other packages itself.
 - Keep `compatibility.kubb` in every `kubb-extension.json` equal to the `peers` catalog in `pnpm-workspace.yaml`.
 - Leave out APIs that [v6 removes](https://kubb.dev/docs/5.x/reference/deprecations).
 - To test against a local v6, uncomment `overrides` in `pnpm-workspace.yaml` and run `pnpm install --no-frozen-lockfile`. Do not commit those changes.

@@ -50,6 +50,20 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "imports": {
+    "#kubb/kit": {
+      "types": [
+        "kubb/kit",
+        "@kubb/kit"
+      ]
+    },
+    "#kubb/renderer-jsx": {
+      "types": [
+        "kubb/jsx",
+        "@kubb/renderer-jsx"
+      ]
+    }
+  },
   "exports": {
     ".": {
       "import": {
@@ -89,12 +103,22 @@
   },
   "peerDependencies": {
     "@faker-js/faker": "^10.0.0",
+    "@kubb/adapter-oas": "catalog:peers",
     "@kubb/kit": "catalog:peers",
     "@kubb/renderer-jsx": "catalog:peers",
     "kubb": "catalog:peers"
   },
   "peerDependenciesMeta": {
     "@faker-js/faker": {
+      "optional": true
+    },
+    "@kubb/adapter-oas": {
+      "optional": true
+    },
+    "@kubb/kit": {
+      "optional": true
+    },
+    "@kubb/renderer-jsx": {
       "optional": true
     },
     "kubb": {
