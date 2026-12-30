@@ -155,7 +155,6 @@ export function createMockedPlugin<TOptions extends PluginType = PluginType>(par
     resolver: params.resolver,
     macros: params.macros,
     dependencies: params.dependencies,
-    hooks: {},
   } as unknown as MockedPlugin<TOptions>
 }
 
