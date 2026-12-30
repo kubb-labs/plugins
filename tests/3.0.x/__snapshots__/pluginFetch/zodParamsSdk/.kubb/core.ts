@@ -2,7 +2,7 @@ import type { NativeRequest, NativeResponse } from './client'
 import type { MediaTypeContext, MediaTypes } from './mediaTypes'
 import type { HeadersInit, Serializers, Styles } from './serializers'
 import type { ValidateOption } from './standardSchema'
-import type { ClientConfig, ClientInstance, DecodedResponse, EmptyErrorBody, EventStreamOptions, InterceptorFn, Interceptors, InterceptorStack, ParseAs, RequestConfig, RequestResult, ResolvedRequest, RetryContext, ServerSentEvent, StreamResult, Transport, TransportResult, UrlConfig, Validator } from './types'
+import type { ClientConfig, ClientInstance, ContentType, DecodedResponse, EmptyErrorBody, EventStreamOptions, InterceptorFn, Interceptors, InterceptorStack, ParseAs, RequestConfig, RequestResult, ResolvedRequest, RetryContext, ServerSentEvent, StreamResult, Transport, TransportResult, UrlConfig, Validator } from './types'
 import { appendCookie, getHeader, resolveAuth } from './auth'
 import { defaultMediaTypes, isEncodedBody, resolveMediaType } from './mediaTypes'
 import { backoff, release, resolveRetry, retryAfter, sleep } from './retry'
@@ -227,7 +227,9 @@ async function resolveRequest<TBody, TRequest, TResponse>({
   const headerValues = validatedHeaders as HeadersInit | undefined
   const headers = serializeHeaders(serializers.header ? serializers.header(headerValues, requestConfig.styles?.header) : headerValues)
   const contentType = requestConfig.contentType
-  const { request: requestContentTypeOption, response: responseContentType } = typeof contentType === 'string' ? { request: contentType } : (contentType ?? {})
+  // The annotation is for TypeScript before 5.6, which rejects a destructured name that `{}` does not have.
+  const { request: requestContentTypeOption, response: responseContentType }: Exclude<ContentType, string> =
+    typeof contentType === 'string' ? { request: contentType } : (contentType ?? {})
   if (responseContentType && getHeader(headers, 'accept') === undefined) {
     headers['Accept'] = responseContentType
   }
