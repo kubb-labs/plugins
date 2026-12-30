@@ -73,7 +73,7 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "yuku": "^0.30.2"
+    "yuku": "^0.31.0"
   },
   "devDependencies": {
     "@internals/ast": "workspace:*",
