@@ -3,13 +3,19 @@ import type { MediaType } from '../mediaTypes.ts'
 import { baseContentType, isJsonMediaType, jsonReplacer, notNullish, toValue } from '../serializers.ts'
 import type { BodyEncoding } from '../serializers.ts'
 
+// An object or array, which is sent as JSON text. A file and a date are not.
+function isObjectPart(value: unknown): boolean {
+  return typeof value === 'object' && value !== null && !(value instanceof Blob) && !(value instanceof Date)
+}
+
 // The media type a part is sent with, or `undefined` to leave it to the transport.
-function resolvePartType({ contentType, style, explode, allowReserved }: BodyEncoding): string | undefined {
-  // A list or a wildcard leaves the choice to the caller, who sends a typed `Blob`.
-  if (!contentType || /[,*]/.test(contentType)) return undefined
-  // OpenAPI 3.1 ignores `contentType` next to a style field. OpenAPI 3.0 does not in multipart, so a JSON part keeps it.
+function resolvePartType({ value, encoding }: { value: unknown; encoding: BodyEncoding }): string | undefined {
+  const { contentType, style, explode, allowReserved } = encoding
+  // A list or a wildcard leaves the choice to the caller, who sends a typed `Blob`. A quoted parameter can hold both characters.
+  if (!contentType || /[,*]/.test(contentType.replace(/"(?:\\.|[^"\\])*"/g, ''))) return undefined
+  // OpenAPI 3.1 ignores `contentType` next to a style field. OpenAPI 3.0 does not in multipart, so an object or JSON part keeps it.
   const styled = style !== undefined || explode !== undefined || allowReserved !== undefined
-  return styled && !isJsonMediaType(contentType) ? undefined : contentType
+  return styled && !isObjectPart(value) && !isJsonMediaType(contentType) ? undefined : contentType
 }
 
 function appendFormDataValue({
@@ -31,10 +37,11 @@ function appendFormDataValue({
     return
   }
   // A JSON part sends a scalar as JSON too, so a string arrives quoted.
-  const isJson = (typeof value === 'object' && !(value instanceof Date)) || isJsonMediaType(contentType)
+  const isJson = isObjectPart(value) || isJsonMediaType(contentType)
   const encoded = isJson ? JSON.stringify(value, jsonReplacer) : toValue(value)
-  // A part's media type can only be set by wrapping the value in a typed Blob. A part without one is `text/plain`.
-  formData.append(key, contentType && baseContentType(contentType) !== 'text/plain' ? new Blob([encoded], { type: contentType }) : encoded)
+  // A part's media type can only be set by wrapping the value in a typed Blob. A text part without one is `text/plain`.
+  const isTyped = contentType && (isJson || baseContentType(contentType) !== 'text/plain')
+  formData.append(key, isTyped ? new Blob([encoded], { type: contentType }) : encoded)
 }
 
 const formDelimiters: Partial<Record<string, string>> = { spaceDelimited: ' ', pipeDelimited: '|' }
@@ -54,8 +61,9 @@ function toFormData(body: Record<string, unknown>, encoding: Record<string, Body
       formData.append(key, value.filter(notNullish).map(toValue).join(delimiter))
       continue
     }
-    const contentType = resolvePartType(partEncoding)
-    for (const item of Array.isArray(value) ? value : [value]) appendFormDataValue({ formData, key, value: item, contentType })
+    for (const item of Array.isArray(value) ? value : [value]) {
+      appendFormDataValue({ formData, key, value: item, contentType: resolvePartType({ value: item, encoding: partEncoding }) })
+    }
   }
   return formData
 }

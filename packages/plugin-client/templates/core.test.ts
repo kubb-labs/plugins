@@ -429,6 +429,15 @@ describe('built-in media types encode', () => {
   })
 
   test.each([
+    { name: 'a comma in a quoted parameter', encoding: { contentType: 'application/json; profile="https://example.com/a,b"' } },
+    { name: 'a style field', encoding: { contentType: 'application/vnd.acme; version=1', style: 'form' as const, explode: true } },
+    { name: 'text/plain with a parameter', encoding: { contentType: 'text/plain; format=flowed' } },
+  ])('keeps the content type of a multipart object part with $name', async ({ encoding }) => {
+    const body = encodeBody({ body: { meta: { a: 1 } }, contentType: 'multipart/form-data', encoding: { meta: encoding } }) as FormData
+    expect(await readParts(body, 'meta')).toStrictEqual([{ type: encoding.contentType.toLowerCase(), name: 'blob', text: '{"a":1}' }])
+  })
+
+  test.each([
     { name: 'text/plain, the default of a part', encoding: { contentType: 'text/plain; charset=utf-8' } },
     { name: 'a list, which leaves the choice to the caller', encoding: { contentType: 'text/csv, application/json' } },
     { name: 'a wildcard', encoding: { contentType: 'text/*' } },
