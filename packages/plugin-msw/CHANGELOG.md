@@ -1,5 +1,13 @@
 # @kubb/plugin-msw
 
+## 6.4.10
+
+### Patch Changes
+
+- [#1802](https://github.com/kubb-labs/plugins/pull/1802) [`55eed8c`](https://github.com/kubb-labs/plugins/commit/55eed8ca1b760d357efab9bf249e6f16b4d29a33) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Build the file of `pluginMsw({ handlers: true })` without the AST factories that Kubb v6 removes.
+  
+  - The generated code is the same.
+
 ## 6.4.9
 
 ### Patch Changes
