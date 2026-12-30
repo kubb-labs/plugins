@@ -157,6 +157,7 @@
       "label": "Exclude Tags",
       "description": "Comma-separated OpenAPI tags to exclude from generation",
       "type": "list",
+      "placeholder": "pets, stores",
       "item": {
         "type": "tag",
         "pattern": "$item"
@@ -168,6 +169,7 @@
       "label": "Include Tags",
       "description": "Comma-separated OpenAPI tags to include. Only operations with these tags are generated",
       "type": "list",
+      "placeholder": "pets, stores",
       "item": {
         "type": "tag",
         "pattern": "$item"
@@ -196,7 +198,8 @@
       "path": ["infinite", "queryParam"],
       "label": "Infinite Query Param",
       "description": "Enable infinite queries, set the pageParam key (e.g. \"id\"). Leave empty to disable.",
-      "type": "text"
+      "type": "text",
+      "placeholder": "page"
     },
     {
       "key": "queryMethods",
@@ -237,28 +240,34 @@
       "path": ["customOptions", "importPath"],
       "label": "Custom Options Import Path",
       "description": "Module of your hook that adds options to every generated query and mutation",
-      "type": "text"
+      "type": "text",
+      "placeholder": "./useCustomHookOptions"
     },
     {
       "key": "customOptionsName",
       "path": ["customOptions", "name"],
       "label": "Custom Options Name",
       "description": "Exported name of that hook, useCustomHookOptions when empty. Needs the import path",
-      "type": "text"
+      "type": "text",
+      "placeholder": "useCustomHookOptions"
     },
     {
       "key": "banner",
       "path": ["output", "banner"],
       "label": "Banner",
       "description": "Text added at the top of every generated file",
-      "type": "text"
+      "type": "text",
+      "placeholder": "/* eslint-disable */",
+      "multiline": true
     },
     {
       "key": "footer",
       "path": ["output", "footer"],
       "label": "Footer",
       "description": "Text added at the end of every generated file",
-      "type": "text"
+      "type": "text",
+      "placeholder": "/* eslint-enable */",
+      "multiline": true
     }
   ]
 }
