@@ -58,6 +58,6 @@ export type LoginUserResponses = {
 }
 
 /**
- * @description Union of all possible responses
+ * @description Union of the success response bodies
  */
 export type LoginUserResponse = LoginUserStatus200
