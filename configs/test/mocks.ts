@@ -19,7 +19,7 @@ export type MockedPlugin<TOptions extends PluginType = PluginType> = NormalizedP
 /**
  * The other plugins and the schemas a template test renders with, and the files it rendered.
  */
-type MockedPluginDriver = {
+export type MockedPluginDriver = {
   getPlugin: (pluginName: string) => MockedPlugin | undefined
   getResolver: (pluginName: string) => unknown
   fileManager: { files: Array<ast.FileNode> }
@@ -50,7 +50,7 @@ export function createMockedAdapter<TOptions extends AdapterType = AdapterType>(
   } as unknown as Adapter<TOptions>
 }
 
-type MockedPluginOptions<TOptions extends PluginType> = {
+export type MockedPluginOptions<TOptions extends PluginType> = {
   name: TOptions['name']
   options: TOptions['resolvedOptions']
   resolver?: TOptions['resolver']
@@ -64,7 +64,7 @@ export function createMockedPlugin<TOptions extends PluginType = PluginType>(par
   return { ...params } as unknown as MockedPlugin<TOptions>
 }
 
-type RenderTemplateOptions<TOptions extends PluginType> = {
+export type RenderTemplateOptions<TOptions extends PluginType> = {
   config: Config
   adapter: Adapter
   meta?: ast.InputMeta
