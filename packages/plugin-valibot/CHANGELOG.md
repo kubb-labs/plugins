@@ -1,5 +1,11 @@
 # @kubb/plugin-valibot
 
+## 0.4.21
+
+### Patch Changes
+
+- [#1814](https://github.com/kubb-labs/plugins/pull/1814) [`744a5c2`](https://github.com/kubb-labs/plugins/commit/744a5c218c702d2079c7ed384ab879b69261c1d6) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Show an example value in the empty option fields of Kubb Studio, and accept several lines in Banner and Footer.
+
 ## 0.4.20
 
 ### Patch Changes
