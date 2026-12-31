@@ -1,3 +1,4 @@
+import path from 'node:path'
 import { ast, type Config, type PluginType } from '@kubb/kit'
 import type { PluginTs } from '@kubb/plugin-ts'
 import { resolverTs } from '@kubb/plugin-ts'
@@ -407,7 +408,7 @@ describe('clientGenerator without an operation type source', () => {
 })
 
 describe('clientGenerator runtime files', () => {
-  const [clientRuntime] = createClientTemplates<PluginFetch>({ templates: '/templates' })
+  const [clientRuntime] = createClientTemplates<PluginFetch>({ templates: path.resolve(import.meta.dirname, '../../templates') })
   // The files copied into `.kubb/`, the generated `config.ts`, and the footer and exports of `client.ts`.
   const readRuntime = (files: Array<ast.FileNode>) => {
     const runtime = files.filter((file) => file.path.includes('.kubb/'))

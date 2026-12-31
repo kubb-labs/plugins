@@ -1,6 +1,6 @@
 import path from 'node:path'
-import { ast, type Group } from '@kubb/kit'
-import { casing, Resolver } from '@kubb/kit'
+import { ast, casing, defineTemplate, type Group, Resolver } from '@kubb/kit'
+import { type KubbReactElement, renderJsx } from '@kubb/renderer-jsx'
 import { describe, expect, test } from 'vitest'
 import { createMockedAdapter, createMockedPlugin, createMockedPluginDriver, matchFiles, printFile, rawSources, renderTemplate, testConfig } from '#mocks'
 import { createPrinterTs } from '../printers/printerTs.ts'
@@ -308,7 +308,17 @@ describe("typeGenerator — operations: 'inline'", () => {
     const plugin = createMockedPlugin<PluginTs>({ name: 'plugin-ts', options, resolver })
     const driver = createMockedPluginDriver({ name: 'operations inline' })
 
-    await renderTemplate(typeOperation, node, {
+    let files: Array<ast.FileNode> = []
+    // A build leaves an inline file out of its result, so the test reads what the template renders.
+    const template = defineTemplate<PluginTs>({
+      kind: 'Operation',
+      render(operationNode, ctx) {
+        files = renderJsx(typeOperation.render(operationNode, ctx) as KubbReactElement)
+        return null
+      },
+    })
+
+    await renderTemplate(template, node, {
       config: testConfig,
       adapter: createMockedAdapter(),
       driver,
@@ -318,7 +328,7 @@ describe("typeGenerator — operations: 'inline'", () => {
       printer: createPrinterTs,
     })
 
-    const [file] = driver.fileManager.files
+    const [file] = files
     expect(file!.inline).toBe(true)
     const body = (source: ast.SourceNode) => printFile({ ...file!, imports: [], sources: [source] }).split(`export type ${source.name} = `)[1]
     expect(Object.fromEntries(file!.sources.map((source) => [source.name, body(source)]))).toMatchInlineSnapshot(`

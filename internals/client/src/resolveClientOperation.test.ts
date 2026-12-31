@@ -1,41 +1,33 @@
 import path from 'node:path'
-import { createTemplateContext } from '#mocks'
-import { ast, createResolver, Diagnostics } from '@kubb/kit'
-import type { Memo, Resolver } from '@kubb/kit'
+import { createMockedAdapter, createMockedPlugin, createMockedPluginDriver, renderTemplate, testConfig } from '#mocks'
+import { ast, createResolver, defineTemplate } from '@kubb/kit'
+import type { TemplateContext } from '@kubb/kit'
 import { describe, expect, test } from 'vitest'
 import { resolveClientOperation } from './resolveClientOperation.ts'
 
-function createTestMemo(): Memo {
-  const store = new Map<string, unknown>()
-  const memo = (key: string, compute: () => unknown) => {
-    if (!store.has(key)) store.set(key, compute())
-    return store.get(key)
-  }
-  return Object.assign(memo, {
-    get: (key: string) => store.get(key),
-    set: (key: string, value: unknown) => store.set(key, value),
-    has: (key: string) => store.has(key),
-  }) as Memo
-}
+// The context of a hook plugin that depends on the client plugin. `pluginOptions: undefined` leaves the client plugin out.
+async function createContext(pluginOptions: Record<string, unknown> | undefined): Promise<TemplateContext> {
+  const { promise, resolve } = Promise.withResolvers<TemplateContext>()
+  const template = defineTemplate({
+    kind: 'Operations',
+    render(_node, ctx) {
+      resolve(ctx)
+      return null
+    },
+  })
+  const options = { output: { path: '.', mode: 'directory' } }
+  const clientPlugin =
+    pluginOptions && createMockedPlugin({ name: 'plugin-axios', options: pluginOptions, resolver: createResolver({ pluginName: 'plugin-axios' }) })
 
-// A generator context for a hook plugin that depends on the client plugin. `pluginOptions: undefined` leaves the client plugin out.
-function createContext(pluginOptions: Record<string, unknown> | undefined, resolver: Resolver = createResolver({ pluginName: 'plugin-axios' }) as Resolver) {
-  const ownResolver = createResolver({ pluginName: 'plugin-react-query' })
-  const requirePlugin = (name: string) => {
-    if (pluginOptions === undefined)
-      throw new Diagnostics.Error({ code: Diagnostics.code.pluginNotFound, severity: 'error', message: `Plugin "${name}" not found` })
-    return { options: pluginOptions }
-  }
-  return createTemplateContext({
-    root: '/root',
-    memo: createTestMemo(),
-    schemas: [],
-    config: { output: { path: '.' } },
-    meta: {},
-    plugin: { name: 'plugin-react-query', options: { output: { path: '.' } } },
-    getResolver: (name: string) => (name === 'plugin-react-query' ? ownResolver : resolver),
-    requirePlugin,
-  } as Parameters<typeof createTemplateContext>[0])
+  await renderTemplate(template, [], {
+    config: { ...testConfig, root: '/root', output: { path: '.' } },
+    adapter: createMockedAdapter(),
+    driver: createMockedPluginDriver({ plugin: clientPlugin }),
+    plugin: createMockedPlugin({ name: 'plugin-react-query', options }),
+    options,
+    resolver: createResolver({ pluginName: 'plugin-react-query' }),
+  })
+  return promise
 }
 
 const run = (ctx: object, node: ast.OperationNode, pluginName = 'plugin-axios') => resolveClientOperation({ ctx: ctx as never, node, pluginName })
