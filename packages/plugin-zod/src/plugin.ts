@@ -93,6 +93,7 @@ export const pluginZod = defineExtension<PluginZod>({
       macros: userMacros,
       printer: createPrinterZod,
       templates: [zodSchema, zodOperation],
+      // Only for older client, query, and MCP plugins. Newer ones pick the types plugin themselves, and Kubb v6 removes `provides`.
       provides: {
         // Codec types carry the domain value, so they win over plugin-ts. Plain inferred types are the fallback without plugin-ts.
         types: resolvedInferred && {

@@ -834,6 +834,9 @@ importers:
 
   internals/client:
     dependencies:
+      '@internals/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@kubb/kit':
         specifier: 'catalog:'
         version: 5.45.7

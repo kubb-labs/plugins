@@ -31,7 +31,7 @@ export const mcpOperation = defineTemplate<PluginMcp>({
     }
 
     // The handler signature references the grouped `<Name>Options`.
-    const options = ctx.from('types').resolver.response.options(node).import
+    const options = ctx.from(types.pluginName).ref(node, types.response.options(node)).import
 
     const meta = {
       name: ctx.resolver.handler.name(node),

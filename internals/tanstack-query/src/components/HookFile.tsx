@@ -9,7 +9,7 @@ import type { KubbReactNode } from '@kubb/renderer-jsx'
 import type { ClientOperation, ReturnTypeOption } from '@internals/client'
 
 export type ResolveHookFileOptions = {
-  ctx: Pick<TemplateContext, 'file' | 'from' | 'getPlugin' | 'getResolver' | 'memo' | 'plugin' | 'resolver'>
+  ctx: Pick<TemplateContext, 'config' | 'file' | 'from' | 'getPlugin' | 'getResolver' | 'memo' | 'plugin' | 'resolver'>
   node: ast.OperationNode
   /** The hook's variant, which names its file through `hookFileName`. */
   variant?: HookFileVariant
@@ -65,10 +65,10 @@ export function resolveHookFile({
   const headerTypeNames = returnType === 'data' || !contractOp.typedHeaders ? [] : getResponseHeadersTypeNames({ node, types: tsResolver })
 
   const file = ctx.file(node, { name: hookFileName({ resolver: ctx.resolver, node, variant }) })
-  const typeSource = ctx.from('types')
+  const typeSource = ctx.from(types.pluginName)
   const typeRefs = [
-    typeSource.resolver.response.options(node),
-    typeSource.resolver.response.responses(node),
+    typeSource.ref(node, tsResolver.response.options(node)),
+    typeSource.ref(node, tsResolver.response.responses(node)),
     ...[
       ...headerTypeNames,
       ...extraTypeNames,
