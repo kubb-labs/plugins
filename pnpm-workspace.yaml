@@ -13,16 +13,16 @@ allowBuilds:
 
 catalog:
   # What this repository builds and tests on.
-  '@kubb/adapter-oas': ^5.45.8
-  '@kubb/ast': ^5.45.8
-  '@kubb/build': ^5.45.8
-  '@kubb/core': ^5.45.8
-  '@kubb/kit': ^5.45.8
-  '@kubb/renderer-jsx': ^5.45.8
+  '@kubb/adapter-oas': ^5.46.0
+  '@kubb/ast': ^5.46.0
+  '@kubb/build': ^5.46.0
+  '@kubb/core': ^5.46.0
+  '@kubb/kit': ^5.46.0
+  '@kubb/renderer-jsx': ^5.46.0
   '@types/node': 26.6.12
   '@types/react': ^19.3.4
   '@vitest/coverage-v8': ^5.1.2
-  kubb: ^5.45.8
+  kubb: ^5.46.0
   oxfmt: ^0.85.0
   oxlint: ^1.100.0
   prettier: ^3.10.3
@@ -35,9 +35,9 @@ catalogs:
   # project. As a dependency, pnpm and Yarn can install the other major next to it. Keep the range equal to
   # `compatibility.kubb` in each `kubb-extension.json`.
   peers:
-    '@kubb/kit': ^5.45.2 || ^6.0.0-0
-    '@kubb/renderer-jsx': ^5.45.2 || ^6.0.0-0
-    kubb: ^5.45.2 || ^6.0.0-0
+    '@kubb/kit': ^5.46.0 || ^6.0.0-beta.4
+    '@kubb/renderer-jsx': ^5.46.0 || ^6.0.0-beta.4
+    kubb: ^5.46.0 || ^6.0.0-beta.4
 
 #overrides:
 #  '@kubb/adapter-oas': link:../kubb/packages/adapter-oas

@@ -1,5 +1,5 @@
-import { ast, Resolver } from '@kubb/kit'
-import { describe, expect, it, vi } from 'vitest'
+import { ast, Diagnostics, Resolver } from '@kubb/kit'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { withMissingImports } from './missingImports.ts'
 
 const node = ast.factory.createSchema({
@@ -22,7 +22,7 @@ function setup({
   resolver?: Resolver
   options?: { from?: object; nodes?: object }
 }) {
-  const warn = vi.fn()
+  const warn = vi.spyOn(Diagnostics, 'warn')
   const store = new Map<string, boolean>()
   let imports: Array<ast.ImportNode> = []
   const printer = {
@@ -45,7 +45,6 @@ function setup({
         if (!store.has(key)) store.set(key, compute())
         return store.get(key)!
       },
-      warn,
     },
     node,
     printer,
@@ -57,6 +56,10 @@ function setup({
 }
 
 describe('withMissingImports', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
   it('adds only the import of a name that the printer prints without one, and warns once', () => {
     const complete = setup({ printed: 'Category', declared: ['Category'] })
     complete.importing.print(node)
