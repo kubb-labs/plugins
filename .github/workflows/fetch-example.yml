@@ -21,6 +21,9 @@ on:
 
 permissions: {}
 
+# No cache at all. Caches are not signed, so a poisoned one would run with the write token of this workflow.
+cache-mode: none
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -28,6 +31,8 @@ concurrency:
 jobs:
   snapshot:
     name: Generate Studio snapshot
+    # A fork has no KUBB_TOKEN.
+    if: github.repository_owner == 'kubb-labs' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # The Kubb action pushes a branch, opens a pull request and comments on it.
@@ -41,7 +46,9 @@ jobs:
           persist-credentials: false
 
       - name: Setup Tools
-        uses: kubb-labs/config/.github/setup@57642b8d5499ca7eb78169d685b71c8aac46b4bf # main
+        uses: kubb-labs/config/.github/setup@b030417a91450b224153c9920c4e87ac9873827c # main
+        with:
+          cache: 'false'
 
       - name: Build plugins
         run: pnpm build --concurrency=3
