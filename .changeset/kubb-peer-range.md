@@ -16,4 +16,4 @@
 '@kubb/plugin-zod': patch
 ---
 
-Widen the Kubb v6 range of the optional peers and of `compatibility.kubb` to `^6.0.0-beta.4`, so every v6 prerelease and release from beta.4 on is accepted.
+The optional peers and `compatibility.kubb` now accept Kubb v6 from `6.0.0-beta.4` on. Earlier v6 betas are no longer accepted.
