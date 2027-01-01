@@ -214,6 +214,93 @@ describe('serializeQuery and serializeStyledQuery', () => {
   })
 })
 
+describe('serializeStyledQuery with every style and explode', () => {
+  const scalar = 'a b'
+  const array = ['a b', null, 3]
+  const object = { R: 100, skip: undefined, 'G H': 'x y' }
+  const repeated = { scalar: 'v=a%20b', array: 'v=a%20b&v=3' }
+  const exploded = { ...repeated, object: 'R=100&G%20H=x%20y' }
+  const comma = { scalar: 'v=a%20b', array: 'v=a%20b,3', object: 'v=R,100,G%20H,x%20y' }
+  const space = { scalar: 'v=a%20b', array: 'v=a%20b%203', object: 'v=R%20100%20G%20H%20x%20y' }
+  const pipe = { scalar: 'v=a%20b', array: 'v=a%20b%7C3', object: 'v=R%7C100%7CG%20H%7Cx%20y' }
+  const deep = { ...repeated, object: 'v%5BR%5D=100&v%5BG%20H%5D=x%20y' }
+
+  test.each([
+    { style: undefined, explode: undefined, expected: exploded },
+    { style: undefined, explode: true, expected: exploded },
+    { style: undefined, explode: false, expected: comma },
+    { style: 'form', explode: undefined, expected: exploded },
+    { style: 'form', explode: true, expected: exploded },
+    { style: 'form', explode: false, expected: comma },
+    { style: 'spaceDelimited', explode: undefined, expected: space },
+    { style: 'spaceDelimited', explode: true, expected: exploded },
+    { style: 'spaceDelimited', explode: false, expected: space },
+    { style: 'pipeDelimited', explode: undefined, expected: pipe },
+    { style: 'pipeDelimited', explode: true, expected: exploded },
+    { style: 'pipeDelimited', explode: false, expected: pipe },
+    { style: 'deepObject', explode: undefined, expected: deep },
+    { style: 'deepObject', explode: true, expected: deep },
+    { style: 'deepObject', explode: false, expected: { ...deep, array: comma.array } },
+  ] as const)('style $style with explode $explode', ({ style, explode, expected }) => {
+    const options = { v: { style, explode } }
+
+    expect(serializeStyledQuery({ v: scalar }, options)).toBe(expected.scalar)
+    expect(serializeStyledQuery({ v: array }, options)).toBe(expected.array)
+    expect(serializeStyledQuery({ v: object }, options)).toBe(expected.object)
+  })
+
+  test.each([undefined, true, false])('deepObject with explode %s indexes nested arrays and objects in an array', (explode) => {
+    const options = { v: { style: 'deepObject' as const, explode } }
+
+    expect(serializeStyledQuery({ v: { a: { b: [1, 2] } } }, options)).toBe('v%5Ba%5D%5Bb%5D%5B0%5D=1&v%5Ba%5D%5Bb%5D%5B1%5D=2')
+    expect(serializeStyledQuery({ v: [{ p: 'x' }, 'y'] }, options)).toBe('v%5B0%5D%5Bp%5D=x&v%5B1%5D=y')
+  })
+
+  test('uses the defaults without a style entry or with an empty one', () => {
+    expect(serializeStyledQuery({})).toBe('')
+    expect(serializeStyledQuery({ v: scalar, w: ['a b', 'c+d'], x: { a: 'x y' } })).toBe('v=a%20b&w=a%20b&w=c%2Bd&a=x%20y')
+    expect(serializeStyledQuery({ v: scalar, w: ['a b', 'c'] }, { v: {}, w: {} })).toBe('v=a%20b&w=a%20b&w=c')
+    expect(serializeStyledQuery({ a: [], b: {} })).toBe('')
+    expect(serializeStyledQuery({ a: [], b: {}, c: 1 }, { a: { explode: false }, b: { explode: false } })).toBe('a=&b=&c=1')
+  })
+
+  test('keeps the order of the parameters across styles', () => {
+    expect(
+      serializeStyledQuery(
+        { a: 'x', b: [1, 2], c: { k: 'v' }, d: 'q s' },
+        { b: { style: 'pipeDelimited' }, c: { style: 'deepObject' }, d: { querystring: true } },
+      ),
+    ).toBe('a=x&b=1%7C2&c%5Bk%5D=v&q%20s')
+  })
+
+  test('allowReserved applies to every style', () => {
+    expect(
+      serializeStyledQuery(
+        { a: '/x y&', b: ['/', '#'], c: { 'k/': 'v&' } },
+        { a: { allowReserved: true }, b: { allowReserved: true, style: 'pipeDelimited' }, c: { allowReserved: true, style: 'deepObject' } },
+      ),
+    ).toBe('a=/x%20y%26&b=/%7C%23&c%5Bk/%5D=v%26')
+  })
+
+  test('percent-encodes a string querystring and sends any other value with its style', () => {
+    expect(serializeStyledQuery({ v: 'a b' }, { v: { querystring: true } })).toBe('a%20b')
+    expect(serializeStyledQuery({ v: '', w: 1 }, { v: { querystring: true } })).toBe('&w=1')
+    expect(serializeStyledQuery({ v: { a: 1 } }, { v: { querystring: true } })).toBe('a=1')
+    expect(serializeStyledQuery({ v: 5 }, { v: { querystring: true, contentType: 'application/x-www-form-urlencoded' } })).toBe('v=5')
+    expect(serializeStyledQuery({ v: { a: 'x y' } }, { v: { querystring: true, contentType: 'application/x-www-form-urlencoded' } })).toBe('a=x%20y')
+  })
+
+  test('a JSON content type skips a nullish value and encodes every other one', () => {
+    const json = { contentType: 'application/json' }
+
+    expect(serializeStyledQuery({ v: null, w: 1 }, { v: json })).toBe('w=1')
+    expect(serializeStyledQuery({ v: undefined }, { v: { ...json, querystring: true } })).toBe('')
+    expect(serializeStyledQuery({ v: scalar }, { v: json })).toBe('v=%22a%20b%22')
+    expect(serializeStyledQuery({ v: 10n, d: new Date(0) }, { v: json, d: json })).toBe('v=10&d=%221970-01-01T00%3A00%3A00.000Z%22')
+    expect(serializeStyledQuery({ v: scalar }, { v: { contentType: 'text/plain' } })).toBe('v=a%20b')
+  })
+})
+
 describe('serializePath and serializeStyledPath', () => {
   test('simple style URL-encodes a primitive value', () => {
     expect(serializePath({ name: 'id', value: 'a b' })).toBe('a%20b')
