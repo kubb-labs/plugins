@@ -60,8 +60,8 @@
       "output": "ce589bf98bc43a94632bea3f2f43e8db650ffcda2e6e2fa33d6a1415d677a020"
     },
     "src/gen/.kubb/serializers/queryStyles.ts": {
-      "source": "bc3dc6a3bfaa0fd76acc5cb6c0c83a58ab21ad4ffd9232829b55732d3d13514b",
-      "output": "f3156aebf53f3f835ea89e88a1f6c4d36e7d97cb7de5b25d144a3958e642f2a5"
+      "source": "de18b238d592a69646d2cea47a61849e0ab7b071d9579b151daf2e01cd2eca4b",
+      "output": "4a3c68a6eca86d9fb42da5fa0debe2d30d266f56ba105d9bcc02c4801cc03caa"
     },
     "src/gen/.kubb/sse.ts": {
       "source": "1a3de0198565d8bfdc94a35e907c249db4a80041f3708f3cb78999185b7cc9b5",

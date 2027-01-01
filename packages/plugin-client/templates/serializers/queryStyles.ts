@@ -77,31 +77,29 @@ export function serializeStyledQueryParam({ key, value, options }: { key: string
   return [`${encode(key)}=${encode(value)}`]
 }
 
+// A parameter that has a media type instead of a style: JSON, or a string `querystring`. A `querystring` is the whole query string, so it has no key.
+function serializeQueryContent(key: string, value: unknown, options: QueryParamStyle): string | undefined {
+  if (notNullish(value) && isJsonMediaType(options.contentType)) {
+    const json = encodeComponent(JSON.stringify(value, jsonReplacer))
+    return options.querystring ? json : `${encodeComponent(key)}=${json}`
+  }
+  // A string querystring is already in its media type, so it only needs percent-encoding, which form-urlencoded has.
+  if (options.querystring && typeof value === 'string') {
+    return baseContentType(options.contentType) === 'application/x-www-form-urlencoded' ? value : encodeComponent(value)
+  }
+  return undefined
+}
+
 /**
  * The query serializer for a spec with styled query parameters: an OpenAPI style, `allowReserved` or a JSON content
  * type. Without a style entry, arrays repeat their key and objects use `form` with explode.
  */
-export const serializeStyledQuery: QuerySerializer = (params, options) => {
-  const parts: Array<string> = []
-  for (const [key, value] of Object.entries(params)) {
-    const paramOptions = options?.[key]
-    if (notNullish(value) && isJsonMediaType(paramOptions?.contentType)) {
-      const json = encodeComponent(JSON.stringify(value, jsonReplacer))
-      parts.push(paramOptions?.querystring ? json : `${encodeComponent(key)}=${json}`)
-      continue
-    }
-    // A string querystring is already in its media type, so it only needs percent-encoding, which form-urlencoded has.
-    if (paramOptions?.querystring && typeof value === 'string') {
-      parts.push(baseContentType(paramOptions.contentType) === 'application/x-www-form-urlencoded' ? value : encodeComponent(value))
-      continue
-    }
-    const styled = paramOptions ?? (isRecord(value) ? {} : undefined)
-    // `URLSearchParams` writes a space as `+`, form encoding for bodies. A query follows RFC 6570, as a styled one does: `%20`.
-    parts.push(
-      ...(styled
-        ? serializeStyledQueryParam({ key, value, options: styled })
-        : serializeDefaultQueryParam(key, value).map((part) => part.replaceAll('+', '%20'))),
-    )
-  }
-  return parts.join('&')
-}
+export const serializeStyledQuery: QuerySerializer = (params, options) =>
+  Object.entries(params)
+    .flatMap(([key, value]) => {
+      const styled = options?.[key] ?? (isRecord(value) ? {} : undefined)
+      // `URLSearchParams` writes a space as `+`, form encoding for bodies. A query follows RFC 6570, as a styled one does: `%20`.
+      if (!styled) return serializeDefaultQueryParam(key, value).map((part) => part.replaceAll('+', '%20'))
+      return serializeQueryContent(key, value, styled) ?? serializeStyledQueryParam({ key, value, options: styled })
+    })
+    .join('&')
