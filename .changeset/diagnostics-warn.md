@@ -16,4 +16,4 @@
 '@kubb/plugin-zod': patch
 ---
 
-Raise the lowest supported Kubb v5 version to 5.46.0. The plugins now report warnings with `Diagnostics.warn`, which that version adds, because Kubb v6 removes `ctx.warn`. The warnings and the generated code stay the same.
+Raise the lowest supported Kubb versions to 5.46.0 and 6.0.0-beta.4. The plugins now report warnings with `Diagnostics.warn`, which those versions add, because Kubb v6 removes `ctx.warn`. The warnings and the generated code stay the same.

@@ -35,9 +35,9 @@ catalogs:
   # project. As a dependency, pnpm and Yarn can install the other major next to it. Keep the range equal to
   # `compatibility.kubb` in each `kubb-extension.json`.
   peers:
-    '@kubb/kit': ^5.46.0 || ^6.0.0-0
-    '@kubb/renderer-jsx': ^5.46.0 || ^6.0.0-0
-    kubb: ^5.46.0 || ^6.0.0-0
+    '@kubb/kit': ^5.46.0 || ^6.0.0-beta.4
+    '@kubb/renderer-jsx': ^5.46.0 || ^6.0.0-beta.4
+    kubb: ^5.46.0 || ^6.0.0-beta.4
 
 #overrides:
 #  '@kubb/adapter-oas': link:../kubb/packages/adapter-oas
