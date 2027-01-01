@@ -1,5 +1,5 @@
 import { asType } from '@internals/ast'
-import { ast, type FileTarget, type Group, type Output, type RefName, type Resolver } from '@kubb/kit'
+import { ast, Diagnostics, type FileTarget, type Group, type Output, type RefName, type Resolver } from '@kubb/kit'
 
 // Kubb v5 has `resolver.imports` and v6 does not, so its type is written out here.
 type CustomImports = {
@@ -28,7 +28,6 @@ type ImportContext = {
   file: (node: ast.SchemaNode) => FileTarget
   from: () => { resolver: { name: (name: string) => RefName } }
   memo: (key: `${string}:missing-imports`, compute: () => boolean) => boolean
-  warn: (message: string, options: { code: 'KUBB_DEPRECATED'; help: string }) => void
 }
 
 export type WithMissingImportsOptions<TPrinter> = {
@@ -132,8 +131,8 @@ export function withMissingImports<TPrinter extends ImportingPrinter>({
           const reason = isCustom
             ? 'A resolver replaces `imports`'
             : `The printer prints a schema name it does not import${node.name ? `, in "${node.name}"` : ''}`
-          ctx.warn(`${reason}. The next major of ${ctx.plugin.name} does not add this import.`, {
-            code: 'KUBB_DEPRECATED',
+          Diagnostics.warn(`${reason}. The next major of ${ctx.plugin.name} does not add this import.`, {
+            code: Diagnostics.code.deprecated,
             help: 'In the `printer.nodes` handler that prints the name, pass its import to `this.import`. For a schema of this plugin, read it from `this.options.from.resolver.name(schemaName).import`.',
           })
           return true

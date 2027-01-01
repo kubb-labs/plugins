@@ -9,7 +9,7 @@ import {
   resolveHookFile,
   resolvePageParamType,
 } from '@internals/tanstack-query'
-import { ast, defineTemplate } from '@kubb/kit'
+import { ast, defineTemplate, Diagnostics } from '@kubb/kit'
 import type { TemplateContext } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { Query } from '../components/Query.tsx'
@@ -45,7 +45,7 @@ export const infiniteQueryOperation = defineTemplate<PluginVueQuery>({
     if (!infiniteOptions) return null
 
     const pageParamsWarning = getDefaultPageParamsWarning(node, infiniteOptions)
-    if (pageParamsWarning) ctx.warn(pageParamsWarning)
+    if (pageParamsWarning) Diagnostics.warn(pageParamsWarning)
 
     const importPath = query ? query.importPath : '@tanstack/vue-query'
 

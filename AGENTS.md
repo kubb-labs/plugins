@@ -57,7 +57,7 @@ The `internals/` directory provides shared utilities:
 
 ### Kubb versions
 
-One release of every plugin runs on Kubb v5 (5.45.2 or later) and on v6 (any 6.x release or prerelease). This repository builds and tests on v5.
+One release of every plugin runs on Kubb v5 (5.46.0 or later) and on v6 (any 6.x release or prerelease). This repository builds and tests on v5.
 
 - Import from `@kubb/kit` and `@kubb/renderer-jsx`, never from `kubb/kit` or `kubb/jsx`. A project can run the plugins with only `@kubb/core` installed.
 - List `@kubb/kit` and `kubb` as optional peers with `catalog:peers`, and in `devDependencies` with `catalog:`. A plugin with JSX templates also lists `@kubb/renderer-jsx`.
