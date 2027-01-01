@@ -1,3 +1,4 @@
+import { createInferredTypeResolver } from '@internals/shared'
 import { type ast, Diagnostics, operationKey, type TemplateContext, text } from '@kubb/kit'
 import { pluginTsName, type ResolverTs } from '@kubb/plugin-ts'
 import type { PluginValibot } from '@kubb/plugin-valibot'
@@ -100,9 +101,33 @@ export function getResponseHeadersTypeNames({ node, types }: { node: ast.Operati
  */
 export type OperationTypeSource = OperationTypeNames & {
   /**
-   * `plugin-ts` shaped resolver of the plugin that provides `types`.
+   * The plugin that writes the types. Pass it to `ctx.from()` for a type name with its import.
+   */
+  pluginName: TypesPluginName
+  /**
+   * `plugin-ts` shaped resolver of that plugin.
    */
   resolver: ResolverTs
+}
+
+type TypesPluginName = typeof pluginTsName | typeof pluginZodName | typeof pluginValibotName
+
+type TypesContext = Pick<TemplateContext, 'config' | 'getPlugin' | 'getResolver' | 'memo' | 'plugin'>
+
+/**
+ * Codec types carry the domain value, so they win over plugin-ts. Plain inferred types are the fallback without plugin-ts,
+ * from the first plugin in the config that has them.
+ */
+function resolveTypesPlugin(ctx: TypesContext): TypesPluginName | undefined {
+  const zodInferred = ctx.getPlugin(pluginZodName)?.options?.inferred
+  if (zodInferred === 'codec') return pluginZodName
+  if (ctx.getPlugin(pluginTsName)) return pluginTsName
+
+  for (const { name } of ctx.config.plugins) {
+    if (name === pluginZodName && zodInferred) return pluginZodName
+    if (name === pluginValibotName && ctx.getPlugin(pluginValibotName)?.options?.inferred) return pluginValibotName
+  }
+  return undefined
 }
 
 /**
@@ -118,11 +143,11 @@ export type OperationTypeSource = OperationTypeNames & {
  * types.response.options(node) // 'GetPetByIdOptions', or 'GetPetByIdOptionsSchemaType' from zod or valibot
  * ```
  */
-export function resolveOperationTypes(ctx: Pick<TemplateContext, 'getPlugin' | 'getResolver' | 'memo' | 'plugin'>): OperationTypeSource {
+export function resolveOperationTypes(ctx: TypesContext): OperationTypeSource {
   const pluginName = ctx.plugin.name
   return ctx.memo(`operationTypes:${pluginName}`, () => {
-    const hasInferredTypes = !!ctx.getPlugin(pluginZodName)?.options?.inferred || !!ctx.getPlugin(pluginValibotName)?.options?.inferred
-    if (!ctx.getPlugin(pluginTsName) && !hasInferredTypes) {
+    const typesPlugin = resolveTypesPlugin(ctx)
+    if (!typesPlugin) {
       throw new Diagnostics.Error({
         code: Diagnostics.code.missingDependency,
         severity: 'error',
@@ -133,12 +158,11 @@ export function resolveOperationTypes(ctx: Pick<TemplateContext, 'getPlugin' | '
       })
     }
 
-    // plugin-ts, `pluginZod({ inferred })` and `pluginValibot({ inferred: true })` provide `types`, and kit picks the provider by priority.
-    const resolver = ctx.getResolver('types')
+    const resolver = typesPlugin === pluginTsName ? ctx.getResolver(typesPlugin) : createInferredTypeResolver<ResolverTs>(ctx.getResolver(typesPlugin))
     // Resolved through the types resolver, so the local name never clashes with a schema or another operation type.
     const headersMap = (node: ast.OperationNode) =>
       resolver.resolveName({ key: operationKey(node, 'response', 'headersMap'), name: resolver.name(`${node.operationId} Response Headers`) })
-    return { response: { ...resolver.response, headersMap }, resolver }
+    return { response: { ...resolver.response, headersMap }, pluginName: typesPlugin, resolver }
   })
 }
 

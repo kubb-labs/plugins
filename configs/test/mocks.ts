@@ -100,9 +100,7 @@ export async function renderTemplate<TOptions extends PluginType>(
   const others = pluginNames.flatMap((name) => {
     const other = name === plugin.name ? undefined : driver.getPlugin(name)
     if (!other) return []
-
-    const provides = name === 'plugin-ts' ? { types: { resolver: (own: unknown) => own } } : undefined
-    return [definePlugin({ name, setup: () => ({ options: other.options, resolver: driver.getResolver(name), provides }) })]
+    return [definePlugin({ name, setup: () => ({ options: other.options, resolver: driver.getResolver(name) }) })]
   })
   const own = definePlugin({
     name: plugin.name,

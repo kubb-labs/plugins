@@ -91,6 +91,7 @@ export const pluginTs = defineExtension<PluginTs>({
       macros: userMacros,
       printer: createPrinterTs,
       templates: [typeSchema, typeOperation],
+      // Only for older client, query, and MCP plugins. Newer ones pick the types plugin themselves, and Kubb v6 removes `provides`.
       provides: { types: { resolver: (resolver) => resolver } },
     }
   },

@@ -47,18 +47,14 @@ export function resolveOperationData({ node, ctx, types, custom = false }: Resol
 
   const validatorHooks = buildValidatorHooks({ node, validator, schemaResolver })
   const headerTypeNames = getResponseHeadersTypeNames({ node, types })
-  const typeSource = ctx.from('types')
+  const typeSource = ctx.from(types.pluginName)
   const schemas = schemaResolver && schemaPlugin?.options ? ctx.from(schemaResolver.pluginName) : null
 
   return {
     node,
     name: ctx.resolver.resolveName({ key: operationKey(node), name: ctx.resolver.name(node.operationId) }),
     types,
-    typeNames: [
-      typeSource.resolver.response.options(node),
-      typeSource.resolver.response.responses(node),
-      ...headerTypeNames.map((name) => typeSource.ref(node, name)),
-    ],
+    typeNames: [types.response.options(node), types.response.responses(node), ...headerTypeNames].map((name) => typeSource.ref(node, name)),
     schemaNames: schemas ? validatorHooks.importedSchemaNames.map((name) => schemas.ref(node, name)) : [],
     validatorHooks,
     headerTypeNames,

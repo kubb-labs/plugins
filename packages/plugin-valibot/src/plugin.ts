@@ -62,6 +62,7 @@ export const pluginValibot = defineExtension<PluginValibot>({
       macros: userMacros,
       printer: createPrinterValibot,
       templates: [valibotSchema, valibotOperation],
+      // Only for older client, query, and MCP plugins. Newer ones pick the types plugin themselves, and Kubb v6 removes `provides`.
       provides: {
         // Inferred types are the fallback source of operation types when plugin-ts is not in the pipeline.
         types: inferred && { resolver: (resolver) => createInferredTypeResolver<ResolverTs>(resolver), priority: -1 },
