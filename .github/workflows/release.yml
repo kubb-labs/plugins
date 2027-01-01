@@ -10,13 +10,45 @@ on:
 
 permissions: {}
 
+# No cache at all. Caches are not signed, so a poisoned one would run with the npm identity of this workflow.
+cache-mode: none
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  # Apart from the release job, so neither the tests nor Codecov run next to its npm identity.
+  tests:
+    name: Tests
+    if: github.repository_owner == 'kubb-labs'
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Tools
+        uses: kubb-labs/config/.github/setup@bfaca5fba7c54438621ecc8c375afd4479c25cdb
+        with:
+          cache: 'false'
+
+      - name: Test
+        run: pnpm run test --coverage
+
+      - name: Upload coverage reports to Codecov
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
   release:
     name: Release
+    needs: tests
     # `workflow_dispatch` can start from any ref, so the job only runs on a release branch.
     if: github.repository_owner == 'kubb-labs' && contains(fromJSON('["main", "alpha", "beta", "rc"]'), github.ref_name)
     timeout-minutes: 15
@@ -25,9 +57,7 @@ jobs:
     permissions:
       contents: write
       id-token: write
-      packages: write
       pull-requests: write
-      issues: write
     outputs:
       staged: ${{ steps.release.outputs.staged }}
       staged_packages: ${{ steps.release.outputs.staged_packages }}
@@ -39,25 +69,16 @@ jobs:
           persist-credentials: false
 
       - name: Setup Tools
-        uses: kubb-labs/config/.github/setup@57642b8d5499ca7eb78169d685b71c8aac46b4bf # main
+        uses: kubb-labs/config/.github/setup@bfaca5fba7c54438621ecc8c375afd4479c25cdb
         with:
           cache: 'false'
-          force-install: 'true'
 
       - name: Build
         run: pnpm run build --concurrency=3
 
-      - name: Test
-        run: pnpm run test --coverage
-
-      - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-
       - name: Release
         id: release
-        uses: kubb-labs/config/.github/actions/release@57642b8d5499ca7eb78169d685b71c8aac46b4bf # main
+        uses: kubb-labs/config/.github/actions/release@bfaca5fba7c54438621ecc8c375afd4479c25cdb
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -101,10 +122,10 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          persist-credentials: true
+          persist-credentials: false
 
       - name: Setup Tools
-        uses: kubb-labs/config/.github/setup@57642b8d5499ca7eb78169d685b71c8aac46b4bf # main
+        uses: kubb-labs/config/.github/setup@bfaca5fba7c54438621ecc8c375afd4479c25cdb
         with:
           cache: 'false'
 
@@ -112,7 +133,7 @@ jobs:
       # defaults to per-package.
       - name: Promote
         id: promote
-        uses: kubb-labs/config/.github/actions/promote@57642b8d5499ca7eb78169d685b71c8aac46b4bf # main
+        uses: kubb-labs/config/.github/actions/promote@bfaca5fba7c54438621ecc8c375afd4479c25cdb
         with:
           staged-packages: ${{ needs.release.outputs.staged_packages }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -121,6 +142,7 @@ jobs:
     name: Dispatch content-updated to platform
     needs: [release, promote]
     if: ${{ needs.promote.outputs.approved == 'true' }}
+    timeout-minutes: 5
     runs-on: ubuntu-latest
     permissions: {}
     steps:
@@ -141,6 +163,7 @@ jobs:
     name: Dispatch plugins-released to registry
     needs: [release, promote]
     if: ${{ needs.promote.outputs.approved == 'true' }}
+    timeout-minutes: 5
     runs-on: ubuntu-latest
     permissions: {}
     steps:

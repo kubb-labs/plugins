@@ -1,5 +1,0 @@
-feature:
-  - head-branch: ['feat']
-
-bug:
-  - head-branch: ['bug', 'fix']

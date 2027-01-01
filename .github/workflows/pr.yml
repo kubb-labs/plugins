@@ -61,7 +61,7 @@ jobs:
 
       - &setup
         name: Setup Tools
-        uses: kubb-labs/config/.github/setup@57642b8d5499ca7eb78169d685b71c8aac46b4bf # main
+        uses: kubb-labs/config/.github/setup@bfaca5fba7c54438621ecc8c375afd4479c25cdb
 
       - &build
         name: Build
@@ -101,7 +101,7 @@ jobs:
 
       - name: Upload coverage reports to Codecov
         if: ${{ !cancelled() }}
-        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
@@ -114,6 +114,15 @@ jobs:
     if: github.actor != 'github-actions[bot]'
     steps:
       - *checkout
+      # Fails on a known workflow flaw, such as an unpinned action or untrusted input in a script.
+      - name: Audit the workflows
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          min-severity: medium
+          # Uploading a report instead needs a write token.
+          advanced-security: false
+          annotations: true
+
       - *setup
 
       - name: Linting
@@ -125,9 +134,9 @@ jobs:
     name: Prerelease
     timeout-minutes: 15
     runs-on: ubuntu-latest
+    # The pkg.pr.new GitHub App posts the comment, so this job needs no write token.
     permissions:
       contents: read
-      pull-requests: write
     # pkg-pr-new publishes preview packages, so gate it on a package changing.
     if: github.actor != 'github-actions[bot]' && github.event.pull_request.head.repo.full_name == github.repository && needs.changes.outputs.packages == 'true'
     needs: [ build, changes ]
@@ -156,7 +165,7 @@ jobs:
       - *checkout-full
 
       - name: Analyze dependency changes
-        uses: e18e/action-dependency-diff@9a7f09f5f2993256322e0db17ee4c8d9339dab77 # v1
+        uses: e18e/action-dependency-diff@9a7f09f5f2993256322e0db17ee4c8d9339dab77 # v1.7.1
         continue-on-error: true
         with:
           duplicate-threshold: 5
@@ -176,7 +185,7 @@ jobs:
       - *setup
 
       - name: Report compressed bundle size
-        uses: preactjs/compressed-size-action@f322c295dde06a1cb7ccaef105732dd8a726d1d9 # v2
+        uses: preactjs/compressed-size-action@f322c295dde06a1cb7ccaef105732dd8a726d1d9 # 2.10.0
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
           build-script: 'build'
@@ -204,7 +213,7 @@ jobs:
         run: pnpm run generate
 
       - name: Create Pull Request with generated files
-        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
         with:
           base: ${{ github.head_ref || github.ref_name }}
           branch: chore/update-generated-examples-${{ github.event.number }}
