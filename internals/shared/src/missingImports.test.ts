@@ -39,7 +39,7 @@ function setup({
       plugin: { name: 'plugin-test' },
       resolver,
       options: { output: { path: '.' } },
-      file: () => ({ baseName: 'x.ts', path: '/gen/x.ts', banner: null, footer: null }),
+      file: () => ({ path: '/gen/x.ts' }),
       from: () => ({ resolver: { name: (name) => ({ name, import: toImport(name), toString: () => name }) } }),
       memo(key, compute) {
         if (!store.has(key)) store.set(key, compute())

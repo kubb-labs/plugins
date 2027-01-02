@@ -107,7 +107,7 @@ export function Zod({
   // only strip the `ZodObject` methods (`.omit()`, `.strict()`). Only non-object cyclic schemas (a
   // union/array with a top-level `z.lazy(() => self)`) are implicitly `any` and need the annotation.
   const needsAnnotation = cyclic && node.type !== 'object'
-  const isAlias = ast.ref.isAlias(node, printer.options.keysToOmit)
+  const isAlias = ast.ref.isAlias(node, printer.options.keysToOmit ?? undefined)
   const isCyclic = Boolean(cyclic || (printer.options.cyclicSchemas && containsCircular(node, { circularSchemas: printer.options.cyclicSchemas })))
   const isStrict = typeof compile === 'object' && Boolean(compile.strict)
   // Strict compilation throws when the module loads, so a schema Zod refuses stays uncompiled.

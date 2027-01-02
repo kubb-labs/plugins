@@ -25,7 +25,7 @@ type ImportContext = {
   plugin: { name: string }
   resolver: Resolver
   options: { output: Output; group?: Group | null }
-  file: (node: ast.SchemaNode) => FileTarget
+  file: (node: ast.SchemaNode) => Pick<FileTarget, 'path'>
   from: () => { resolver: { name: (name: string) => RefName } }
   memo: (key: `${string}:missing-imports`, compute: () => boolean) => boolean
 }
