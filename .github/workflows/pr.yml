@@ -105,6 +105,40 @@ jobs:
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
+  # The other jobs use Kubb v5. Every plugin release also runs on v6, so this job repeats the build, type check, and tests on it.
+  kubb-v6:
+    name: Kubb v6
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    needs: build
+    steps:
+      - *checkout
+
+      # Kubb v6 needs Node.js 24.
+      - name: Setup Tools
+        uses: kubb-labs/config/.github/setup@bfaca5fba7c54438621ecc8c375afd4479c25cdb
+        with:
+          node-version: 24
+
+      # Takes the v6 range from the `peers` catalog, which installs the newest v6 that the plugins accept. The `grep`
+      # command fails the job when a `sed` command no longer matches, since the job would then test v5 again.
+      - name: Install Kubb v6
+        run: |
+          range=$(sed -nE 's/^    kubb: .* \|\| (\^6.*)$/\1/p' pnpm-workspace.yaml)
+          sed -Ei "s/^(  ('@kubb\/[a-z-]+'|kubb): )\^5.*$/\1$range/" pnpm-workspace.yaml
+          grep -qF '  kubb: ^6' pnpm-workspace.yaml
+          pnpm install --no-frozen-lockfile
+
+      - *build
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm run test
+
   linting:
     name: Linting
     timeout-minutes: 15
