@@ -455,7 +455,7 @@ export function buildZodNodes<TOptions extends ZodNodeOptions>(
         const discriminator = ast.schema.narrow(first, ast.schema.types.union)?.discriminatorPropertyName
         const composed = preserveRequiredProperties(members)
         return composed.slice(1).reduce((acc, member, index) => {
-          const object = narrowEnums(ast.schema.narrow(member, ast.schema.types.object), composed.slice(0, index + 1))
+          const object = narrowEnums(ast.schema.narrow(member, ast.schema.types.object) ?? null, composed.slice(0, index + 1))
           if (!discriminator || !object?.properties.some((property) => property.name === discriminator)) {
             return dialect.extend(acc, dialect.objectShape(this, object ?? member))
           }

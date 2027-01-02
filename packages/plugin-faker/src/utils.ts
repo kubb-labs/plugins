@@ -2,7 +2,7 @@ import { http } from '@internals/ast'
 import { posix } from 'node:path'
 import { toResponseContent } from '@internals/shared'
 import { ensureValidVarName, getRelativePath } from '@internals/utils'
-import { ast, casing, text, type RefName } from '@kubb/kit'
+import { ast, casing, text } from '@kubb/kit'
 import type { ResolverFaker } from './types.ts'
 
 /** The identifier a `dateParser` module is imported and called under: `my-date-lib` becomes `myDateLib`. */
@@ -128,7 +128,8 @@ export function resolveTypeReference({
   node: ast.SchemaNode
   canOverride: boolean
   name: string
-  type: RefName
+  // Kubb v5 has `null` for a type without an import, and v6 has `undefined`.
+  type: { name: string; import?: ast.ImportNode | null | undefined }
   filePath: string
 }): { import: ast.ImportNode | null; typeName: string } {
   const typeName = type.name
@@ -145,7 +146,7 @@ export function resolveTypeReference({
     }
   }
 
-  return { import: type.import, typeName }
+  return { import: type.import ?? null, typeName }
 }
 
 /**
